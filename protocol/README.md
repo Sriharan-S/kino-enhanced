@@ -79,6 +79,7 @@ Envelope: `{ "type": "<type>", "data": { ... } }`. Messages are limited to 16 Ki
 | `playlist.play` | `{ id }` | `playback.skip` | Jumps to that item and plays it from 0 (scheduled start). |
 | `skip` | `{ direction: "next"\|"previous" }` | `playback.skip` | Errors at either end; there is no wrap-around. |
 | `item.ended` | `{ id }` | joined | Your player reached the end of the current **YouTube** item. The screen moves on once everyone present has sent it (or the host skips). Ignored for other kinds. |
+| `item.duration` | `{ id, duration }` | host or acting host | A link's length in seconds, once the host's player knows it, for an item whose `duration` is `null`; then the screen can end it and move on. Ignored when the length is already known. |
 | `reanchor` | `{ position, at }` | timeline authority | The host, or the acting host while the host is away. Real position at theatre time `at` (clamped to ±2 s). |
 | `roles.create` | `{ name, colour, permissions, position? }` | `roles.manage` | New role ranked below your own (default: just above the highest role you can manage). |
 | `roles.update` | `{ id, name?, colour?, permissions?, position? }` | `roles.manage` | Roles below your own. Co-host is fixed; for Viewer only `permissions` can change. |

@@ -159,6 +159,7 @@ export type ClientMessage =
   | { type: "subs.unshare"; data: { id: string } }
   | { type: "status"; data: { value: ViewerStatus } }
   | { type: "item.ended"; data: { id: string } }
+  | { type: "item.duration"; data: { id: string; duration: number } }
   | { type: "hold.release"; data: Record<string, never> }
   | { type: "ready.start"; data: Record<string, never> }
   | { type: "ready.answer"; data: { id: number; ready: boolean } };
@@ -380,6 +381,8 @@ export function parseClientMessage(raw: string | ArrayBuffer): ClientMessage {
     }
     case "item.ended":
       return { type: "item.ended", data: { id: itemId(d.id) } };
+    case "item.duration":
+      return { type: "item.duration", data: { id: itemId(d.id), duration: num(d.duration, "duration", 0.1, 1e7) } };
     case "status":
       if (!VIEWER_STATUSES.includes(d.value as ViewerStatus)) throw new ProtocolError("bad_request", "unknown status");
       return { type: "status", data: { value: d.value as ViewerStatus } };

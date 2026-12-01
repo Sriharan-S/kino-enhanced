@@ -324,7 +324,15 @@ assert.equal(advanced.position, 0);
 step("auto-advance: 3 s item ends on the theatre's alarm and the next one starts at 0");
 
 host2.send("skip", { direction: "next" });
-await eve.next("anchor", (a) => a.itemId === C.id);
+await eve.next("anchor", (a) => a.itemId === C.id && a.state === "playing");
+// A link has no length until the host's player reports one (C-14.3); then the theatre can end it.
+eve.send("item.duration", { id: C.id, duration: 2 });
+assert.equal((await eve.next("error")).code, "forbidden"); // only the host or acting host
+host2.send("item.duration", { id: C.id, duration: 2 });
+await eve.next("item", (it) => it?.id === C.id && it.duration === 2);
+const linkEnd = await eve.next("anchor", (a) => a.itemId === C.id && a.state === "paused", 8000);
+assert.equal(linkEnd.position, 2);
+step("item.duration: the host gives a link its length, and the screen ends it (the last item, so it stops there)");
 host2.send("skip", { direction: "next" });
 assert.match((await host2.next("error")).message, /last item/);
 host2.send("playlist.move", { id: C.id, to: 0 });

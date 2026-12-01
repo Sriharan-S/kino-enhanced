@@ -430,6 +430,22 @@ export class ScreenDO extends DurableObject<Env> {
         return this.checkAllEnded();
       }
 
+      case "item.duration": {
+        // A link's length from the host's player, once it has loaded it (C-14.3): without one the theatre can't end the
+        // item, so auto-advance would stop there. Only the timeline authority, and only while it's unknown.
+        const subject = this.subject(me.key);
+        if (!subject.isOwner && !subject.isActingHost) throw new ProtocolError("forbidden", "only the host can set an item's length");
+        const item = s.playlist.find((i) => i.id === msg.data.id);
+        if (!item) throw new ProtocolError("not_found", "no such item");
+        if (item.duration !== null) return; // already known: the first answer stands
+        item.duration = msg.data.duration;
+        if (s.item?.id === item.id) s.item = { ...s.item, duration: msg.data.duration };
+        await this.save();
+        this.broadcast({ type: "playlist", data: s.playlist });
+        if (s.item?.id === item.id) this.broadcast({ type: "item", data: s.item });
+        return this.scheduleAlarm(); // the end can be scheduled now
+      }
+
       case "hold.release":
         // "Resume anyway": stop waiting for whoever is buffering now.
         this.require(me, "playback.toggle");
