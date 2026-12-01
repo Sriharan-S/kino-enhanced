@@ -130,7 +130,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | ⏸ 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⏸ 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 26 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
-| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 8 · 🟨 2 · ⬜ 4 | ⏸ 14 | ⏸ 13 |
+| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 9 · 🟨 2 · ⬜ 3 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 15 · 🟨 4 · ⬜ 3 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 3 · 🟨 2 · ⬜ 5 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 1 · 🟨 1 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 162 · 🟨 22 · ⬜ 77 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 163 · 🟨 22 · ⬜ 76 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1221,7 +1221,7 @@ Acceptance criteria:
 | C-12.1 | Playback engine integration | §15.1–15.3, R10.1, R10.7 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: libmpv in a child window, works, but no automated test drives libmpv. Web: `<video>`, exercised by Web e2e |
 | C-12.2 | Core playback controls | §15.4, R10.2 | — | ✅ | ✅ | ⏸ | ⏸ | UI: manual; Web e2e (play, seek, pause) |
 | C-12.3 | Fine playback rate with pitch correction | §15.2, R10.3 | — | ✅ | ✅ | ⏸ | ⏸ | |
-| C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: dragging shows the time (and chapter) in the thumb's tooltip; no hover preview yet. Web uses a plain range input |
+| C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: label above the bar with the time and chapter; unit-tested mapping; by-hand check pending. Web: unit and e2e; checked by code review and tests on 2026-12-01, not by hand |
 | C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
 | C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
 | C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | ✅ | ⏸ | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home); checked by code review and tests on 2026-12-01, not by hand. Win: by-hand check pending |
