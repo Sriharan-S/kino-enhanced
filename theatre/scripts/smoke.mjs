@@ -35,6 +35,7 @@ function connect(code) {
   });
   return {
     opened,
+    ws,
     send: (type, data = {}) => ws.send(JSON.stringify({ type, data })),
     next(type, pred = () => true, timeoutMs = 3000) {
       const i = inbox.findIndex((m) => m.type === type && pred(m.data));
@@ -423,6 +424,17 @@ await host2.next("hold", (h) => h === null);
 const resumed = await host2.next("anchor", (a) => a.state === "playing" && a.seq > heldSeq);
 assert.ok(resumed.at > Date.now() - 2000, "resumes with a scheduled start");
 step("wait for everyone: a buffering viewer pauses the screen; it resumes when they're ready");
+
+// Buffering again straight after the resume (the catch-up seek) doesn't pause everyone again: no pause/play loop.
+let reheld = false;
+const watchHold = (m) => m.type === "hold" && m.data !== null && (reheld = true);
+host2.ws.addEventListener("message", (e) => watchHold(JSON.parse(e.data)));
+eve.send("status", { value: "buffering" });
+await new Promise((r) => setTimeout(r, 1500));
+assert.equal(reheld, false, "no new hold within 10 s of an automatic resume");
+eve.send("status", { value: "sync" });
+step("no hold loop: buffering again within 10 s of a resume doesn't pause the screen again");
+await new Promise((r) => setTimeout(r, 9000)); // the cooldown ends
 
 eve.send("status", { value: "buffering" });
 await host2.next("hold", (h) => h !== null);

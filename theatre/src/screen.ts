@@ -31,6 +31,8 @@ import * as S from "./subs";
 
 /** How long an empty screen survives before it is closed (reconnect window). */
 const EMPTY_SCREEN_TTL_MS = 5 * 60_000;
+/** After a buffering hold ends by itself, no new hold for this long (§14.10). */
+const HOLD_COOLDOWN_MS = 10_000;
 /** Host and all co-hosts absent this long → the screen closes (§6.5). */
 const HOST_ABSENT_TTL_MS = 15 * 60_000;
 const DEFAULT_RTT_MS = 200;
@@ -99,6 +101,8 @@ interface ScreenState {
   hold: string[] | null;
   /** Buffering viewers the host chose not to wait for (until they recover). */
   holdIgnored: string[];
+  /** When a buffering hold last ended by itself: no new hold for HOLD_COOLDOWN_MS after it (no pause/play loop). */
+  holdEndedAt: number;
   ready: ReadyCheck | null;
   readySeq: number;
   /** Viewers (keys) whose player reached the end of the current YouTube item. */
@@ -175,6 +179,7 @@ export class ScreenDO extends DurableObject<Env> {
       bufferingPolicy: "keep",
       hold: null,
       holdIgnored: [],
+      holdEndedAt: 0,
       ready: null,
       readySeq: 0,
       ended: [],
@@ -525,10 +530,10 @@ export class ScreenDO extends DurableObject<Env> {
         return this.setAnchor(A.seek(s.anchor, msg.data.to, now, this.lead()));
 
       case "reanchor":
-        // Only the timeline authority: the host, or the acting host while the host is away.
-        if (me.key !== this.controllerKey()) throw new ProtocolError("forbidden", "only the host can re-anchor");
-        if (s.anchor.state !== "playing") return; // re-anchoring only corrects running playback
-        return this.setAnchor(A.reanchor(s.anchor, msg.data.position, msg.data.at, now));
+        // Ignored. The timeline moves only on play, pause, seek and item changes; every player, the host's too,
+        // follows it (gentle speed for small drift, a seek for a big one). Letting one player's position rewrite it made
+        // a glitch on that device (a reload at 0:00, a stall, a background tab) jump everyone. Older clients still send it.
+        return;
 
       case "load": {
         // Open now: insert after the current item and make it current (paused at 0).
@@ -881,6 +886,8 @@ export class ScreenDO extends DurableObject<Env> {
 
     if (!s.hold) {
       if (waitingFor.length === 0 || s.anchor.state !== "playing") return;
+      // Just resumed: the seek to catch up can make someone buffer again; that mustn't pause everyone again at once.
+      if (Date.now() - s.holdEndedAt < HOLD_COOLDOWN_MS) return;
       await this.setAnchor(A.pause(s.anchor, Date.now()));
       await this.setHold(waitingFor);
       await this.system(`Waiting for ${waitingFor.join(", ")}…`);
@@ -888,6 +895,7 @@ export class ScreenDO extends DurableObject<Env> {
     }
     if (waitingFor.length === 0) {
       await this.setHold(null);
+      s.holdEndedAt = Date.now();
       await this.setAnchor(A.play(s.anchor, Date.now(), this.lead()));
       return;
     }
@@ -1317,6 +1325,7 @@ function normalise(s: ScreenState & { known?: Record<string, { name: string; dev
   s.bufferingPolicy ??= "keep";
   s.hold ??= null;
   s.holdIgnored ??= [];
+  s.holdEndedAt ??= 0;
   s.ready ??= null;
   s.readySeq ??= 0;
   s.ended ??= [];

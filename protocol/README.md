@@ -80,7 +80,7 @@ Envelope: `{ "type": "<type>", "data": { ... } }`. Messages are limited to 16 Ki
 | `skip` | `{ direction: "next"\|"previous" }` | `playback.skip` | Errors at either end; there is no wrap-around. |
 | `item.ended` | `{ id }` | joined | Your player reached the end of the current **YouTube** item. The screen moves on once everyone present has sent it (or the host skips). Ignored for other kinds. |
 | `item.duration` | `{ id, duration }` | host or acting host | A link's length in seconds, once the host's player knows it, for an item whose `duration` is `null`; then the screen can end it and move on. Ignored when the length is already known. |
-| `reanchor` | `{ position, at }` | timeline authority | The host, or the acting host while the host is away. Real position at theatre time `at` (clamped to ±2 s). |
+| `reanchor` | `{ position, at }` | — | **Ignored** (since 2026-12-01; older clients still send it). The timeline moves only on play, pause, seek and item changes; every player, the host's too, follows it. |
 | `roles.create` | `{ name, colour, permissions, position? }` | `roles.manage` | New role ranked below your own (default: just above the highest role you can manage). |
 | `roles.update` | `{ id, name?, colour?, permissions?, position? }` | `roles.manage` | Roles below your own. Co-host is fixed; for Viewer only `permissions` can change. |
 | `roles.delete` | `{ id }` | `roles.manage` | Custom roles below your own. Removed from everyone. |
