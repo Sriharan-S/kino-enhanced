@@ -130,7 +130,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 9 | ✅ 4 | ✅ 5 | ✅ 2 · 🟨 3 | ⏸ 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 8 · 🟨 3 | ⏸ 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 21 · 🟨 5 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
-| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 6 · 🟨 2 · ⬜ 6 | ⏸ 14 | ⏸ 13 |
+| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 6 · 🟨 3 · ⬜ 5 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 15 · 🟨 4 · ⬜ 3 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 2 · 🟨 3 · ⬜ 5 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 1 · 🟨 1 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | ⬜ 28 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 128 · 🟨 53 · ⬜ 80 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 128 · 🟨 54 · ⬜ 79 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1224,13 +1224,13 @@ Acceptance criteria:
 | C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: dragging shows the time (and chapter) in the thumb's tooltip; no hover preview yet. Web uses a plain range input |
 | C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
 | C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
-| C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: every key, whatever has focus except text entry (the YouTube view never takes focus; sliders, buttons and lists keep only their own keys); held toggles don't repeat; the mapping is unit-tested (`Shortcuts`); by-hand check pending. Web: no ↑/↓, N, P or Home; a double-click on the picture is fullscreen only, and Space on a focused button presses only that button (e2e) |
+| C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home). By-hand check pending on both |
 | C-12.8 | Touch gestures | §15.4 | — | — | ⬜ | ⏸ | — | Web: phones and tablets |
 | C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: only `paused-for-cache` (spec also lists `core-idle` and `seeking`) |
 | C-12.10 | System media controls go through the screen | — | — | ⬜ | ✅ | ⏸ | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand |
 | C-12.11 | Keep the display awake while playing | — | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified |
 | C-12.12 | Player layout | §15.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending |
-| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key); by-hand check pending |
+| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move). By-hand check pending on both |
 | C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); by-hand check pending |
 
 #### C-12.1 Playback engine integration
