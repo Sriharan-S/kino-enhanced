@@ -131,8 +131,8 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⏸ 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 26 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
 | 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 9 · 🟨 2 · ⬜ 3 | ⏸ 14 | ⏸ 13 |
-| 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 15 · 🟨 4 · ⬜ 3 | ⏸ 22 | ⏸ 22 |
-| 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 3 · 🟨 2 · ⬜ 5 | ⏸ 10 | ⏸ 10 |
+| 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 16 · 🟨 4 · ⬜ 2 | ⏸ 22 | ⏸ 22 |
+| 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 3 · 🟨 3 · ⬜ 4 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 2 · ⬜ 5 | ⏸ 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | 🟨 2 · ⬜ 9 | ⏸ 12 | ⏸ 12 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 168 · 🟨 42 · ⬜ 47 · ⏸ 3** | **✅ 163 · 🟨 22 · ⬜ 76 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 168 · 🟨 42 · ⬜ 47 · ⏸ 3** | **✅ 164 · 🟨 23 · ⬜ 74 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1319,19 +1319,19 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-13.1 | Pick a single local file | §13.3, R12.1 | — | ✅ | ✅ | ⏸ | ⏸ | Web e2e |
-| C-13.2 | Add a folder | §13.3, R12.2 | — | ✅ | ⬜ | ⏸ | ⏸ | Win: top level only |
+| C-13.2 | Add a folder | §13.3, R12.2 | — | ✅ | 🟨 | ⏸ | ⏸ | Win: top level only. Web: picker and dropped folders, top level, natural order (unit); not in the browser test |
 | C-13.3 | Multi-select files | §13.3, R12.3 | — | ✅ | ✅ | ⏸ | ⏸ | |
 | C-13.4 | Natural A–Z order, ignoring case | §13.3, R12.4 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
 | C-13.5 | The same media file types on every platform | §13.3 | — | ✅ | ✅ | ⏸ | ⏸ | Identical 26-extension lists |
 | C-13.6 | Drag files in from the system | §21.1 | — | ⬜ | ✅ | ⏸ | ⏸ | Win: no drag and drop from Explorer |
-| C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: "Move up" only |
+| C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: Move up, Move down (e2e) and drag (not in the browser test) |
 | C-13.8 | Remove an item | §13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke |
 | C-13.9 | Play an item now | §13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke |
-| C-13.10 | "Open now" for a file or a link | §13 | ✅ | 🟨 | 🟨 | ⏸ | ⏸ | Win: links are only appended. Web: only when nothing is current |
+| C-13.10 | "Open now" for a file or a link | §13 | ✅ | 🟨 | 🟨 | ⏸ | ⏸ | Win: links are only appended. Web: "Open now…" for one file and in the link dialog; not in the browser test |
 | C-13.11 | Playlist limits and chunked adds | §13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th unit |
 | C-13.12 | Automatic matching: duration first, then name | §13.4, R12.6 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
 | C-13.13 | "Choose my file…" per item | §13.4, R12.6 | — | ✅ | ✅ | ⏸ | ⏸ | Web e2e |
-| C-13.14 | "Match my files…" (folder or several files) | §13.4, R12.6 | — | ✅ | 🟨 | ⏸ | ⏸ | Web: only by dropping files; no button, no folder |
+| C-13.14 | "Match my files…" (folder or several files) | §13.4, R12.6 | — | ✅ | ✅ | ⏸ | ⏸ | Web: files or a folder, "Matched n of m items" (e2e); checked by code review and tests on 2026-12-01, not by hand |
 | C-13.15 | "Pick your file" when an unmapped item comes up | §13.4 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit + e2e |
 | C-13.16 | Duration tolerance max(2 s, 0.5%) | §13.5, R12.7 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
 | C-13.17 | Name comparison | §13.5, R12.8 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
@@ -1440,7 +1440,7 @@ a file opened before creating a screen becomes its first item.
 |---|---|---|---|---|---|---|---|---|
 | C-14.1 | Add a link: direct URL or YouTube, detected | §13.6, R12.13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win unit; Web unit |
 | C-14.2 | Direct URL items play on every viewer | §13.6, R12.13 | — | ✅ | ✅ | ⏸ | ⏸ | Web: subject to the browser's codecs (C-15.3) |
-| C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | Both clients send `duration: null`, so the theatre never ends a URL item (Appendix B 18) |
+| C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ⬜ | ⬜ | 🟨 | ⏸ | ⏸ | Web: links probed before they're sent (AC 1). Th: no `item.duration` yet (AC 2, 3). Win: sends `duration: null` (Appendix B 18) |
 | C-14.4 | External items reach everyone automatically | §13.6, R12.15 | ✅ | — | — | — | — | Th smoke |
 | C-14.5 | YouTube player | §13.6, R12.11 | ✅ | ✅ | ⬜ | ⏸ | ⏸ | Th: `/yt` page. Win: WebView2. Web: shows "Use Kino for Windows" |
 | C-14.6 | YouTube sync rules | §14.13, R12.12 | — | ✅ | 🟨 | ⏸ | ⏸ | Win unit. Web: the settings exist in `sync.ts` but aren't used |
