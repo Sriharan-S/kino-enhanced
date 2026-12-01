@@ -139,10 +139,10 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
 | 19 | ✅ 1 | ✅ 2 · 🟨 6 | ✅ 8 | ⏸ 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 2 · 🟨 1 · ⬜ 2 | ⏸ 6 | ⏸ 6 |
-| 21 | ✅ 1 · ⬜ 13 | ✅ 1 · 🟨 1 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
+| 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 43 · ⬜ 47 · ⏸ 3** | **✅ 163 · 🟨 22 · ⬜ 76 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 168 · 🟨 42 · ⬜ 47 · ⏸ 3** | **✅ 163 · 🟨 22 · ⬜ 76 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -382,7 +382,7 @@ Acceptance criteria:
 |---|---|---|---|---|---|---|---|---|
 | C-2.1 | Versioned protocol spec with canonical examples | §19, R0.7 | ✅ | — | — | — | — | `protocol/README.md`, `protocol/examples/` (small drift: Appendix B 9) |
 | C-2.2 | Compatibility policy | §19.2, R0.8 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke (`update_required`); Win unit (old theatre, unknown types); Web unit (unknown types ignored) |
-| C-2.3 | Contract tests against `protocol/examples` | §19 | ⬜ | 🟨 | ⬜ | ⏸ | ⏸ | Th: CI only checks the files are valid JSON. Win: parses the server examples, but passes silently if the protocol folder is missing. Web: none |
+| C-2.3 | Contract tests against `protocol/examples` | §19 | ⬜ | 🟨 | ⬜ | ⏸ | ⏸ | Th: CI only checks the files are valid JSON. Win: parses the server examples, and is skipped (not passed) if the protocol folder is missing. Web: none |
 | C-2.4 | Theatre validates every message | §8.5, R1.11 | ✅ | — | — | — | — | Th smoke (forbidden, bad requests) |
 | C-2.5 | Error envelope and fatal closes | §19.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Close 4001 carries the error code as the reason; 4000 = replaced |
 
@@ -1839,7 +1839,7 @@ Acceptance criteria: an About page or dialog shows the version (and, on the web,
 |---|---|---|---|---|---|---|---|---|
 | C-21.1 | Theatre tests in CI | — | ✅ | — | — | — | — | Th unit, Th smoke |
 | C-21.2 | Client core unit tests in CI | — | — | ✅ | ✅ | ⏸ | ⏸ | Win: about 140 test cases; Web: Vitest |
-| C-21.3 | Live tests against a real theatre in CI | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: CI never sets `KINO_LIVE_THEATRE`, and unset live tests count as passed. Web: CI starts `wrangler dev` |
+| C-21.3 | Live tests against a real theatre in CI | — | — | ✅ | ✅ | ⏸ | ⏸ | Win: CI's `live` job runs them against `wrangler dev`; without a theatre they are skipped, not passed. Web: CI starts `wrangler dev` |
 | C-21.4 | Browser end-to-end test in CI | — | — | — | ✅ | — | — | Chrome only |
 | C-21.5 | UI test suite per client | — | — | ⬜ | 🟨 | ⏸ | ⏸ | Web e2e covers create, open, join, play, seek, pause and leave only |
 | C-21.6 | Release test checklist per platform | — | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | The manual part of the definition of done, written down |
