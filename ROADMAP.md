@@ -130,7 +130,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 9 | ✅ 4 | ✅ 5 | ✅ 2 · 🟨 3 | ⏸ 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 8 · 🟨 3 | ⏸ 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 21 · 🟨 5 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
-| 12 | — | ✅ 4 · 🟨 4 · ⬜ 2 | ✅ 6 · 🟨 1 · ⬜ 4 | ⏸ 11 | ⏸ 10 |
+| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 6 · 🟨 2 · ⬜ 6 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 15 · 🟨 4 · ⬜ 3 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 2 · 🟨 3 · ⬜ 5 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
@@ -141,8 +141,8 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 2 · 🟨 1 · ⬜ 2 | ⏸ 6 | ⏸ 6 |
 | 21 | ✅ 1 · ⬜ 13 | ✅ 1 · 🟨 1 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
-| 23 | ⬜ 23 | ⬜ 26 | ⬜ 28 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 169 · 🟨 35 · ⬜ 50 · ⏸ 3** | **✅ 128 · 🟨 52 · ⬜ 78 · ⏸ 3** | **⬜ 27 · ⏸ 230** | **⬜ 26 · ⏸ 229** |
+| 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | ⬜ 28 | ⬜ 27 | ⬜ 26 |
+| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 128 · 🟨 53 · ⬜ 80 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1221,14 +1221,17 @@ Acceptance criteria:
 | C-12.1 | Playback engine integration | §15.1–15.3, R10.1, R10.7 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: libmpv in a child window, works, but no automated test drives libmpv. Web: `<video>`, exercised by Web e2e |
 | C-12.2 | Core playback controls | §15.4, R10.2 | — | ✅ | ✅ | ⏸ | ⏸ | UI: manual; Web e2e (play, seek, pause) |
 | C-12.3 | Fine playback rate with pitch correction | §15.2, R10.3 | — | ✅ | ✅ | ⏸ | ⏸ | |
-| C-12.4 | Seek bar with hover preview time | §15.4 | — | ⬜ | ⬜ | ⏸ | ⏸ | Win sets `IsThumbToolTipEnabled="False"`; Web uses a plain range input |
-| C-12.5 | Audio track selection | §15.2, R10.4 | — | ✅ | ⬜ | ⏸ | ⏸ | Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
-| C-12.6 | Fullscreen | §15.4, R10.5 | — | ✅ | ✅ | ⏸ | ⏸ | UI: manual |
-| C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: a focused slider takes the arrow keys, nothing works while the YouTube view has focus, and seeking reads libmpv's position during YouTube items. Web: no ↑/↓, N, P or Home; a double-click on the picture is fullscreen only, and Space on a focused button presses only that button (e2e) |
+| C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: dragging shows the time (and chapter) in the thumb's tooltip; no hover preview yet. Web uses a plain range input |
+| C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
+| C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
+| C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: every key, whatever has focus except text entry (the YouTube view never takes focus; sliders, buttons and lists keep only their own keys); held toggles don't repeat; the mapping is unit-tested (`Shortcuts`); by-hand check pending. Web: no ↑/↓, N, P or Home; a double-click on the picture is fullscreen only, and Space on a focused button presses only that button (e2e) |
 | C-12.8 | Touch gestures | §15.4 | — | — | ⬜ | ⏸ | — | Web: phones and tablets |
 | C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: only `paused-for-cache` (spec also lists `core-idle` and `seeking`) |
 | C-12.10 | System media controls go through the screen | — | — | ⬜ | ✅ | ⏸ | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand |
 | C-12.11 | Keep the display awake while playing | — | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified |
+| C-12.12 | Player layout | §15.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending |
+| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key); by-hand check pending |
+| C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); by-hand check pending |
 
 #### C-12.1 Playback engine integration
 Acceptance criteria (§15.2): position readable every 250 ms or faster; playback rate settable in 0.001 steps with pitch
@@ -1251,7 +1254,7 @@ Acceptance criteria: hovering or focusing the seek bar shows the time under the 
 dragging shows the target time; the current time and duration are shown beside it; with keyboard focus, ←/→ move 5 s.
 
 #### C-12.5 Audio track selection
-Acceptance criteria: Picture and sound lists every audio track as "title · language · codec · channels"; choosing one
+Acceptance criteria: the audio track control lists every audio track as "title · language · codec · channels"; choosing one
 switches without losing sync; disabled when there is one track or none.
 
 #### C-12.6 Fullscreen
@@ -1281,6 +1284,31 @@ through the screen (with the same permissions), never straight to the local play
 #### C-12.11 Keep the display awake
 Acceptance criteria: the display doesn't sleep while a screen is playing (Windows `SetThreadExecutionState` or libmpv
 `stop-screensaver`; web Screen Wake Lock API, re-acquired when the tab becomes visible again); it may sleep while paused.
+
+#### C-12.12 Player layout
+Acceptance criteria (§15.4, the owner's layout of 2026-12-01):
+1. Top left: the current item's title, and below it the viewer count (it opens the viewers panel), the screen name, the
+   round trip to the theatre with a green, amber or red dot, and the theatre's name.
+2. Top right: Screen settings, shown only to someone who may change something on that page (`screen.settings` or
+   `screen.invite`); the invite stays reachable for everyone from the viewers panel.
+3. Above the bottom row: elapsed time, the seek bar with a mark at each chapter (when the file has chapters), and the
+   total time, both as hh:mm:ss.
+4. Bottom left: play/pause, 10 s back, 10 s forward, previous, next, then volume. Bottom right: audio track, subtitles,
+   chat (with the unread count), playlist, picture and sound, fullscreen.
+5. Every control is an icon (C-23.4 AC 1) with an accessible name and a tooltip that names its shortcut; one you may
+   not use is disabled, not hidden.
+
+#### C-12.13 Fullscreen controls fade
+Acceptance criteria: in fullscreen the bars lie over the video and fade out after 3 s without mouse or keyboard input
+while playing, and the pointer hides with them; moving the mouse or pressing any key brings both back; they stay while
+the pointer is on them, while one of their menus is open, and while paused; overlays (sync status, notices, reactions)
+move clear of the bars while they show. In a window the bars stay visible (C-23.6.1). With reduced motion the fade is
+at most 100 ms.
+
+#### C-12.14 Click and double-click on the video
+Acceptance criteria: a click on the video plays or pauses for everyone (`playback.toggle`) after a short wait, so that
+a double-click toggles fullscreen without playing or pausing; the pointer over the video is the normal arrow (never a
+resize cursor from the window frame); a click on the video takes focus out of a text field, so shortcuts work again.
 
 ---
 
@@ -1964,7 +1992,7 @@ The gate passes when **all** of these are true, and the check is recorded in C-2
 | C-23.3.5 | Elevation | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.3.6 | Motion | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.3.7 | Token pipeline (one source, generated per platform) | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
-| C-23.4 | Iconography and app icon | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
+| C-23.4 | Iconography and app icon | — | ⬜ | 🟨 | ⬜ | ⬜ | ⬜ | Win: the player bars use Fluent System Icons (`tools/make-icons.mjs`); the other screens not yet |
 | C-23.5 | Component library specification | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Sub-tasks C-23.5.1 to C-23.5.18 below |
 | C-23.6 | Layouts per form factor | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.6.1 | Desktop window | — | — | ⬜ | — | — | ⬜ | |
@@ -2230,7 +2258,8 @@ Acceptance criteria (for every C-23.5.n):
 - **C-23.6.1 Desktop window (Windows, Linux).** Width classes: compact (< 1000 px): side panel becomes an overlay drawer
   over the video; regular (1000–1599 px): side panel docked right, 340 px; wide (≥ 1600 px): 400 px. The side panel
   can be resized between 280 and 480 px and collapsed; its width is remembered locally. The video keeps its aspect ratio
-  with letterboxing; the controls bar hides after 3 s without input while playing and returns on mouse move or any key;
+  with letterboxing; in fullscreen the controls hide after 3 s without input while playing and return on mouse move or
+  any key, and in a window they stay visible (decided 2026-12-01, C-12.13);
   fullscreen hides the title bar and side panel (README 10.5). Minimum window size: 720×480.
 - **C-23.6.2 Responsive browser.** Breakpoints: 0–599 px (phone), 600–839 px (small tablet), 840–1199 px (panel docked,
   320 px), ≥ 1200 px (panel 360–400 px). Components use container queries, not page width. No horizontal scrolling at
@@ -2265,7 +2294,7 @@ every sub-task: (a) every state in the list is designed, including empty, loadin
 | C-23.7.2 | Create screen | Name is the first field and gets focus; Hide from lobby appears only when Private is on (§6.1); unavailable theatres can't be chosen; the suggested theatre shows its ping; max viewers 2–25 with the default 10 visible; the Create button stays disabled with the reason shown until the form is valid |
 | C-23.7.3 | Join by code or link, and password | The code field accepts a pasted link; "looking on N theatres" progress; not found, unreachable theatres and full get distinct messages; the password prompt opens in place (§10.4) with the screen name; wrong password keeps the field and says so; the rate limit message gives the wait time |
 | C-23.7.4 | Screen view | Video first; top bar with screen name, private icon, code (if allowed, C-6.11), theatre and connection state; side panel per C-23.6; sync status always visible in the controls; who is host or acting host visible without opening the panel |
-| C-23.7.5 | Player controls | Play/pause, previous, next, seek bar with preview (§15.4), time and duration, volume with boost zone, subtitles, audio track, picture and sound, fullscreen; controls you lack permission for are shown disabled with a tooltip saying why, not hidden, except moderation; auto-hide after 3 s |
+| C-23.7.5 | Player controls | Play/pause, previous, next, seek bar with preview (§15.4), time and duration, volume with boost zone, subtitles, audio track, picture and sound, fullscreen; controls you lack permission for are shown disabled with a tooltip saying why, not hidden, except moderation; auto-hide after 3 s in fullscreen (in a window they stay, C-23.6.1) |
 | C-23.7.6 | Side panel and tabs | Viewers, Playlist, Chat tabs with counts and the chat unread badge (README 16.1); remembers the last tab; arrow keys move between tabs |
 | C-23.7.7 | Viewers and viewer actions | Row: name, "you", host or acting host or co-host #n, role chips, device icon, latency bars with ms, sync status icon and label, muted, reconnecting; away co-hosts listed separately (README 2.7); the actions menu shows only actions you may take on that viewer (rank and permission) |
 | C-23.7.8 | Playlist | Add files, add folder, add link, match my files; drag handle plus Move up and Move down (WCAG 2.5.7); kind icon (local, link, YouTube); your match state (match, different name, length differs, no file); current item marked; auto-advance toggle |
