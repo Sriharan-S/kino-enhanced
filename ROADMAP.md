@@ -123,26 +123,26 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 2 | ✅ 4 · ⬜ 1 | ✅ 2 · 🟨 1 | ✅ 2 · ⬜ 1 | ⏸ 3 | ⏸ 3 |
 | 3 | ✅ 6 · ⬜ 1 | ✅ 6 · 🟨 3 | ✅ 8 · 🟨 1 | ⏸ 9 | ⏸ 9 |
 | 4 | ✅ 4 · ⬜ 1 | ✅ 9 · 🟨 3 · ⬜ 1 | ✅ 8 · 🟨 4 · ⬜ 1 | ⏸ 13 | ⏸ 13 |
-| 5 | ✅ 22 · 🟨 3 | ✅ 19 · 🟨 3 | ✅ 20 · 🟨 2 | ⏸ 22 | ⏸ 22 |
-| 6 | ✅ 7 · ⬜ 1 | ✅ 6 · 🟨 2 · ⬜ 1 | ✅ 5 · 🟨 3 · ⬜ 1 | ⏸ 9 | ⏸ 9 |
-| 7 | ✅ 8 | ✅ 6 | 🟨 6 | ⏸ 6 | ⏸ 6 |
-| 8 | ✅ 12 | ✅ 11 · 🟨 2 | ✅ 3 · 🟨 10 | ⏸ 13 | ⏸ 13 |
-| 9 | ✅ 4 | ✅ 5 | ✅ 2 · 🟨 3 | ⏸ 5 | ⏸ 5 |
-| 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 8 · 🟨 3 | ⏸ 11 | ⏸ 11 |
-| 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 21 · 🟨 5 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
-| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 6 · 🟨 3 · ⬜ 5 | ⏸ 14 | ⏸ 13 |
+| 5 | ✅ 22 · 🟨 3 | ✅ 19 · 🟨 3 | ✅ 22 | ⏸ 22 | ⏸ 22 |
+| 6 | ✅ 7 · ⬜ 1 | ✅ 6 · 🟨 2 · ⬜ 1 | ✅ 8 · ⬜ 1 | ⏸ 9 | ⏸ 9 |
+| 7 | ✅ 8 | ✅ 6 | ✅ 6 | ⏸ 6 | ⏸ 6 |
+| 8 | ✅ 12 | ✅ 11 · 🟨 2 | ✅ 11 · 🟨 2 | ⏸ 13 | ⏸ 13 |
+| 9 | ✅ 4 | ✅ 5 | ✅ 5 | ⏸ 5 | ⏸ 5 |
+| 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⏸ 11 | ⏸ 11 |
+| 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 26 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
+| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 8 · 🟨 1 · ⬜ 5 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 15 · 🟨 4 · ⬜ 3 | ⏸ 22 | ⏸ 22 |
-| 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 2 · 🟨 3 · ⬜ 5 | ⏸ 10 | ⏸ 10 |
+| 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 3 · 🟨 2 · ⬜ 5 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 2 · ⬜ 5 | ⏸ 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 3 · ⬜ 1 | 🟨 2 · ⬜ 9 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
-| 19 | ✅ 1 | ✅ 2 · 🟨 6 | ✅ 7 · 🟨 1 | ⏸ 8 | ⏸ 8 |
+| 19 | ✅ 1 | ✅ 2 · 🟨 6 | ✅ 8 | ⏸ 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 2 · 🟨 1 · ⬜ 2 | ⏸ 6 | ⏸ 6 |
 | 21 | ✅ 1 · ⬜ 13 | ✅ 1 · 🟨 1 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | ⬜ 28 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 128 · 🟨 54 · ⬜ 79 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 162 · 🟨 20 · ⬜ 79 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -628,8 +628,8 @@ enforces capacity (`full`) for joins by code; the owner is never refused for cap
 | C-5.11.6 | Auto-advance | §6.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke |
 | C-5.11.7 | Buffering policy | §6.3, §14.10 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke. Web: Keep playing / Wait for everyone (unit) |
 | C-5.12 | Lifecycle timers | §6.5, R2.11, R4.5 | 🟨 | — | — | — | — | Implemented; the 5 and 15 minute closes have no automated test |
-| C-5.13 | Close the screen | §6.5, R2.11 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: see sub-tasks; by-hand check pending |
-| C-5.13.1 | Host closes, with confirmation | §6.5 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: "Close screen…" in Settings for the host only (not the acting host), asks "Close the screen for everyone?" (browser test); by-hand check pending |
+| C-5.13 | Close the screen | §6.5, R2.11 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke. Web: see sub-tasks; checked by code review and tests on 2026-12-01, not by hand |
+| C-5.13.1 | Host closes, with confirmation | §6.5 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: "Close screen…" in Settings for the host only (not the acting host), asks "Close the screen for everyone?" (browser test); checked by code review and tests on 2026-12-01, not by hand |
 | C-5.13.2 | Everyone else returns to the lobby with the reason | §6.5 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web live; the theatre's own reason is shown ("The host closed the screen."), browser test |
 
 #### C-5.1 Terminology
@@ -727,15 +727,15 @@ Acceptance criteria: after closing, the code no longer resolves and the screen i
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-6.1 | Screen code: 6 characters, Crockford base32, unique per theatre | §6.2, R8.1 | ✅ | — | — | — | — | Th unit |
-| C-6.2 | Code entry: normalised, and accepts a pasted link | §11 | ✅ | 🟨 | 🟨 | ⏸ | ⏸ | Win: typed codes aren't normalised by the client. Web: spaces and dashes ignored, a pasted invite link joins that screen (browser test); by-hand check pending |
+| C-6.2 | Code entry: normalised, and accepts a pasted link | §11 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: typed codes aren't normalised by the client. Web: spaces and dashes ignored, a pasted invite link joins that screen (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: spaces were kept and the letter s dropped |
 | C-6.3 | Invite link formats | §11, §21.1, R8.2 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
 | C-6.4 | Directory join page | §11, §21.1 | ✅ | — | — | — | — | UI: manual |
 | C-6.5 | Join by code across every theatre | §10.4, R8.3 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web live (resolve), UI: manual |
 | C-6.6 | Private join: password prompt in place | §11, R8.4 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live; Web live |
 | C-6.7 | Password security and attempt limits | §11, R8.5 | ✅ | — | — | — | — | Th smoke (6th wrong password limited) |
 | C-6.8 | Members rejoin without the password | §6.4 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Web live. Win: reconnects skip it; not checked whether a later join from the lobby still asks |
-| C-6.9 | Invite panel: code and links with copy | §11 | — | ✅ | 🟨 | ⏸ | ⏸ | Web: code, Copy code, invite and browser links, sharing sentence (adds "ask me for the password" when private) (browser test); by-hand check pending |
-| C-6.10 | Regenerate the code | §11, R8.6 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: asks first; the new code reaches every client and the old one stops resolving (browser test); by-hand check pending |
+| C-6.9 | Invite panel: code and links with copy | §11 | — | ✅ | ✅ | ⏸ | ⏸ | Web: code, Copy code, invite and browser links, sharing sentence (adds "ask me for the password" when private) (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-6.10 | Regenerate the code | §11, R8.6 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke. Web: asks first; the new code reaches every client and the old one stops resolving (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the address bar follows the new code |
 | C-6.11 | `screen.invite` controls who sees the code | §8.1 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | Spec and code disagree (Appendix B 8); decide first |
 | C-6.12 | Opening invite links on each platform | §11 | — | ✅ | ✅ | ⏸ | ⏸ | Win: `kino://` handler + single instance; Web: `#theatre/code` in the address |
 
@@ -819,14 +819,14 @@ Acceptance criteria:
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-7.1 | Appoint and remove co-hosts | §7.1, R4.1 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke; Win live. Web: "Make co-host" / "Remove co-host" in the host's viewer menu, full ordered list sent (unit, browser test); by-hand check pending |
-| C-7.2 | Co-host priority order | §7.1, R4.1 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: "Move up (takes over sooner)" / "Move down" (unit); by-hand check pending |
-| C-7.3 | Away co-hosts listed | §7.1, R2.7 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: "Away: name (co-host #n)" rows from `cohosts`, with remove and reorder; by-hand check pending |
-| C-7.4 | Acting host takes over the timeline | §7.2, R4.2 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke; Win live. Web: badge and engine switch; live test `a co-host stands in while the host is away`; by-hand check pending |
-| C-7.5 | Acting host limits | §7.2 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: the acting host is never offered co-host changes, ownership or closing, or actions on co-hosts (unit); by-hand check pending |
+| C-7.1 | Appoint and remove co-hosts | §7.1, R4.1 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live. Web: "Make co-host" / "Remove co-host" in the host's viewer menu, full ordered list sent (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-7.2 | Co-host priority order | §7.1, R4.1 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: "Move up (takes over sooner)" / "Move down" (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-7.3 | Away co-hosts listed | §7.1, R2.7 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: "Away: name (co-host #n)" rows from `cohosts`, with remove and reorder; checked by code review and tests on 2026-12-01, not by hand |
+| C-7.4 | Acting host takes over the timeline | §7.2, R4.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live. Web: badge and engine switch; live test `a co-host stands in while the host is away`; checked by code review and tests on 2026-12-01, not by hand |
+| C-7.5 | Acting host limits | §7.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: the acting host is never offered co-host changes, ownership or closing, or actions on co-hosts (unit); checked by code review and tests on 2026-12-01, not by hand |
 | C-7.6 | No co-host present | §7.3, R4.3 | ✅ | — | — | — | — | |
 | C-7.7 | Host returns and takes over | §7.4, R4.4 | ✅ | — | — | — | — | Th smoke. Client side is C-7.4 |
-| C-7.8 | Transfer ownership | §7.5, R4.6 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: "Make host…" asks "Make X the host? You become co-host #1"; browser test hands over and back; by-hand check pending |
+| C-7.8 | Transfer ownership | §7.5, R4.6 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke. Web: "Make host…" asks "Make X the host? You become co-host #1"; browser test hands over and back; checked by code review and tests on 2026-12-01, not by hand |
 
 #### C-7.1 Appoint and remove co-hosts
 Acceptance criteria: only the host (not the acting host) sees "Make co-host" and "Remove co-host" in a viewer's menu;
@@ -876,19 +876,19 @@ host name updates.
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-8.1 | Permission catalogue (19 permissions) | §8.1, R5.1 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th unit; Win unit (`Rank_matches_the_theatre`) |
-| C-8.2 | Role model and limits | §8.2, R5.2 | ✅ | 🟨 | 🟨 | ⏸ | ⏸ | Th unit. Win: the 20-role cap isn't checked before sending. Web: name 1–32, colour or none, rank 1 to your rank − 1; "New role" disabled at 20 with the reason; by-hand check pending |
+| C-8.2 | Role model and limits | §8.2, R5.2 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Th unit. Win: the 20-role cap isn't checked before sending. Web: name 1–32, colour or none, rank 1 to your rank − 1; "New role" disabled at 20 with the reason; checked by code review and tests on 2026-12-01, not by hand |
 | C-8.3 | Default roles | §8.3, R5.3 | ✅ | — | — | — | — | Th unit |
 | C-8.4 | Resolution order; effective permissions from the theatre | §8.4 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th unit; Win unit (parse); clients never compute permissions |
-| C-8.5 | Roles page | §8.2, R5.4 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke; Win UI: manual. Web: roles page from the Viewers tab; theatre rejections shown on the page; by-hand check pending |
-| C-8.5.1 | List roles by rank, with colour | §8.2 | — | ✅ | 🟨 | ⏸ | ⏸ | Web: by rank, with colour dot and rank; locked roles marked; by-hand check pending |
-| C-8.5.2 | Create a role | §8.2 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: browser test creates a role; permissions you don't hold are disabled with "You don't have this permission"; by-hand check pending |
-| C-8.5.3 | Edit a role | §8.2 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: only roles below you (unit); by-hand check pending |
-| C-8.5.4 | Delete a role | §8.2 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: custom roles below you, with confirmation (unit); by-hand check pending |
-| C-8.5.5 | Built-in roles: Viewer permissions only; Co-host read-only | §8.3 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: Viewer permissions only; Co-host read-only (unit); by-hand check pending |
-| C-8.6 | Assign roles to viewers | §8.2, R5.5 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: role toggles in the viewer menu, only with `roles.assign`, for roles and viewers below you (unit, browser test); by-hand check pending |
-| C-8.7 | Per-viewer overrides: Inherit, Allow, Deny | §8.4, R5.6 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: "Permissions…" with Inherit (showing what roles give), Allow (disabled when you don't hold it) and Deny; full lists sent (browser test); by-hand check pending |
+| C-8.5 | Roles page | §8.2, R5.4 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke; Win UI: manual. Web: roles page from the Viewers tab; theatre rejections shown on the page; fixed in the review: a refused create or edit now shows on the roles page (it closed first); not covered by a test |
+| C-8.5.1 | List roles by rank, with colour | §8.2 | — | ✅ | ✅ | ⏸ | ⏸ | Web: by rank, with colour dot and rank; locked roles marked; checked by code review and tests on 2026-12-01, not by hand |
+| C-8.5.2 | Create a role | §8.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: browser test creates a role; permissions you don't hold are disabled with "You don't have this permission"; checked by code review and tests on 2026-12-01, not by hand |
+| C-8.5.3 | Edit a role | §8.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: only roles below you (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-8.5.4 | Delete a role | §8.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: custom roles below you, with confirmation (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-8.5.5 | Built-in roles: Viewer permissions only; Co-host read-only | §8.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: Viewer permissions only; Co-host read-only (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-8.6 | Assign roles to viewers | §8.2, R5.5 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: role toggles in the viewer menu, only with `roles.assign`, for roles and viewers below you (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-8.7 | Per-viewer overrides: Inherit, Allow, Deny | §8.4, R5.6 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: "Permissions…" with Inherit (showing what roles give), Allow (disabled when you don't hold it) and Deny; full lists sent (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review (theatre): keeping an allow someone else granted no longer refuses the save |
 | C-8.8 | Enforcement in the Screen DO | §8.5, R5.7 | ✅ | — | — | — | — | Th unit, Th smoke (no escalation) |
-| C-8.9 | Permission-aware UI | §8.5, R5.8 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: everything except `screen.invite` (C-6.11). Web: playback, playlist, settings, ready check, invite, chat, moderation and roles follow the effective permissions; by-hand check pending |
+| C-8.9 | Permission-aware UI | §8.5, R5.8 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: everything except `screen.invite` (C-6.11). Web: playback, playlist, settings, ready check, invite, chat, moderation and roles follow the effective permissions; fixed in the review: links follow `playlist.add_external`, files `playlist.add` (links needed both); not covered by a test |
 | C-8.10 | Roles shown in the viewer list | §8.2, R2.7 | — | ✅ | ✅ | ⏸ | ⏸ | Win: role names as text with a colour dot. Web: role chips with a colour dot (browser test) |
 
 #### C-8.1 Permission catalogue
@@ -955,9 +955,9 @@ readable (a dot or bar, not coloured text on its own; see C-23.3.1).
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-9.1 | Chat mute and unmute | §9, R6.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke (muted can't chat). Web: menu action; the muted viewer's input says why; icon for everyone (browser test) |
-| C-9.2 | Kick | §9, R6.1 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke; Win live. Web: back to the lobby with "You were removed from the screen.", can rejoin (browser test); by-hand check pending |
-| C-9.3 | Ban | §9, R6.2 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: asks "Ban X from this screen? They can't come back."; removed, and rejoining is refused (browser test); by-hand check pending |
-| C-9.4 | Viewer actions menu, filtered by rank and permission | §8.2, §8.5 | — | ✅ | 🟨 | ⏸ | ⏸ | Win UI: manual. Web: ⋯ menu per viewer with only the allowed actions, "No actions available" otherwise, never for yourself (unit, browser test); by-hand check pending |
+| C-9.2 | Kick | §9, R6.1 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live. Web: back to the lobby with "You were removed from the screen.", can rejoin (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-9.3 | Ban | §9, R6.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke. Web: asks "Ban X from this screen? They can't come back."; removed, and rejoining is refused (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-9.4 | Viewer actions menu, filtered by rank and permission | §8.2, §8.5 | — | ✅ | ✅ | ⏸ | ⏸ | Win UI: manual. Web: ⋯ menu per viewer with only the allowed actions, "No actions available" otherwise, never for yourself (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
 | C-9.5 | Being kicked or banned | §9 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win UI: manual. Web: the theatre's own reason (browser test) |
 
 #### C-9.1 Chat mute
@@ -994,10 +994,10 @@ Acceptance criteria: the client stops reconnecting and returns to the lobby with
 |---|---|---|---|---|---|---|---|---|
 | C-10.1 | Viewer rows: name, you, host, acting host, co-host #n | §12, R2.7 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Win unit (parse); UI: manual |
 | C-10.2 | Device reported in `hello` | §12, R9.1 | ✅ | ✅ | ✅ | ⏸ | ⏸ | `windows`, `web` (`linux`, `android` later) |
-| C-10.3 | Device icon per viewer | §12, R9.2 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: shows the device as text, not an icon. Web: Windows, Linux, Android and web icons with the name as tooltip and accessible name; by-hand check pending |
+| C-10.3 | Device icon per viewer | §12, R9.2 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: shows the device as text, not an icon. Web: Windows, Linux, Android and web icons with the name as tooltip and accessible name; checked by code review and tests on 2026-12-01, not by hand; the icons' look not seen by a person |
 | C-10.4 | Show devices off: no devices sent or shown | §12, R9.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke |
-| C-10.5 | Own latency, updated live | §12, R9.4 | — | ✅ | 🟨 | ⏸ | ⏸ | Win: in the sync overlay. Web: "Your ping" in the Viewers tab and in the player bar, with bands, after every clock sync; by-hand check pending |
-| C-10.6 | Others' latency with colour bands | §12, R9.5 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: "45 ms" with a green, yellow or red dot (unit), "–" when unknown; by-hand check pending |
+| C-10.5 | Own latency, updated live | §12, R9.4 | — | ✅ | ✅ | ⏸ | ⏸ | Win: in the sync overlay. Web: "Your ping" in the Viewers tab and in the player bar, with bands, after every clock sync; checked by code review and tests on 2026-12-01, not by hand |
+| C-10.6 | Others' latency with colour bands | §12, R9.5 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: "45 ms" with a green, yellow or red dot (unit), "–" when unknown; checked by code review and tests on 2026-12-01, not by hand; the colours not seen by a person |
 | C-10.7 | RTT reported after every clock sync | §12, §14.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | |
 | C-10.8 | Sync status per viewer (six states) | §12, R9.6 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win emoji, Web coloured words |
 | C-10.9 | Status reporter: on change only, buffering after 2 s | §12, §14.10 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
@@ -1074,12 +1074,12 @@ same tests.
 | C-11.16 | Late join and reconnect catch-up | §14.11, R11.11 | — | ✅ | ✅ | ⏸ | ⏸ | Win live; Web live + e2e. Reconnect burst size: C-3.7 |
 | C-11.17 | Buffering policy "Wait for everyone" | §14.10, R11.12 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live; Web UI: manual. The setting itself is C-5.11.7 |
 | C-11.18 | Playlist transitions | §14.12, R11.13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win unit; Web unit |
-| C-11.19 | Ready check | §14.14, R11.14 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke; Win live. Web: see sub-tasks; by-hand check pending |
-| C-11.19.1 | Start a ready check | §14.14 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: "Ready check" in the top bar with `screen.ready_check` (browser test); by-hand check pending |
+| C-11.19 | Ready check | §14.14, R11.14 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live. Web: see sub-tasks; checked by code review and tests on 2026-12-01, not by hand |
+| C-11.19.1 | Start a ready check | §14.14 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: "Ready check" in the top bar with `screen.ready_check` (browser test); checked by code review and tests on 2026-12-01, not by hand |
 | C-11.19.2 | Prompt with Ready and Not yet | §14.14 | ✅ | ✅ | ✅ | ⏸ | ⏸ | |
-| C-11.19.3 | Live tally | §14.14 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: "n of m ready" among connected viewers (unit, browser test); by-hand check pending |
-| C-11.19.4 | 30 s countdown | §14.14 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: seconds left from the theatre's deadline (browser test); by-hand check pending |
-| C-11.19.5 | Result shown | §14.14 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Web: "Everyone is ready" or "Ready check: n of m ready" for 5 s, and in chat (browser test); by-hand check pending |
+| C-11.19.3 | Live tally | §14.14 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: "n of m ready" among connected viewers (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-11.19.4 | 30 s countdown | §14.14 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: seconds left from the theatre's deadline (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-11.19.5 | Result shown | §14.14 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: "Everyone is ready" or "Ready check: n of m ready" for 5 s, and in chat (browser test); checked by code review and tests on 2026-12-01, not by hand |
 | C-11.20 | Personal sync offset | §14.15, R11.15 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit. Web: ⏱ control in the player bar, −2000 to +2000 ms, local only, remembered (browser test) |
 | C-11.21 | Sync readout for the viewer | §14 | — | ✅ | ✅ | ⏸ | ⏸ | Zone, drift, rate. UI: manual |
 | C-11.22 | Shared sync test vectors across engines | §14 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | Today the tests are ported by hand |
@@ -1224,14 +1224,14 @@ Acceptance criteria:
 | C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: dragging shows the time (and chapter) in the thumb's tooltip; no hover preview yet. Web uses a plain range input |
 | C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
 | C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
-| C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home). By-hand check pending on both |
+| C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | ✅ | ⏸ | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home); checked by code review and tests on 2026-12-01, not by hand. Win: by-hand check pending |
 | C-12.8 | Touch gestures | §15.4 | — | — | ⬜ | ⏸ | — | Web: phones and tablets |
 | C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: only `paused-for-cache` (spec also lists `core-idle` and `seeking`) |
 | C-12.10 | System media controls go through the screen | — | — | ⬜ | ✅ | ⏸ | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand |
 | C-12.11 | Keep the display awake while playing | — | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified |
 | C-12.12 | Player layout | §15.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending |
-| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move). By-hand check pending on both |
-| C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); by-hand check pending |
+| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move); fixed in the review: notices and toasts move clear of the bars; a pause by anyone brings them back; a tap that wakes the bars doesn't also play or pause; not covered by a test |
+| C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); checked by code review and tests on 2026-12-01, not by hand |
 
 #### C-12.1 Playback engine integration
 Acceptance criteria (§15.2): position readable every 250 ms or faster; playback rate settable in 0.001 steps with pitch
@@ -1448,7 +1448,7 @@ a file opened before creating a screen becomes its first item.
 | C-14.8 | End of a YouTube item: wait for everyone, host can skip | §14.13 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: can't play YouTube yet (C-14.5), so it sends `item.ended` at once and tells the viewer; it never blocks the screen (live test, and the browser test moves past a YouTube item). ✅ once the web plays YouTube and sends `item.ended` at the real end |
 | C-14.9 | YouTube titles | §13.6 | — | ✅ | ⬜ | ⏸ | ⏸ | Win: oEmbed. Web: names items "YouTube {id}" |
 | C-14.10 | YouTube errors explained | §15.5 | — | ✅ | ⬜ | ⏸ | ⏸ | Embedding disabled, private, removed |
-| C-14.11 | A link that won't play says why | §15.5 | — | ⬜ | 🟨 | ⏸ | ⏸ | Win: libmpv's "Can't play this file" in the overlay (C-19.4). Web: names a refusal ("The link answered 403…"), a web page, or a network error (unit, e2e); by-hand check pending |
+| C-14.11 | A link that won't play says why | §15.5 | — | ⬜ | ✅ | ⏸ | ⏸ | Win: libmpv's "Can't play this file" in the overlay (C-19.4). Web: names a refusal ("The link answered 403…"), a web page, or a network error (unit, e2e); checked by code review and tests on 2026-12-01, not by hand |
 
 #### C-14.11 A link that won't play
 Acceptance criteria: when a link doesn't play, the message says which of these it is when the client can tell: the
@@ -1732,7 +1732,7 @@ Acceptance criteria: without `chat.send`, or when muted, the input is disabled w
 | C-19.5 | `update_required` tells people to update | §19.2 | — | ✅ | ✅ | ⏸ | ⏸ | |
 | C-19.6 | Form errors shown where the form is | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: settings-page errors go to a hidden overlay |
 | C-19.7 | Progress for slow actions | — | — | ✅ | ✅ | ⏸ | ⏸ | Connecting, joining, creating, reading files |
-| C-19.8 | Diagnostics log anyone can save | — | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: `--synclog` launch flag (engine status every tick; no anchors or commands, no menu item). Web: "Download diagnostics" in Screen settings (unit, e2e); by-hand check pending |
+| C-19.8 | Diagnostics log anyone can save | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: `--synclog` launch flag (engine status every tick; no anchors or commands, no menu item). Web: "Download diagnostics" in Screen settings (unit, e2e); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the host's log held the names of files it added |
 
 #### C-19.1 Error wording
 Acceptance criteria: each code in protocol §4.4 has client wording: `wrong_password` "Wrong password."; `full` "This
