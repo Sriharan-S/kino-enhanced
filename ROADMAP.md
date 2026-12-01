@@ -130,7 +130,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | ⏸ 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⏸ 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 26 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
-| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 8 · 🟨 1 · ⬜ 5 | ⏸ 14 | ⏸ 13 |
+| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 8 · 🟨 2 · ⬜ 4 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 15 · 🟨 4 · ⬜ 3 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 3 · 🟨 2 · ⬜ 5 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
@@ -141,8 +141,8 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 2 · 🟨 1 · ⬜ 2 | ⏸ 6 | ⏸ 6 |
 | 21 | ✅ 1 · ⬜ 13 | ✅ 1 · 🟨 1 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
-| 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | ⬜ 28 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 162 · 🟨 20 · ⬜ 79 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
+| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 162 · 🟨 22 · ⬜ 77 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1229,7 +1229,7 @@ Acceptance criteria:
 | C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: only `paused-for-cache` (spec also lists `core-idle` and `seeking`) |
 | C-12.10 | System media controls go through the screen | — | — | ⬜ | ✅ | ⏸ | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand |
 | C-12.11 | Keep the display awake while playing | — | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified |
-| C-12.12 | Player layout | §15.4 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending |
+| C-12.12 | Player layout | §15.4 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; no chapter marks (browsers don't expose a file's chapters); e2e, not checked by hand |
 | C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move); fixed in the review: notices and toasts move clear of the bars; a pause by anyone brings them back; a tap that wakes the bars doesn't also play or pause; not covered by a test |
 | C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); checked by code review and tests on 2026-12-01, not by hand |
 
@@ -1992,7 +1992,7 @@ The gate passes when **all** of these are true, and the check is recorded in C-2
 | C-23.3.5 | Elevation | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.3.6 | Motion | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.3.7 | Token pipeline (one source, generated per platform) | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
-| C-23.4 | Iconography and app icon | — | ⬜ | 🟨 | ⬜ | ⬜ | ⬜ | Win: the player bars use Fluent System Icons (`tools/make-icons.mjs`); the other screens not yet |
+| C-23.4 | Iconography and app icon | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | Win and Web: the player bars use Fluent System Icons (`tools/make-icons.mjs`, `scripts/make-icons.mjs`); the other screens not yet |
 | C-23.5 | Component library specification | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Sub-tasks C-23.5.1 to C-23.5.18 below |
 | C-23.6 | Layouts per form factor | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.6.1 | Desktop window | — | — | ⬜ | — | — | ⬜ | |
