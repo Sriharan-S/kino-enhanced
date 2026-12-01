@@ -135,14 +135,14 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 2 · ⬜ 5 | ⏸ 7 | ⏸ 7 |
-| 17 | ✅ 6 | ✅ 8 · 🟨 4 | 🟨 2 · ⬜ 9 | ⏸ 12 | ⏸ 12 |
+| 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
 | 19 | ✅ 1 | ✅ 2 · 🟨 6 | ✅ 8 | ⏸ 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 2 · 🟨 1 · ⬜ 2 | ⏸ 6 | ⏸ 6 |
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 168 · 🟨 43 · ⬜ 46 · ⏸ 3** | **✅ 171 · 🟨 20 · ⬜ 70 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 168 · 🟨 43 · ⬜ 46 · ⏸ 3** | **✅ 175 · 🟨 24 · ⬜ 62 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1601,18 +1601,18 @@ the protocol types confirms it.
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-17.1 | Load an external subtitle file | §17.1, R15.1 | — | ✅ | ⬜ | ⏸ | ⏸ | |
-| C-17.2 | A same-named file next to the video | §17.1, R15.1 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: left to libmpv's default and not offered as a choice. Web: needs folder access |
-| C-17.3 | Formats: SRT, WebVTT, ASS/SSA | §17.1, R15.2 | ✅ | ✅ | ⬜ | ⏸ | ⏸ | Win unit |
+| C-17.1 | Load an external subtitle file | §17.1, R15.1 | — | ✅ | ✅ | ⏸ | ⏸ | |
+| C-17.2 | A same-named file next to the video | §17.1, R15.1 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: left to libmpv's default and not offered as a choice. Web: needs folder access |
+| C-17.3 | Formats: SRT, WebVTT, ASS/SSA | §17.1, R15.2 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Win unit |
 | C-17.4 | Embedded tracks ("In the file") | §17.1, R15.2 | — | ✅ | ⬜ | ⏸ | ⏸ | |
 | C-17.5 | Subtitles belong to one playlist item | §17.1, R15.3 | ✅ | — | — | — | — | Th smoke (deleted with the item) |
-| C-17.6 | "Also share with viewers" (upload) | §17.2, R15.4, R15.6 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke; Win live. Web: `uploadSubtitle` exists, no UI |
-| C-17.7 | Stop sharing (unshare) | §17.2 | ✅ | 🟨 | ⬜ | ⏸ | ⏸ | Th smoke. Win: "Stop sharing this file" in Subtitles; by-hand check pending. |
-| C-17.8 | Download shared subtitles | §17.2, R15.6 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Win live. Web: `downloadSubtitle` exists, no UI |
-| C-17.9 | Viewer's choice per item | §17.3, R15.5 | — | ✅ | ⬜ | ⏸ | ⏸ | |
-| C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | ⬜ | ⏸ | ⏸ | Win unit |
-| C-17.11 | Style | §17.4, R15.8 | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: no outline colour |
-| C-17.12 | "{name} shared subtitles" announcement | §17.2 | ✅ | ✅ | ⬜ | ⏸ | ⏸ | Web: no chat to show it in |
+| C-17.6 | "Also share with viewers" (upload) | §17.2, R15.4, R15.6 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live. Web: `uploadSubtitle` exists, no UI |
+| C-17.7 | Stop sharing (unshare) | §17.2 | ✅ | 🟨 | 🟨 | ⏸ | ⏸ | Th smoke. Win: "Stop sharing this file" in Subtitles; by-hand check pending. |
+| C-17.8 | Download shared subtitles | §17.2, R15.6 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Win live. Web: `downloadSubtitle` exists, no UI |
+| C-17.9 | Viewer's choice per item | §17.3, R15.5 | — | ✅ | 🟨 | ⏸ | ⏸ | |
+| C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | 🟨 | ⏸ | ⏸ | Win unit |
+| C-17.11 | Style | §17.4, R15.8 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: no outline colour |
+| C-17.12 | "{name} shared subtitles" announcement | §17.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: no chat to show it in |
 | C-17.13 | No subtitles for YouTube items | §17.1 | — | 🟨 | — | ⏸ | ⏸ | Win: the Subtitles flyout still opens on YouTube items |
 
 #### C-17.1 Load a file
