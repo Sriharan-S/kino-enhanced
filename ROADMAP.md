@@ -845,7 +845,7 @@ Acceptance criteria: co-hosts who aren't connected are listed under the viewers 
 Acceptance criteria:
 1. When the host is disconnected, the highest-priority present co-host becomes acting host (`actingHost: true`) without
    interrupting playback; the theatre posts "{name} is standing in for the host".
-2. The acting host's client becomes the timeline authority (re-anchors, C-11.15); everyone sees an "acting host" badge.
+2. The acting host's client takes over the host's controls; everyone sees an "acting host" badge.
 3. If the acting host leaves too, the next present co-host takes over.
 4. An automated test covers takeover and the client's switch to timeline authority.
 
@@ -1070,7 +1070,7 @@ same tests.
 | C-11.12 | Smooth rate controller with pitch correction | §14.8, R10.3, R11.8 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit + e2e |
 | C-11.13 | Hard seek with learned seek latency | §14.9, R11.9 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
 | C-11.14 | Late anchors | §14.5 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
-| C-11.15 | Host re-anchor | §14.5, R11.10 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th: `at` clamped to ±2 s; Win unit; Web unit |
+| C-11.15 | One timeline: no host re-anchor | §14.5, R11.10 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Since 2026-12-01 the theatre ignores `reanchor` and every player, the host's too, follows the anchor (speed for small drift, a seek for a big one). Th: ignored; Win unit (`A_player_that_jumps_to_0_by_itself_is_put_back_and_nothing_else_moves`); Web unit (same) and browser test |
 | C-11.16 | Late join and reconnect catch-up | §14.11, R11.11 | — | ✅ | ✅ | ⏸ | ⏸ | Win live; Web live + e2e. Reconnect burst size: C-3.7 |
 | C-11.17 | Buffering policy "Wait for everyone" | §14.10, R11.12 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live; Web UI: manual. The setting itself is C-5.11.7 |
 | C-11.18 | Playlist transitions | §14.12, R11.13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win unit; Web unit |
@@ -1152,13 +1152,15 @@ the limit holds back a needed seek, the rate stays 1.00×.
 
 #### C-11.14 Late anchors
 Acceptance criteria: on the first playing step after an anchor that arrived after its `at`: a viewer hard-seeks at once
-if `|d| > 3 s`; the host seeks at once if the anchor moved the timeline by more than 0.25 s and the host is more than
-0.25 s from it; the host's own re-anchors never trigger this.
+if `|d| > 3 s`; the host does the same (since 2026-12-01 it follows the timeline like everyone, C-11.15).
 
-#### C-11.15 Host re-anchor
-Acceptance criteria: the timeline authority (host, or acting host) never bends its own speed; if its drift exceeds
-0.25 s it sends `reanchor { position, at }` with its real position, at most once per 2 s; the theatre accepts it only
-from the timeline authority, only while playing, and clamps `at` to ±2 s of its own time.
+#### C-11.15 One timeline (no host re-anchor)
+Decided on 2026-12-01, after viewers kept jumping to 0:00 and back: one player's glitch must never move everyone.
+
+Acceptance criteria: only deliberate actions (play, pause, seek, item changes, a buffering hold) move the timeline;
+every player, the host's and the acting host's too, follows it like a viewer (C-11.10 to C-11.13); the theatre ignores
+`reanchor` from any client, older ones included; a player that jumps by itself (a reload to 0:00) is put back and the
+timeline doesn't move.
 
 #### C-11.16 Late join and reconnect catch-up
 Acceptance criteria (§14.11): clock burst, then the snapshot's anchor, then load the mapped file, then hard-seek to
