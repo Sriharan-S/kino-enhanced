@@ -135,14 +135,14 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 3 · 🟨 2 · ⬜ 5 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 2 · ⬜ 5 | ⏸ 7 | ⏸ 7 |
-| 17 | ✅ 6 | ✅ 8 · 🟨 3 · ⬜ 1 | 🟨 2 · ⬜ 9 | ⏸ 12 | ⏸ 12 |
+| 17 | ✅ 6 | ✅ 8 · 🟨 4 | 🟨 2 · ⬜ 9 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
 | 19 | ✅ 1 | ✅ 2 · 🟨 6 | ✅ 8 | ⏸ 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 2 · 🟨 1 · ⬜ 2 | ⏸ 6 | ⏸ 6 |
 | 21 | ✅ 1 · ⬜ 13 | ✅ 1 · 🟨 1 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 42 · ⬜ 48 · ⏸ 3** | **✅ 163 · 🟨 22 · ⬜ 76 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 167 · 🟨 43 · ⬜ 47 · ⏸ 3** | **✅ 163 · 🟨 22 · ⬜ 76 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -429,13 +429,13 @@ Acceptance criteria:
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-3.1 | Display name, 1–32 characters, saved locally | §5, R3.1 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: not saved (resets each launch to the Windows user name); an empty box becomes "Viewer" |
+| C-3.1 | Display name, 1–32 characters, saved locally | §5, R3.1 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: saved per profile, trimmed to 32 (unit); by-hand check pending. |
 | C-3.2 | Change the display name at any time | §5 | ⬜ | 🟨 | 🟨 | ⏸ | ⏸ | No rename message in the protocol; both clients apply a new name only on the next join |
 | C-3.3 | Device secret | §5, R3.2 | — | ✅ | ✅ | ⏸ | ⏸ | Win: `device.key` per profile; Web: `localStorage` |
 | C-3.4 | Per-screen token | §5, R3.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Win unit (matches the theatre's HMAC); Web live (joins) |
 | C-3.5 | Reconnect restores everything | §5, R3.4 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win live; Web live (member rejoins without password) |
 | C-3.6 | Host ownership by owner token (one-time claim) | §5, §19.1, R3.5 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke |
-| C-3.7 | Automatic reconnect after a network drop | §6.4, R2.6 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: 3 clock samples after a reconnect instead of the 8-sample burst (§14.3); gives up onto the video page, not the lobby (C-19.3). Web: full 8-sample burst; live test drops the connection and checks seat, sync and anchors after the reconnect |
+| C-3.7 | Automatic reconnect after a network drop | §6.4, R2.6 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: 3 clock samples after a reconnect instead of the 8-sample burst (§14.3); a give-up returns to the lobby (C-19.2). Web: full 8-sample burst; live test drops the connection and checks seat, sync and anchors after the reconnect |
 | C-3.8 | One live session per viewer | §6.4 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th: older socket closed with 4000 |
 | C-3.9 | Profiles: separate identities on one device | §21.1 | — | ✅ | ✅ | ⏸ | ⏸ | Win `--profile`; Web `?profile=` |
 
@@ -506,7 +506,7 @@ can join the same screen as different viewers (for testing).
 | C-4.1 | Theatre list: live, then cached, then bundled | §4.2, R1.4 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Win unit (5 tests); Web unit (directory parsing) |
 | C-4.2 | Parallel `/info` probes and theatre latency | §10.4, R7.4 | — | ✅ | 🟨 | ⏸ | ⏸ | Win unit. Web: no automated test of probing or of choosing the fastest |
 | C-4.3 | Incompatible theatres are unusable, and say why | §19.2 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: no "needs a newer Kino" hint. Web: lobby strip and Create say "needs a newer version of Kino (reload the page)" (unit-tested `probeProblem`); UI not yet checked by hand |
-| C-4.4 | Unavailable theatres greyed out and not usable for create | §4.4, R1.10 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: still lets you pick an unavailable theatre in Create; lobby badge ignores `/info` health. Web: unusable theatres are disabled in Create with the reason, and Create is blocked with "No theatre is available right now" when none is usable; UI not yet checked by hand |
+| C-4.4 | Unavailable theatres greyed out and not usable for create | §4.4, R1.10 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: unavailable theatres are greyed out with the reason in Create, and Create is blocked when none is usable; the lobby badge still ignores `/info` health; by-hand check pending. Web: unusable theatres are disabled in Create with the reason, and Create is blocked with "No theatre is available right now" when none is usable; UI not yet checked by hand |
 | C-4.5 | Create suggests the fastest usable theatre | §4.4 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web: UI manual |
 | C-4.6 | Unified lobby across theatres | §10.1, R7.1, R7.2 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit (`mergeLobbies`) |
 | C-4.7 | Listing fields | §10.2, R7.3, R7.4 | ✅ | ✅ | ✅ | ⏸ | ⏸ | UI: manual |
@@ -620,8 +620,8 @@ enforces capacity (`full`) for joins by code; the owner is never refused for cap
 | C-5.9 | 60 s reconnect grace, shown to others | §6.4, R2.6 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke (optional 65 s step); clients UI: manual |
 | C-5.10 | Capacity, with seats held for reconnecting viewers | §6.4, R2.9 | 🟨 | — | — | — | — | Implemented; no automated test of `full` or of held seats |
 | C-5.11 | Screen settings | §6.3, R2.10 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Th smoke. Web: Settings dialog sends only changed fields, follows `screen`, read-only without permission (unit + browser test) |
-| C-5.11.1 | Rename the screen | §6.3 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: "needs a name" error is shown in a hidden overlay. Web: browser test (rename reaches the viewer) |
-| C-5.11.2 | Visibility and password | §6.3 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: "Set a password" error is shown in a hidden overlay. Web: unit (password rules) |
+| C-5.11.1 | Rename the screen | §6.3 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: the "needs a name" error shows on the settings page; by-hand check pending. Web: browser test (rename reaches the viewer) |
+| C-5.11.2 | Visibility and password | §6.3 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: the "Set a password" error shows on the settings page; by-hand check pending. Web: unit (password rules) |
 | C-5.11.3 | Hide from lobby | §6.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: only offered when private (unit) |
 | C-5.11.4 | Max viewers | §6.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: 2–25, validated (unit, browser test) |
 | C-5.11.5 | Show devices | §6.3, R9.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Web: unit |
@@ -727,7 +727,7 @@ Acceptance criteria: after closing, the code no longer resolves and the screen i
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-6.1 | Screen code: 6 characters, Crockford base32, unique per theatre | §6.2, R8.1 | ✅ | — | — | — | — | Th unit |
-| C-6.2 | Code entry: normalised, and accepts a pasted link | §11 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: typed codes aren't normalised by the client. Web: spaces and dashes ignored, a pasted invite link joins that screen (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: spaces were kept and the letter s dropped |
+| C-6.2 | Code entry: normalised, and accepts a pasted link | §11 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: spaces, dashes and case ignored, a pasted invite link joins that screen (unit); by-hand check pending. Web: spaces and dashes ignored, a pasted invite link joins that screen (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: spaces were kept and the letter s dropped |
 | C-6.3 | Invite link formats | §11, §21.1, R8.2 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
 | C-6.4 | Directory join page | §11, §21.1 | ✅ | — | — | — | — | UI: manual |
 | C-6.5 | Join by code across every theatre | §10.4, R8.3 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web live (resolve), UI: manual |
@@ -1605,7 +1605,7 @@ the protocol types confirms it.
 | C-17.4 | Embedded tracks ("In the file") | §17.1, R15.2 | — | ✅ | ⬜ | ⏸ | ⏸ | |
 | C-17.5 | Subtitles belong to one playlist item | §17.1, R15.3 | ✅ | — | — | — | — | Th smoke (deleted with the item) |
 | C-17.6 | "Also share with viewers" (upload) | §17.2, R15.4, R15.6 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke; Win live. Web: `uploadSubtitle` exists, no UI |
-| C-17.7 | Stop sharing (unshare) | §17.2 | ✅ | ⬜ | ⬜ | ⏸ | ⏸ | Th smoke. Win: `UnshareSubtitleAsync` exists, no UI |
+| C-17.7 | Stop sharing (unshare) | §17.2 | ✅ | 🟨 | ⬜ | ⏸ | ⏸ | Th smoke. Win: "Stop sharing this file" in Subtitles; by-hand check pending. |
 | C-17.8 | Download shared subtitles | §17.2, R15.6 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Win live. Web: `downloadSubtitle` exists, no UI |
 | C-17.9 | Viewer's choice per item | §17.3, R15.5 | — | ✅ | ⬜ | ⏸ | ⏸ | |
 | C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | ⬜ | ⏸ | ⏸ | Win unit |
@@ -1726,11 +1726,11 @@ Acceptance criteria: without `chat.send`, or when muted, the input is disabled w
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-19.1 | Plain-language text for every error code | §19.2 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: `rate_limited` and `forbidden` show the theatre's raw text |
-| C-19.2 | Kicked, banned, closed or replaced: back to the lobby with the reason | §6.5, §9 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: "replaced" and network give-ups stay on the video page |
+| C-19.2 | Kicked, banned, closed or replaced: back to the lobby with the reason | §6.5, §9 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Win: every end returns to the lobby with the reason (unit for the wording); by-hand check pending. |
 | C-19.3 | Reconnecting indicator, visible everywhere | §6.4 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: hidden in fullscreen; the overlay copy is overwritten |
-| C-19.4 | Errors and notices stay long enough to read | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: action, codec and YouTube errors go to the sync overlay, which is rewritten every 250 ms. Web: 5 s toasts |
+| C-19.4 | Errors and notices stay long enough to read | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: a notice area over the video: 6 s notices, errors that need an action stay until dismissed, at most 3; by-hand check pending. Web: 5 s toasts |
 | C-19.5 | `update_required` tells people to update | §19.2 | — | ✅ | ✅ | ⏸ | ⏸ | |
-| C-19.6 | Form errors shown where the form is | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: settings-page errors go to a hidden overlay |
+| C-19.6 | Form errors shown where the form is | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: settings-page errors show on the page; by-hand check pending. |
 | C-19.7 | Progress for slow actions | — | — | ✅ | ✅ | ⏸ | ⏸ | Connecting, joining, creating, reading files |
 | C-19.8 | Diagnostics log anyone can save | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: `--synclog` launch flag (engine status every tick; no anchors or commands, no menu item). Web: "Download diagnostics" in Screen settings (unit, e2e); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the host's log held the names of files it added |
 
