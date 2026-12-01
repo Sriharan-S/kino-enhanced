@@ -132,7 +132,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 26 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
 | 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 9 · 🟨 2 · ⬜ 3 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 16 · 🟨 4 · ⬜ 2 | ⏸ 22 | ⏸ 22 |
-| 14 | ✅ 4 · ⬜ 1 | ✅ 8 · ⬜ 2 | ✅ 3 · 🟨 3 · ⬜ 4 | ⏸ 10 | ⏸ 10 |
+| 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 4 · 🟨 2 · ⬜ 4 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 2 · ⬜ 5 | ⏸ 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | 🟨 2 · ⬜ 9 | ⏸ 12 | ⏸ 12 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 137 · 🟨 4 · ⬜ 45 · ⏸ 4** | **✅ 168 · 🟨 42 · ⬜ 47 · ⏸ 3** | **✅ 164 · 🟨 23 · ⬜ 74 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 168 · 🟨 43 · ⬜ 46 · ⏸ 3** | **✅ 165 · 🟨 22 · ⬜ 74 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1440,7 +1440,7 @@ a file opened before creating a screen becomes its first item.
 |---|---|---|---|---|---|---|---|---|
 | C-14.1 | Add a link: direct URL or YouTube, detected | §13.6, R12.13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke; Win unit; Web unit |
 | C-14.2 | Direct URL items play on every viewer | §13.6, R12.13 | — | ✅ | ✅ | ⏸ | ⏸ | Web: subject to the browser's codecs (C-15.3) |
-| C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ⬜ | ⬜ | 🟨 | ⏸ | ⏸ | Web: links probed before they're sent (AC 1). Th: no `item.duration` yet (AC 2, 3). Win: sends `duration: null` (Appendix B 18) |
+| C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ✅ | 🟨 | ✅ | ⏸ | ⏸ | Th: `item.duration` from the host or acting host while the length is unknown; smoke: a link gets its length and the screen ends it. Web: links probed before they're sent, and the host reports the length once loaded; checked by code review and tests on 2026-12-01, not by hand. Win: the host reports the length once libmpv knows it; links aren't probed before adding |
 | C-14.4 | External items reach everyone automatically | §13.6, R12.15 | ✅ | — | — | — | — | Th smoke |
 | C-14.5 | YouTube player | §13.6, R12.11 | ✅ | ✅ | ⬜ | ⏸ | ⏸ | Th: `/yt` page. Win: WebView2. Web: shows "Use Kino for Windows" |
 | C-14.6 | YouTube sync rules | §14.13, R12.12 | — | ✅ | 🟨 | ⏸ | ⏸ | Win unit. Web: the settings exist in `sync.ts` but aren't used |
