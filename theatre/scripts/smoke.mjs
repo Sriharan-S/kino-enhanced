@@ -219,6 +219,17 @@ step("viewers can't grant what they lack or edit roles at their own rank");
 const carolSecret = randomBytes(32);
 const [carol, carolWelcome] = await join(code, screenId, carolSecret, "Carol");
 const carolId = carolWelcome.self.id;
+
+// --- overrides: keeping an allow someone else granted is fine; adding one you lack isn't
+host.send("viewer.overrides", { viewer: carolId, allow: ["viewers.ban"], deny: [] });
+await viewer.next("viewers", (l) => me(l, carolId)?.allow.includes("viewers.ban"));
+viewer.send("viewer.overrides", { viewer: carolId, allow: ["viewers.ban"], deny: ["chat.send"] });
+await viewer.next("viewers", (l) => me(l, carolId)?.allow.includes("viewers.ban") && me(l, carolId)?.deny.includes("chat.send"));
+viewer.send("viewer.overrides", { viewer: carolId, allow: ["viewers.ban", "viewers.kick"], deny: [] });
+assert.match((await viewer.next("error")).message, /don't have/);
+host.send("viewer.overrides", { viewer: carolId, allow: [], deny: [] });
+await carol.next("viewers", (l) => me(l, carolId)?.allow.length === 0 && me(l, carolId)?.deny.length === 0);
+step("overrides keep an allow someone else granted, but add none you lack");
 host.send("cohosts.set", { viewers: [carolId] });
 await carol.next("viewers", (l) => me(l, carolId)?.coHost === 1);
 host.close();

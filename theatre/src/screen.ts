@@ -653,8 +653,12 @@ export class ScreenDO extends DurableObject<Env> {
         const actor = this.subject(me.key);
         const targetKey = this.memberKey(msg.data.viewer);
         this.requireOutranks(actor, targetKey);
-        this.requireGrantable(actor, msg.data.allow);
         const m = s.members[targetKey]!;
+        // Only allows this change adds: one someone else granted may stay although you couldn't grant it (as for roles).
+        this.requireGrantable(
+          actor,
+          msg.data.allow.filter((p) => !m.allow?.includes(p)),
+        );
         m.allow = R.uniquePermissions(msg.data.allow);
         m.deny = R.uniquePermissions(msg.data.deny);
         await this.save();
