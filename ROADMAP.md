@@ -130,11 +130,11 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | ⏸ 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⏸ 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 26 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
-| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 9 · 🟨 2 · ⬜ 3 | ⏸ 14 | ⏸ 13 |
+| 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 10 · 🟨 2 · ⬜ 2 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 16 · 🟨 4 · ⬜ 2 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
-| 16 | ✅ 1 | ✅ 7 | ✅ 2 · ⬜ 5 | ⏸ 7 | ⏸ 7 |
+| 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 · ⬜ 1 | ⏸ 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
 | 19 | ✅ 1 | ✅ 2 · 🟨 6 | ✅ 8 | ⏸ 8 | ⏸ 8 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 168 · 🟨 43 · ⬜ 46 · ⏸ 3** | **✅ 175 · 🟨 24 · ⬜ 62 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 168 · 🟨 43 · ⬜ 46 · ⏸ 3** | **✅ 179 · 🟨 25 · ⬜ 57 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1230,7 +1230,7 @@ Acceptance criteria:
 | C-12.8 | Touch gestures | §15.4 | — | — | ⬜ | ⏸ | — | Web: phones and tablets |
 | C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: only `paused-for-cache` (spec also lists `core-idle` and `seeking`) |
 | C-12.10 | System media controls go through the screen | — | — | ⬜ | ✅ | ⏸ | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand |
-| C-12.11 | Keep the display awake while playing | — | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified |
+| C-12.11 | Keep the display awake while playing | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified. Web: Screen Wake Lock, by code review |
 | C-12.12 | Player layout | §15.4 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; no chapter marks (browsers don't expose a file's chapters); e2e, not checked by hand |
 | C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move); fixed in the review: notices and toasts move clear of the bars; a pause by anyone brings them back; a tap that wakes the bars doesn't also play or pause; not covered by a test |
 | C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); checked by code review and tests on 2026-12-01, not by hand |
@@ -1557,12 +1557,12 @@ the decoder, else with a WebAssembly decoder, and played in step with the video;
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-16.1 | Zoom 50–400% with pan | §16, R14.1 | — | ✅ | ⬜ | ⏸ | ⏸ | Win unit |
-| C-16.2 | Aspect ratio override | §16, R14.2 | — | ✅ | ⬜ | ⏸ | ⏸ | |
-| C-16.3 | Fit modes | §16, R14.3 | — | ✅ | ⬜ | ⏸ | ⏸ | Win unit (all five) |
-| C-16.4 | Volume 0–100% and mute | §16, R14.4 | — | ✅ | ✅ | ⏸ | ⏸ | Web: not remembered (C-16.6) |
+| C-16.1 | Zoom 50–400% with pan | §16, R14.1 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit, e2e |
+| C-16.2 | Aspect ratio override | §16, R14.2 | — | ✅ | ✅ | ⏸ | ⏸ | Web unit |
+| C-16.3 | Fit modes | §16, R14.3 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit (all five); Web unit (all five), e2e |
+| C-16.4 | Volume 0–100% and mute | §16, R14.4 | — | ✅ | ✅ | ⏸ | ⏸ | Web: the volume is remembered, mute is not |
 | C-16.5 | Volume boost to 200% with a one-time disclaimer | §16, R14.5 | — | ✅ | ⬜ | ⏸ | ⏸ | |
-| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | ⬜ | ⏸ | ⏸ | Win unit (`prefs.json`) |
+| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | 🟨 | ⏸ | ⏸ | Win unit (`prefs.json`); Web e2e, no boost acceptance yet (C-16.5) |
 | C-16.7 | Local-only guarantee | §16, R14.7 | ✅ | ✅ | ✅ | ⏸ | ⏸ | No protocol message carries them |
 
 #### C-16.1 Zoom and pan
