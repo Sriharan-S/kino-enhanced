@@ -1719,7 +1719,7 @@ playing, subtitle shares, hold and ready-check results appear in chat, styled ap
 
 #### C-18.8 Chat pop-ups over the video
 Acceptance criteria (owner, 2026-12-03): while the chat isn't in view (another side panel tab, a closed panel, or
-fullscreen), every message and GIF from someone else pops up over the bottom left of the video, fullscreen included,
+fullscreen), every message and GIF from someone else pops up over the bottom right of the video, fullscreen included,
 with the sender's name and the text (up to 3 lines) or the GIF itself; at most 3 at once, 6 s each (a GIF 8 s); system
 messages and your own don't pop up; clicking one opens the chat; pop-ups sit clear of the fullscreen bars.
 
