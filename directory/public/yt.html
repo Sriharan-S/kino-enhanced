@@ -20,20 +20,44 @@
     const post = (m) => host && host.postMessage(m);
     let player = null;
     let ready = false;
+    let controls = 0;
 
     window.onYouTubeIframeAPIReady = function () {
       if (!host) return;
+      create();
+    };
+
+    // controls: YouTube's own controls (its gear sets quality and captions; the IFrame API can't set quality any more).
+    function create() {
       player = new YT.Player("player", {
         width: "100%",
         height: "100%",
-        playerVars: { controls: 0, disablekb: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3, modestbranding: 1 },
+        playerVars: { controls, disablekb: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3, modestbranding: 1 },
         events: {
           onReady: () => { ready = true; post({ type: "ready" }); },
           onStateChange: (e) => post({ type: "state", state: e.data }),
           onError: (e) => post({ type: "error", code: e.data }),
         },
       });
-    };
+    }
+
+    /** Rebuilds the player with or without YouTube's controls, at the same video and time. */
+    function setControls(on, id, at, playing) {
+      controls = on ? 1 : 0;
+      ready = false;
+      player.destroy();
+      const div = document.createElement("div");
+      div.id = "player";
+      document.body.prepend(div);
+      create();
+      const wait = setInterval(() => {
+        if (!ready) return;
+        clearInterval(wait);
+        if (!id) return;
+        if (playing) player.loadVideoById({ videoId: String(id), startSeconds: Number(at) || 0 });
+        else player.cueVideoById({ videoId: String(id), startSeconds: Number(at) || 0 });
+      }, 100);
+    }
 
     // Position reports for the sync engine (it extrapolates between them).
     setInterval(() => {
@@ -53,6 +77,7 @@
           case "volume": player.setVolume(Math.max(0, Math.min(100, Number(c.v) || 0))); break;
           case "mute": c.on ? player.mute() : player.unMute(); break;
           case "stop": player.stopVideo(); break;
+          case "controls": setControls(!!c.on, c.id, c.at, !!c.playing); break;
         }
       });
     }
