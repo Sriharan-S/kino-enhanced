@@ -118,7 +118,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 
 | Phase | Th | Win | Web | And | Lin |
 |---|---|---|---|---|---|
-| 0 | ✅ 9 · ⬜ 1 | ✅ 7 | ✅ 5 · 🟨 1 · ⬜ 1 | ⏸ 7 | ⏸ 7 |
+| 0 | ✅ 9 · ⬜ 1 | ✅ 7 | ✅ 6 · 🟨 1 | ⏸ 7 | ⏸ 7 |
 | 1 | ✅ 11 · 🟨 1 · ⬜ 2 | — | — | — | — |
 | 2 | ✅ 4 · ⬜ 1 | ✅ 2 · 🟨 1 | ✅ 2 · ⬜ 1 | ⏸ 3 | ⏸ 3 |
 | 3 | ✅ 6 · ⬜ 1 | ✅ 6 · 🟨 3 | ✅ 8 · 🟨 1 | ⏸ 9 | ⏸ 9 |
@@ -138,11 +138,11 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
 | 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | ⏸ 8 | ⏸ 8 |
-| 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 2 · 🟨 1 · ⬜ 2 | ⏸ 6 | ⏸ 6 |
+| 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 4 · 🟨 1 | ⏸ 6 | ⏸ 6 |
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 42 · ⬜ 46 · ⏸ 3** | **✅ 181 · 🟨 24 · ⬜ 56 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 42 · ⬜ 46 · ⏸ 3** | **✅ 184 · 🟨 24 · ⬜ 53 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -162,7 +162,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | C-0.8 | CI on every push and pull request | R0.10 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th: unit, smoke, protocol JSON; Win: format, build, tests (x64 only); Web: typecheck, format, unit, live, e2e |
 | C-0.9 | Roadmaps: this file and one per platform repo | — | ✅ | ✅ | ✅ | ⏸ | ⏸ | |
 | C-0.10 | Spec kept in step with the code | — | ⬜ | — | — | — | — | Fix every item in Appendix B |
-| C-0.11 | Changelog per released client | — | — | ✅ | ⬜ | ⏸ | ⏸ | Win: `CHANGELOG.md` feeds the release notes; Web has none |
+| C-0.11 | Changelog per released client | — | — | ✅ | ✅ | ⏸ | ⏸ | Win: `CHANGELOG.md` feeds the release notes. Web: an entry per deployment |
 
 #### C-0.1 Repositories set up
 Each repo exists on GitHub under `Sriharan-S`, with `main` as the default branch, a `.gitignore` that keeps build output,
@@ -1784,10 +1784,10 @@ Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}
 | C-20.1 | Release packages | §21, R17.1, R17.3, R17.4, R17.5 | — | ✅ | ✅ | ⏸ | ⏸ | Win: installer and portable, x64/x86/ARM64. Web: static build. Android APK, Linux AppImage/deb on hold |
 | C-20.2 | Release pipeline in each repo's CI | §21 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th: deploy script. Web: `npm run deploy` by hand; the README's "deployed from main" can't be confirmed from the repo |
 | C-20.3 | Signed releases | — | — | 🟨 | — | ⏸ | ⏸ | Win: SignPath pipeline ready, waiting for approval |
-| C-20.4 | Update notice | — | — | ✅ | ⬜ | ⏸ | ⏸ | Win unit (`UpdatesTests`). Web: no new-version prompt |
+| C-20.4 | Update notice | — | — | ✅ | ✅ | ⏸ | ⏸ | Win unit (`UpdatesTests`). Web: `/version.json`, unit and e2e |
 | C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual |
 | C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Aurora and Nova in all three |
-| C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ⬜ | ⏸ | ⏸ | Win: a version line in the lobby only |
+| C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: a version line in the lobby only. Web: About dialog, e2e |
 
 #### C-20.1 Release packages
 Acceptance criteria:
