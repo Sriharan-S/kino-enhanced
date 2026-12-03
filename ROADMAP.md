@@ -129,7 +129,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 8 | ✅ 12 | ✅ 11 · 🟨 2 | ✅ 11 · 🟨 2 | ⏸ 13 | ⏸ 13 |
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | ⏸ 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⏸ 11 | ⏸ 11 |
-| 11 | ✅ 14 · ⬜ 1 | ✅ 26 · ⬜ 2 | ✅ 26 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
+| 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | ⏸ 28 | ⏸ 28 |
 | 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 16 · 🟨 5 · ⬜ 1 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⏸ 10 | ⏸ 10 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · 🟨 1 · ⬜ 13 | ✅ 3 · 🟨 2 · ⬜ 12 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 171 · 🟨 47 · ⬜ 43 · ⏸ 3** | **✅ 188 · 🟨 27 · ⬜ 50 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 172 · 🟨 47 · ⬜ 42 · ⏸ 3** | **✅ 189 · 🟨 27 · ⬜ 49 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1059,7 +1059,7 @@ same tests.
 | C-11.1 | Sync only, never stream | §1, R11.1 | ✅ | ✅ | ✅ | ⏸ | ⏸ | |
 | C-11.2 | Clock sync burst on join | §14.3, R11.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit (`ClockSync`) |
 | C-11.3 | Periodic re-sync and smoothing | §14.3, R11.2 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
-| C-11.4 | Immediate re-sync when RTT jumps by more than 50% | §14.3 | — | ⬜ | ⬜ | ⏸ | ⏸ | Not built anywhere; the trigger needs defining (Appendix B 12) |
+| C-11.4 | Immediate re-sync when RTT jumps by more than 50% | §14.3 | — | ✅ | ✅ | ⏸ | ⏸ | Trigger defined in §14.3 (Appendix B 12): judged on the re-sync round's own samples, no extra messages. Unit and live tests in both |
 | C-11.5 | Anchors and `seq` ordering | §14.4, R11.3 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th unit; Win unit; Web unit (stale anchors) |
 | C-11.6 | Expected position (latency compensation) | §14.4, R11.4 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th unit; Web unit |
 | C-11.7 | Scheduled start | §14.5, R11.5 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th unit (`startLead`); Win unit; Web unit |
@@ -2568,7 +2568,7 @@ Found while auditing for this roadmap. C-0.10 resolves each one; record the deci
 | 9 | `protocol/README.md` | `Item.kind` is given as only `"local"` or `"url"` (the code also has `"youtube"`); the README says server and client test suites both parse the examples, but the theatre's don't and Windows parses only the server examples. | C-2.1, C-2.3 |
 | 10 | §14.10 vs protocol and code | The spec says the host or acting host can "resume anyway"; the protocol and theatre allow anyone with `playback.toggle`, and both clients offer it to them. | C-11.17 |
 | 11 | §5 | "Can be changed at any time": there is no rename message; a new name applies only on the next join. | C-3.2 |
-| 12 | §14.3 | "Right away if a message's RTT jumps by more than 50%": not implemented on any client, and only pings measure RTT, so the trigger is undefined. | C-11.4 |
+| 12 | §14.3 | "Right away if a message's RTT jumps by more than 50%": only pings measure RTT. Resolved 2026-12-03: the spec now defines the trigger on the re-sync round's own samples (no extra messages); built in both clients. | C-11.4 ✅ |
 | 13 | §14.3, §14.11 vs both clients | After a reconnect, both clients run 3 clock samples, not the 8-sample burst. | C-3.7 |
 | 14 | §17.4 vs README 15.7 and Windows | The spec says "timing offset (±ms)" with no limit; Windows (and the old README) use ±10 s. | C-17.10 |
 | 15 | §22 vs both engines | Constants in the code but not in §22: host re-anchor at most every 2 s; minimum rate step 0.0005; status debounce 1 s; paused seeks at most every 500 ms; YouTube paused tolerance 0.25 s, initial seek latency 0.5 s and host re-anchor 0.75 s; reconnect delays 300 ms, 1 s, 2 s, 3 s, then 5 s. | C-0.10 |
