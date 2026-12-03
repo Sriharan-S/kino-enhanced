@@ -131,7 +131,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⏸ 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 25 · 🟨 1 · ⬜ 2 | ✅ 26 · ⬜ 2 | ⏸ 28 | ⏸ 28 |
 | 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 10 · 🟨 2 · ⬜ 2 | ⏸ 14 | ⏸ 13 |
-| 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 16 · 🟨 5 · ⬜ 1 | ⏸ 22 | ⏸ 22 |
+| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 16 · 🟨 5 · ⬜ 1 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 · ⬜ 1 | ⏸ 7 | ⏸ 7 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 45 · ⬜ 47 · ⏸ 3** | **✅ 188 · 🟨 25 · ⬜ 52 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 46 · ⬜ 46 · ⏸ 3** | **✅ 188 · 🟨 25 · ⬜ 52 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1325,7 +1325,7 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | C-13.3 | Multi-select files | §13.3, R12.3 | — | ✅ | ✅ | ⏸ | ⏸ | |
 | C-13.4 | Natural A–Z order, ignoring case | §13.3, R12.4 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit |
 | C-13.5 | The same media file types on every platform | §13.3 | — | ✅ | ✅ | ⏸ | ⏸ | Identical 26-extension lists |
-| C-13.6 | Drag files in from the system | §21.1 | — | ⬜ | ✅ | ⏸ | ⏸ | Win: no drag and drop from Explorer |
+| C-13.6 | Drag files in from the system | §21.1 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: drop on the video (hint) or anywhere else (caption); rules unit-tested, not dropped by hand |
 | C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: Move up, Move down (e2e) and drag (not in the browser test) |
 | C-13.8 | Remove an item | §13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke |
 | C-13.9 | Play an item now | §13 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke |
