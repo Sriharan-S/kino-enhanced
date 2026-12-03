@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Kino</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141218">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Lexend;src:url(/src/fonts/lexend-latin-var.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Lexend Fallback";src:local(Arial),local(ArialMT);font-weight:300 500;size-adjust:108.5%;ascent-override:92.2%;descent-override:23%;line-gap-override:0%}
+@font-face{font-family:"Lexend Fallback";src:local("Arial Bold"),local(Arial-BoldMT);font-weight:600 700;size-adjust:104.8%;ascent-override:95.4%;descent-override:23.9%;line-gap-override:0%}
+:root{--ground:#141218;--surface-top:#36343A;--ink:#E6E1E9;--ink-dim:#CAC4CF;--accent:#CFBDFF;--on-accent:#390B8C;--ease:cubic-bezier(.2,0,0,1);--quick:120ms;--move:220ms;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ground)}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));background:var(--ground);color:var(--ink);font:400 1rem/1.6 Lexend,"Lexend Fallback",system-ui,sans-serif}
+main{width:min(100%,560px)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.mark{display:block;width:72px;height:72px;margin-bottom:32px}
+h1{margin:0;font-size:clamp(2rem,1.2rem + 3vw,3.25rem);font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p{margin:16px 0 0;color:var(--ink-dim);font-size:1.0625rem;line-height:1.5}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border-radius:28px;font-weight:600;text-decoration:none;transition:border-radius var(--quick) var(--ease),background-color var(--move) var(--ease)}
+.btn:active{border-radius:16px}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:#DACCFF}
+.btn-tonal{background:var(--surface-top);color:var(--ink)}
+.btn-tonal:hover{background:#424047}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:413px){.ctas .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
+</style>
+</head>
+<body>
+<!--kino:defs-->
+<main>
+  <svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#kl"/></svg>
+  <h1>There is no page here.</h1>
+  <p>The address may have a typo, or the page has moved. Kino itself is one click away.</p>
+  <div class="ctas">
+    <a class="btn btn-primary" href="https://kino-web.srie.workers.dev">Open Kino</a>
+    <a class="btn btn-tonal" href="/">Go to the home page</a>
+  </div>
+</main>
+</body>
+</html>
