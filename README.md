@@ -6,6 +6,8 @@ Kino Enhanced only syncs playback. It never streams the video itself. Each viewe
 
 It is a full rework and restructure of the original [Kino](https://github.com/Sriharan-S/kino), which is now outdated.
 
+🌐 **Website:** [kino-directory.srie.workers.dev](https://kino-directory.srie.workers.dev)
+
 📖 **Full specification:** [Wiki → docs](https://github.com/Sriharan-S/kino-enhanced/wiki/docs)
 
 ## Download
@@ -47,7 +49,7 @@ form with version-less file names, so they always fetch the newest stable releas
 
 | Repo | Purpose | Releases | Status |
 |---|---|---|---|
-| `kino-enhanced` (this) | Theatre Worker (`theatre/`), theatre list and download page (`directory/`), protocol spec (`protocol/`), docs, [master roadmap](ROADMAP.md) | Theatres deploy from here | Active |
+| `kino-enhanced` (this) | Theatre Worker (`theatre/`), website, theatre list and download page (`directory/`, the website's source in `site/`), protocol spec (`protocol/`), docs, [master roadmap](ROADMAP.md) | Theatres deploy from here | Active |
 | [`kino-enhanced-windows`](https://github.com/Sriharan-S/kino-enhanced-windows) | Windows client (C# / WinUI 3 + libmpv) | [Latest](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest) | Active |
 | `kino-enhanced-linux` | Linux client (C++ / Qt 6 + libmpv) | n/a | On hold |
 | `kino-enhanced-android` | Android client (Kotlin / Compose + libmpv) | n/a | On hold |
