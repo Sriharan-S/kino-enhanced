@@ -133,7 +133,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 12 | — | ✅ 2 · 🟨 10 · ⬜ 1 | ✅ 10 · 🟨 2 · ⬜ 2 | ⏸ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 2 · ⬜ 1 | ✅ 16 · 🟨 4 · ⬜ 2 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⏸ 10 | ⏸ 10 |
-| 15 | — | ✅ 1 · 🟨 1 | 🟨 1 · ⬜ 3 | ⏸ 2 | ⏸ 2 |
+| 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 · ⬜ 1 | ⏸ 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 42 · ⬜ 46 · ⏸ 3** | **✅ 179 · 🟨 25 · ⬜ 57 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 42 · ⬜ 46 · ⏸ 3** | **✅ 181 · 🟨 24 · ⬜ 56 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1521,8 +1521,8 @@ reports `nofile` and the screen isn't blocked (C-14.8).
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-15.1 | Full codec support through libmpv / FFmpeg | §15.5, R13.1, R13.3, R13.4 | — | ✅ | — | ⏸ | ⏸ | Win: `hwdec=auto-safe`; Android adds a software fallback |
-| C-15.2 | Unsupported formats: a message that names the codec | §15.5, R13.2 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win: the message exists but is overwritten within 250 ms (C-19.4). Web: generic "format or codec not supported" |
-| C-15.3 | Web: know what this browser can play | §15.5, §21.1 | — | — | ⬜ | — | — | |
+| C-15.2 | Unsupported formats: a message that names the codec | §15.5, R13.2 | — | 🟨 | ✅ | ⏸ | ⏸ | Win: names the codec in a notice that stays; `nofile` not verified. Web: names the container or codec, unit and e2e |
+| C-15.3 | Web: know what this browser can play | §15.5, §21.1 | — | — | ✅ | — | — | Web: own header reader (MP4, Matroska) and `isTypeSupported`; warns when a file is offered. Unit, e2e |
 | C-15.4 | Web: remux unsupported containers (MKV → fragmented MP4) | §15.5, R13.5, R18.13 | — | — | ⬜ | — | — | |
 | C-15.5 | Web: decode unsupported audio (AC-3, E-AC-3, DTS) | §15.5, R18.13 | — | — | ⬜ | — | — | |
 
