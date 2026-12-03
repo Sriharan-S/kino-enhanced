@@ -601,14 +601,15 @@ export class ScreenDO extends DurableObject<Env> {
         if (s.roles.filter((r) => !r.builtin).length >= R.MAX_CUSTOM_ROLES) {
           throw new ProtocolError("bad_request", `at most ${R.MAX_CUSTOM_ROLES} roles`);
         }
-        const position = msg.data.position ?? R.defaultPosition(myRank, s.roles);
+        // Rounded before the check: 9.6 would pass "below 10" and then be stored as 10, your own rank.
+        const position = Math.round(msg.data.position ?? R.defaultPosition(myRank, s.roles));
         if (position >= myRank || position < R.RANK.customMin) throw new ProtocolError("forbidden", "a role must rank below your own");
         this.requireGrantable(actor, msg.data.permissions);
         s.roles.push({
           id: `r${++s.roleSeq}`,
           name: msg.data.name,
           colour: msg.data.colour,
-          position: Math.round(position),
+          position,
           permissions: R.uniquePermissions(msg.data.permissions),
           builtin: false,
         });
@@ -626,7 +627,8 @@ export class ScreenDO extends DurableObject<Env> {
         if (role.builtin && (d.name !== undefined || d.colour !== undefined || d.position !== undefined)) {
           throw new ProtocolError("forbidden", "only the Viewer role's permissions can be changed");
         }
-        if (d.position !== undefined && d.position >= myRank) throw new ProtocolError("forbidden", "a role must rank below your own");
+        if (d.position !== undefined && Math.round(d.position) >= myRank)
+          throw new ProtocolError("forbidden", "a role must rank below your own");
         if (d.permissions) {
           this.requireGrantable(
             actor,
@@ -703,8 +705,9 @@ export class ScreenDO extends DurableObject<Env> {
         this.require(me, "viewers.kick");
         const targetKey = this.memberKey(msg.data.viewer);
         this.requireOutranks(this.subject(me.key), targetKey);
-        this.disconnect(targetKey, "kicked", "you were removed from the screen");
-        await this.system(`${this.nameOf(targetKey)} was removed by ${me.name}`);
+        // Only say so when someone was there to remove (connected, or within their reconnect grace).
+        if (this.disconnect(targetKey, "kicked", "you were removed from the screen"))
+          await this.system(`${this.nameOf(targetKey)} was removed by ${me.name}`);
         return;
       }
 
@@ -1108,15 +1111,19 @@ export class ScreenDO extends DurableObject<Env> {
   }
 
   /** Disconnects a viewer (kick/ban). The close handler won't run for them, so update presence here. */
-  private disconnect(key: string, code: ErrorCode, message: string): void {
+  /** Closes the viewer's sockets and ends any reconnect grace. True if they were there (connected or away). */
+  private disconnect(key: string, code: ErrorCode, message: string): boolean {
+    let present = key in this.state!.away;
     delete this.state!.away[key];
     for (const [ws, a] of this.online()) {
       if (a.key !== key) continue;
+      present = true;
       ws.serializeAttachment(null);
       this.reject(ws, code, message, true);
     }
     this.broadcastViewers();
     this.ctx.waitUntil(this.updatePresence().then(() => this.updateLobby()));
+    return present;
   }
 
   // ---- Helpers --------------------------------------------------------------------------

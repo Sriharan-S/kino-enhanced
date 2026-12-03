@@ -111,7 +111,8 @@ async function createScreen(request: Request, env: Env): Promise<Response> {
   const name = cleanName(body.name, "name", LIMITS.screenName);
   const visibility: Visibility = body.visibility === "private" ? "private" : "public";
   const hidden = visibility === "private" && body.hidden === true;
-  const password = typeof body.password === "string" ? body.password : null;
+  // Trimmed, as join and settings trim it: otherwise a password with a space at either end could never be entered.
+  const password = typeof body.password === "string" ? body.password.trim() : null;
   if (visibility === "private" && (!password || password.length < 1 || password.length > LIMITS.password)) {
     return error(400, "bad_request", `private screens need a password (1-${LIMITS.password} characters)`);
   }

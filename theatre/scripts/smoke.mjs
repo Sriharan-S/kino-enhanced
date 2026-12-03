@@ -142,6 +142,16 @@ const lobby2 = await http("GET", "/lobby");
 assert.ok(!lobby2.body.screens.some((s) => s.code === priv.body.code), "hidden private screen not listed");
 step("private screen: wrong password rejected, right password accepted, hidden from lobby");
 
+// --- a password created with spaces at either end works as typed (create trims, as join does)
+const spaced = await http("POST", "/screens", { name: "Spaced", visibility: "private", password: "  popcorn " });
+assert.equal(spaced.status, 201);
+const p3 = connect(spaced.body.code);
+await p3.opened;
+p3.send("hello", { protocol: 1, token: token(randomBytes(32), spaced.body.screenId), name: "Sam", device: "web", password: "popcorn" });
+await p3.next("welcome");
+p3.close();
+step("private screen: a password with spaces at either end is trimmed when created");
+
 // --- old protocol rejected
 const old = connect(code);
 await old.opened;
