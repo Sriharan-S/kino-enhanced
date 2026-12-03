@@ -137,12 +137,12 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 · ⬜ 1 | ⏸ 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
-| 19 | ✅ 1 | ✅ 2 · 🟨 6 | ✅ 8 | ⏸ 8 | ⏸ 8 |
+| 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | ⏸ 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 2 · 🟨 1 · ⬜ 2 | ⏸ 6 | ⏸ 6 |
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 168 · 🟨 43 · ⬜ 46 · ⏸ 3** | **✅ 179 · 🟨 25 · ⬜ 57 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 42 · ⬜ 46 · ⏸ 3** | **✅ 179 · 🟨 25 · ⬜ 57 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
 
 ---
 
@@ -1734,7 +1734,7 @@ Acceptance criteria: without `chat.send`, or when muted, the input is disabled w
 | C-19.5 | `update_required` tells people to update | §19.2 | — | ✅ | ✅ | ⏸ | ⏸ | |
 | C-19.6 | Form errors shown where the form is | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: settings-page errors show on the page; by-hand check pending. |
 | C-19.7 | Progress for slow actions | — | — | ✅ | ✅ | ⏸ | ⏸ | Connecting, joining, creating, reading files |
-| C-19.8 | Diagnostics log anyone can save | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: `--synclog` launch flag (engine status every tick; no anchors or commands, no menu item). Web: "Download diagnostics" in Screen settings (unit, e2e); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the host's log held the names of files it added |
+| C-19.8 | Diagnostics log anyone can save | — | — | ✅ | ✅ | ⏸ | ⏸ | Win: Screen settings → Save diagnostics… (unit; by code review, not by hand). Web: "Download diagnostics" in Screen settings (unit, e2e); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the host's log held the names of files it added |
 
 #### C-19.1 Error wording
 Acceptance criteria: each code in protocol §4.4 has client wording: `wrong_password` "Wrong password."; `full` "This
