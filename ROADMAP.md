@@ -136,13 +136,13 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 · ⬜ 1 | ⏸ 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⏸ 12 | ⏸ 12 |
-| 18 | ✅ 7 | ✅ 9 | ✅ 9 | ⏸ 9 | ⏸ 9 |
+| 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | ⏸ 12 | ⏸ 12 |
 | 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | ⏸ 8 | ⏸ 8 |
-| 20 | ✅ 3 | ✅ 4 · 🟨 2 | ✅ 4 · 🟨 1 | ⏸ 6 | ⏸ 6 |
+| 20 | ✅ 3 | ✅ 4 · 🟨 2 · ⬜ 1 | ✅ 4 · 🟨 1 · ⬜ 1 | ⏸ 7 | ⏸ 7 |
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 42 · ⬜ 46 · ⏸ 3** | **✅ 185 · 🟨 25 · ⬜ 51 · ⏸ 3** | **⬜ 27 · ⏸ 233** | **⬜ 26 · ⏸ 232** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 169 · 🟨 45 · ⬜ 47 · ⏸ 3** | **✅ 188 · 🟨 25 · ⬜ 52 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1684,6 +1684,9 @@ videos" (§17.1).
 | C-18.5 | Pasted GIF links | §18, R16.4 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th unit (allow list); Win unit. Web: unit and browser test; checked by hand |
 | C-18.6 | System messages | §18, R16.6 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke. Web: browser test; checked by hand |
 | C-18.7 | Chat permissions and muted state | §18, R16.7 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Th smoke. Web: permissions, mute ("You are muted in this screen.") and "Slow down a little" (browser test); mute checked by hand |
+| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | ⏸ | ⏸ | Owner request 2026-12-03. Web e2e. Win: built, unit (prefs), not checked by hand |
+| C-18.9 | Mute someone's pop-ups, only for you | §18 | — | 🟨 | ✅ | ⏸ | ⏸ | Owner request 2026-12-03. Local only, nothing sent. Web unit and e2e. Win unit (prefs) |
+| C-18.10 | Hide someone's chat, only for you | §18 | — | 🟨 | ✅ | ⏸ | ⏸ | Owner request 2026-12-03. Local only. Web unit and e2e. Win unit (prefs) |
 
 #### C-18.1 Text chat
 Acceptance criteria: a Chat tab; messages up to 500 characters (newlines kept, control characters dropped; the client
@@ -1713,6 +1716,22 @@ the theatre rejects other hosts.
 #### C-18.6 System messages
 Acceptance criteria: joins, leaves, kicks, bans, co-host and role changes, host transfer, acting host, host back, now
 playing, subtitle shares, hold and ready-check results appear in chat, styled apart from people's messages.
+
+#### C-18.8 Chat pop-ups over the video
+Acceptance criteria (owner, 2026-12-03): while the chat isn't in view (another side panel tab, a closed panel, or
+fullscreen), every message and GIF from someone else pops up over the bottom left of the video, fullscreen included,
+with the sender's name and the text (up to 3 lines) or the GIF itself; at most 3 at once, 6 s each (a GIF 8 s); system
+messages and your own don't pop up; clicking one opens the chat; pop-ups sit clear of the fullscreen bars.
+
+#### C-18.9 Mute someone's pop-ups
+Acceptance criteria: anyone can mute another viewer's pop-ups for themselves, from the viewers list, from a pop-up and
+from a message; their messages and GIFs still appear in the chat; it is kept on the device per screen, never sent, and
+undone the same way; the viewers list marks who is muted.
+
+#### C-18.10 Hide someone's chat
+Acceptance criteria: anyone can hide another viewer's chat for themselves (from a message or the viewers list): their
+messages, GIFs and reactions aren't shown and don't count as unread; the chat says how many messages are hidden; the
+viewers list marks them as hidden and shows them again (C-18.9's rules for storage and privacy).
 
 #### C-18.7 Permissions and muted state
 Acceptance criteria: without `chat.send`, or when muted, the input is disabled with "You can't chat in this screen" or
@@ -1788,6 +1807,7 @@ Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}
 | C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual |
 | C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Aurora and Nova in all three |
 | C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: a version line in the lobby only. Web: About dialog, e2e |
+| C-20.8 | Production defaults: only media, controls and interactions on by default | — | — | ⬜ | ⬜ | ⏸ | ⏸ | Owner decision 2026-12-03; done at the final production release |
 
 #### C-20.1 Release packages
 Acceptance criteria:
@@ -1831,6 +1851,13 @@ them in the same release cycle.
 Acceptance criteria: an About page or dialog shows the version (and, on the web, the deployed commit), the licence
 (GPL-3.0-or-later), a source link, credits for third-party components, and what is stored locally and what is shared.
 
+
+#### C-20.8 Production defaults
+Acceptance criteria (owner, 2026-12-03): for the final production release, everything a viewer doesn't need is off by
+default: the connection and sync overlay (Windows), the sync readout and drift numbers (web), the diagnostics and
+developer details; what stays on is the media, the player controls and the interactions (chat, reactions, ready checks,
+notices that need an answer). Each one can still be turned on in settings, and the diagnostics log (C-19.8) is still
+recorded so it can be saved.
 ---
 
 ## Phase 21. Quality and the cross-platform test
@@ -1965,6 +1992,18 @@ under one design language: the same Kino everywhere, native-feeling on each plat
 > The only thing allowed earlier is writing down UI problems as they are noticed, in the audit baseline
 > (C-23.1, "Known issues at the time of writing"), so they are not lost.
 
+**Owner decisions (2026-12-03), recorded ahead of the gate:**
+
+- **Design direction.** The web client follows **Material 3 Expressive**, like the website
+  (`kino-directory.srie.workers.dev`, built on its rules): shape, motion, colour roles and type scale from M3
+  Expressive, mapped to the Kino tokens (C-23.3). Windows uses **native WinUI 3 / Fluent controls**, at least for now,
+  with the Kino accent; no custom-drawn control set.
+- **Side panel relayout.** The tabbed side panel (Viewers / Playlist / Chat) feels old-fashioned, and the experience
+  inside each tab is poor. It gets a planned relayout (C-23.7.6 to C-23.7.9, C-23.7.21), and on the web it must be
+  collapsible (today it can't be).
+- **Production defaults.** At the final production release only the media, the controls and the interactions are on
+  by default (C-20.8).
+
 The gate passes when **all** of these are true, and the check is recorded in C-23.0:
 
 1. Every task in Phases 0 to 21 is ✅ in the Windows, Web, Android and Linux columns, or is marked "—" (does not
@@ -2067,6 +2106,9 @@ audit):
 | Layout | Web | One breakpoint (820 px); below it the video is fixed at 62vh and the panel stacks under it; there is no phone landscape layout. |
 | Colours | Web | Light and dark come only from `prefers-color-scheme`; there is no in-app choice. |
 | Video overlays | Windows | libmpv renders into a child window, so XAML can't draw over the video (the "airspace" problem); everything near the video is a popup or side panel. Any overlay design must account for this (see WIN-23 in the Windows roadmap). |
+| Side panel | Web | It can't be collapsed: the panel always takes its column (owner, 2026-12-03). |
+| Side panel | All | The Viewers / Playlist / Chat tabs feel old-fashioned and the experience inside each tab is poor (owner, 2026-12-03); relayout in C-23.7.6 to C-23.7.9. |
+| Overlays | Windows, Web | The connection overlay (Windows) and the sync readout (web) are on by default; they are for diagnosis, not viewers (C-20.8). |
 | Strings | All | UI strings are written inline in code (`.tsx`, XAML and C#); none are in resource files. |
 | System messages | Theatre | Chat system messages are English sentences built by the theatre ("Alice joined"), so clients can't translate them (C-23.9.6). |
 
@@ -2376,8 +2418,9 @@ Acceptance criteria:
 
 The design is built on each platform; detail and platform constraints are in each platform roadmap.
 
-- **C-23.10.1 Windows** (WinUI 3): see WIN-23 in the Windows roadmap.
-- **C-23.10.2 Web** (React): see WEB-23 in the Web roadmap.
+- **C-23.10.1 Windows** (WinUI 3, native Fluent controls with the Kino accent; owner, 2026-12-03): see WIN-23 in the
+  Windows roadmap.
+- **C-23.10.2 Web** (React, Material 3 Expressive like the website; owner, 2026-12-03): see WEB-23 in the Web roadmap.
 - **C-23.10.3 Android** (Compose, Material 3 mapped to Kino tokens): built on the new language from the start if the
   client is still on hold when this phase begins.
 - **C-23.10.4 Linux** (Qt 6 Quick, a custom Qt Quick Controls style from the tokens).
