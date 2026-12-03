@@ -139,10 +139,10 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | ⏸ 12 | ⏸ 12 |
 | 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | ⏸ 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 4 · 🟨 3 | ✅ 4 · 🟨 2 | ⏸ 7 | ⏸ 7 |
-| 21 | ✅ 1 · ⬜ 13 | ✅ 2 · ⬜ 14 | ✅ 3 · 🟨 1 · ⬜ 13 | ⏸ 14 | ⏸ 14 |
+| 21 | ✅ 1 · ⬜ 13 | ✅ 2 · 🟨 1 · ⬜ 13 | ✅ 3 · 🟨 2 · ⬜ 12 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 171 · 🟨 46 · ⬜ 44 · ⏸ 3** | **✅ 188 · 🟨 26 · ⬜ 51 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 171 · 🟨 47 · ⬜ 43 · ⏸ 3** | **✅ 188 · 🟨 27 · ⬜ 50 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1871,7 +1871,7 @@ recorded so it can be saved.
 | C-21.3 | Live tests against a real theatre in CI | — | — | ✅ | ✅ | ⏸ | ⏸ | Win: CI's `live` job runs them against `wrangler dev`; without a theatre they are skipped, not passed. Web: CI starts `wrangler dev` |
 | C-21.4 | Browser end-to-end test in CI | — | — | — | ✅ | — | — | Chrome only |
 | C-21.5 | UI test suite per client | — | — | ⬜ | 🟨 | ⏸ | ⏸ | Web e2e covers create, open, join, play, seek, pause and leave only |
-| C-21.6 | Release test checklist per platform | — | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | The manual part of the definition of done, written down |
+| C-21.6 | Release test checklist per platform | — | ⬜ | 🟨 | 🟨 | ⏸ | ⏸ | The manual part of the definition of done, written down. Win and Web: `RELEASE-CHECKLIST.md`, not yet run for a release |
 | C-21.7 | Cross-platform sync test | §21, R17.6 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | Sub-tasks below |
 | C-21.7.1 | Test plan and matrix | §21 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | |
 | C-21.7.2 | Windows and Web in one screen: sync | §14 | ⬜ | ⬜ | ⬜ | — | — | |
