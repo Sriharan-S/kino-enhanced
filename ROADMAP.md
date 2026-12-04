@@ -134,7 +134,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 16 · 🟨 5 · ⬜ 1 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⏸ 2 | ⏸ 2 |
-| 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 · ⬜ 1 | ⏸ 7 | ⏸ 7 |
+| 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | ⏸ 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | ⏸ 12 | ⏸ 12 |
 | 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | ⏸ 8 | ⏸ 8 |
@@ -142,7 +142,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 1 · ⬜ 13 | ✅ 2 · 🟨 1 · ⬜ 13 | ✅ 3 · 🟨 2 · ⬜ 12 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 172 · 🟨 47 · ⬜ 42 · ⏸ 3** | **✅ 189 · 🟨 27 · ⬜ 49 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 172 · 🟨 47 · ⬜ 42 · ⏸ 3** | **✅ 189 · 🟨 27 · ⬜ 48 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1561,8 +1561,8 @@ the decoder, else with a WebAssembly decoder, and played in step with the video;
 | C-16.2 | Aspect ratio override | §16, R14.2 | — | ✅ | ✅ | ⏸ | ⏸ | Web unit |
 | C-16.3 | Fit modes | §16, R14.3 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit (all five); Web unit (all five), e2e |
 | C-16.4 | Volume 0–100% and mute | §16, R14.4 | — | ✅ | ✅ | ⏸ | ⏸ | Web: the volume is remembered, mute is not |
-| C-16.5 | Volume boost to 200% with a one-time disclaimer | §16, R14.5 | — | ✅ | ⬜ | ⏸ | ⏸ | |
-| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | 🟨 | ⏸ | ⏸ | Win unit (`prefs.json`); Web e2e, no boost acceptance yet (C-16.5) |
+| C-16.5 | Volume boost to 200% with a one-time disclaimer | §16, R14.5 | — | ✅ | — | ⏸ | ⏸ | Web: none, by owner decision (2026-12-04) |
+| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | 🟨 | ⏸ | ⏸ | Win unit (`prefs.json`); Web e2e (no boost on the web, C-16.5) |
 | C-16.7 | Local-only guarantee | §16, R14.7 | ✅ | ✅ | ✅ | ⏸ | ⏸ | No protocol message carries them |
 
 #### C-16.1 Zoom and pan
@@ -1580,9 +1580,7 @@ Acceptance criteria: 0–100% with a slider, ↑/↓ and M; muting is local and 
 
 #### C-16.5 Volume boost
 Acceptance criteria: the first time the volume goes above 100%, a one-time notice about distortion and hearing safety
-asks for confirmation; after that the slider goes to 200%; YouTube stays capped at 100%; on the web, boost works only
-where the browser allows audio processing of the source (local files; links with CORS), and says so otherwise
-(WEB-16.P1).
+asks for confirmation; after that the slider goes to 200%; YouTube stays capped at 100%. The web has no boost (owner decision, 2026-12-04): its volume stops at 100%.
 
 #### C-16.6 Remember preferences
 Acceptance criteria: zoom, pan, aspect, fit, volume, boost acceptance, personal sync offset and subtitle settings are
@@ -1803,7 +1801,7 @@ Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}
 | C-20.1 | Release packages | §21, R17.1, R17.3, R17.4, R17.5 | — | ✅ | ✅ | ⏸ | ⏸ | Win: installer and portable, x64/x86/ARM64. Web: static build. Android APK, Linux AppImage/deb on hold |
 | C-20.2 | Release pipeline in each repo's CI | §21 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th: deploy script. Web: `npm run deploy` by hand; the README's "deployed from main" can't be confirmed from the repo |
 | C-20.3 | Signed releases | — | — | 🟨 | — | ⏸ | ⏸ | Win: SignPath pipeline ready, waiting for approval |
-| C-20.4 | Update notice | — | — | ✅ | ✅ | ⏸ | ⏸ | Win unit (`UpdatesTests`). Web: `/version.json`, unit and e2e |
+| C-20.4 | Update notice | — | — | ✅ | ✅ | ⏸ | ⏸ | Win: in-app updater (pop-up, download, SHA-256 check, silent install or portable swap, restart), unit (`UpdatesTests`, `UpdaterTests`) and a scripted portable update. Web: `/version.json`, Reload bar, unit and e2e |
 | C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual |
 | C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Aurora and Nova in all three |
 | C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: a version line in the lobby only. Web: About dialog, e2e |
