@@ -2017,7 +2017,7 @@ The gate passes when **all** of these are true, and the check is recorded in C-2
 |---|---|---|---|---|---|---|---|---|
 | C-23.0 | Gate check | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Record the date and the commit of every repo when the gate passes |
 | C-23.1 | UI/UX audit of every current screen | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Th = directory pages (join, download) |
-| C-23.1.1 | Screen inventory with screenshots | — | ⬜ | ⬜ | 🟨 | ⬜ | ⬜ | Web: `scripts/screens.mjs` (desktop and phone, dark and light), before and after in `design/audit/`; Windows: a scripted window shot only |
+| C-23.1.1 | Screen inventory with screenshots | — | ⬜ | ⬜ | 🟨 | ⬜ | ⬜ | Web: `scripts/screens.mjs` (desktop and phone, dark and light), before and after in `design/audit/`; Windows: a scripted UI Automation run, 7 player states (`design/audit/review-1/windows-before/`) |
 | C-23.1.2 | Heuristic review with severities | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.1.3 | Accessibility audit (automated and manual) | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.1.4 | Cross-platform consistency audit | — | — | ⬜ | ⬜ | ⬜ | ⬜ | |
@@ -2038,7 +2038,7 @@ The gate passes when **all** of these are true, and the check is recorded in C-2
 | C-23.6.2 | Responsive browser | — | ⬜ | — | 🟨 | — | — | Web: M3 compact below 840 px (rail as a navigation bar, panel under), phone volume slider hidden; container queries and the other breakpoints not yet |
 | C-23.6.3 | Phone | — | — | — | ⬜ | ⬜ | — | Web = phone browsers |
 | C-23.6.4 | Tablet | — | — | — | ⬜ | ⬜ | — | Web = tablet browsers |
-| C-23.7 | Screen-by-screen redesign | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | First pass 2026-12-04: Web lobby (C-23.7.1), screen view and controls (C-23.7.4, .5), rail and side panel (C-23.7.6); Windows top bar room pill and rail (C-23.7.4, .6). Inner panels, dialogs and overlays not yet; checked by tests and screenshots on 2026-12-04, not by hand |
+| C-23.7 | Screen-by-screen redesign | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | First pass 2026-12-04: Web lobby (C-23.7.1), screen view and controls (C-23.7.4, .5), rail and side panel (C-23.7.6); Windows top bar room pill and rail (C-23.7.4, .6). Blind UI review 1 (2026-12-04, `design/audit/review-1/`): both 5/10; popovers, phone layout, contrast, duplicates fixed on both (wiki Reference-Player-Layout). Inner panels and dialogs not yet relaid out; checked by tests and screenshots on 2026-12-04 (Windows after the review: build and tests only), not by hand |
 | C-23.8 | Accessibility, WCAG 2.2 AA | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.9 | Localisation readiness | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Th: C-23.9.6 needs a protocol addition |
 | C-23.10 | Per-platform implementation | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | Detail in each platform roadmap (WIN-23, WEB-23) |
