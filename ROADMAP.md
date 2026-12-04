@@ -131,7 +131,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⏸ 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | ⏸ 28 | ⏸ 28 |
 | 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | ⏸ 14 | ⏸ 13 |
-| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 16 · 🟨 5 · ⬜ 1 | ⏸ 22 | ⏸ 22 |
+| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | ⏸ 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⏸ 10 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⏸ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | ⏸ 7 | ⏸ 7 |
@@ -139,10 +139,10 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | ⏸ 12 | ⏸ 12 |
 | 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | ⏸ 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 4 · 🟨 3 | ✅ 4 · 🟨 2 | ⏸ 7 | ⏸ 7 |
-| 21 | ✅ 1 · ⬜ 13 | ✅ 2 · 🟨 1 · ⬜ 13 | ✅ 3 · 🟨 2 · ⬜ 12 | ⏸ 14 | ⏸ 14 |
+| 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 138 · 🟨 4 · ⬜ 44 · ⏸ 4** | **✅ 172 · 🟨 47 · ⬜ 42 · ⏸ 3** | **✅ 189 · 🟨 27 · ⬜ 48 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 173 · 🟨 48 · ⬜ 40 · ⏸ 3** | **✅ 192 · 🟨 27 · ⬜ 45 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1340,8 +1340,8 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | C-13.18 | Mismatch indicator and "different name" note | §13.5, R12.9 | — | ✅ | ✅ | ⏸ | ⏸ | Win unit; Web unit; UI: manual |
 | C-13.19 | Only name and duration leave the device | §13.2, R12.10 | ✅ | ✅ | ✅ | ⏸ | ⏸ | |
 | C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | 🟨 | ⏸ | ⏸ | Th smoke. Web: YouTube items can't play |
-| C-13.21 | Resume position | §13.7, R12.16 | — | 🟨 | 🟨 | ⏸ | ⏸ | Win unit: saved every 5 s, used only outside a screen. Web: saved, and offered in a screen to someone who may seek (unit, e2e); no watching alone yet |
-| C-13.22 | Watch alone, outside a screen | §13.7 | — | ✅ | ⬜ | ⏸ | ⏸ | Web needs a screen for everything |
+| C-13.21 | Resume position | §13.7, R12.16 | — | 🟨 | ✅ | ⏸ | ⏸ | Win unit: saved every 5 s, used only outside a screen. Web: saved, and offered in a screen to someone who may seek (unit, e2e); also applied when watching alone, with "Resumed at m:ss · Home restarts" (unit, e2e; checked by code review and tests on 2026-12-04, not by hand) |
+| C-13.22 | Watch alone, outside a screen | §13.7 | — | ✅ | ✅ | ⏸ | ⏸ | Web: from the lobby ("Watch alone: Open a file · Play a link", or a drop), with the local options and resume; a file open alone goes into a new screen as its first item, a link stays behind (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). No YouTube alone (Windows neither) |
 
 #### C-13.1 Pick a single file
 Acceptance criteria: a file picker accepts the media types of C-13.5; with `playlist.add` the file is added (or opened,
@@ -1872,7 +1872,7 @@ recorded so it can be saved.
 | C-21.6 | Release test checklist per platform | — | ⬜ | 🟨 | 🟨 | ⏸ | ⏸ | The manual part of the definition of done, written down. Win and Web: `RELEASE-CHECKLIST.md`, not yet run for a release |
 | C-21.7 | Cross-platform sync test | §21, R17.6 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | Sub-tasks below |
 | C-21.7.1 | Test plan and matrix | §21 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | |
-| C-21.7.2 | Windows and Web in one screen: sync | §14 | ⬜ | ⬜ | ⬜ | — | — | |
+| C-21.7.2 | Windows and Web in one screen: sync | §14 | 🟨 | 🟨 | 🟨 | — | — | Run on 2026-12-04 against Aurora (`scripts/cross-sync.mjs`): a web host with a Windows and a web viewer, and a Windows host with two web viewers, on one PC. After play, seek and pause every viewer was within 100 ms in under 1 s (paused: 0–1 ms); joiners within 14 s; a 1.5 s knock on the Windows viewer recovered by rate alone in 44.2 s (limit 45 s). Missing: the 30-minute run (within 80 ms), drift readouts compared across platforms, the reverse knock (a web viewer), other browsers and networks |
 | C-21.7.3 | Roles, permissions and moderation across platforms | §8, §9 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | Needs Web Phase 8 and 9 |
 | C-21.7.4 | Chat, GIFs and reactions across platforms | §18 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | Needs Web Phase 18 |
 | C-21.7.5 | Shared subtitles across platforms | §17 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | Needs Web Phase 17 |
@@ -1880,7 +1880,7 @@ recorded so it can be saved.
 | C-21.7.7 | Handover across platforms | §7 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | |
 | C-21.7.8 | Network faults across platforms | §6.4 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | |
 | C-21.7.9 | Every platform in the same screen | §21 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | The gate for Phase 23 |
-| C-21.7.10 | Automated Windows + Web live test | §21 | ⬜ | ⬜ | ⬜ | — | — | |
+| C-21.7.10 | Automated Windows + Web live test | §21 | ✅ | ✅ | ✅ | — | — | kino-enhanced-web `scripts/cross-sync.mjs`, on a live theatre; passed on 2026-12-04 |
 | C-21.8 | Soak and scale | §20, §22 | ⬜ | ⬜ | ⬜ | ⏸ | ⏸ | 25 viewers, 3 hours |
 
 #### C-21.1 Theatre tests
