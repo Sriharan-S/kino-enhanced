@@ -141,8 +141,8 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 20 | ✅ 3 | ✅ 4 · 🟨 3 | ✅ 4 · 🟨 2 | ⏸ 7 | ⏸ 7 |
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
-| 23 | ⬜ 23 | 🟨 1 · ⬜ 25 | 🟨 1 · ⬜ 27 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 173 · 🟨 48 · ⬜ 40 · ⏸ 3** | **✅ 192 · 🟨 27 · ⬜ 45 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
+| 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 173 · 🟨 53 · ⬜ 35 · ⏸ 3** | **✅ 192 · 🟨 37 · ⬜ 35 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -2017,31 +2017,31 @@ The gate passes when **all** of these are true, and the check is recorded in C-2
 |---|---|---|---|---|---|---|---|---|
 | C-23.0 | Gate check | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Record the date and the commit of every repo when the gate passes |
 | C-23.1 | UI/UX audit of every current screen | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Th = directory pages (join, download) |
-| C-23.1.1 | Screen inventory with screenshots | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
+| C-23.1.1 | Screen inventory with screenshots | — | ⬜ | ⬜ | 🟨 | ⬜ | ⬜ | Web: `scripts/screens.mjs` (desktop and phone, dark and light), before and after in `design/audit/`; Windows: a scripted window shot only |
 | C-23.1.2 | Heuristic review with severities | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.1.3 | Accessibility audit (automated and manual) | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.1.4 | Cross-platform consistency audit | — | — | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.1.5 | Task-time baseline for the core tasks | — | — | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.2 | Design principles | — | — | — | — | — | — | Written once, for all platforms: ⬜ |
-| C-23.3 | Design language and tokens | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Columns = tokens wired into that platform |
-| C-23.3.1 | Colour, "Sky & stars", light and dark | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
-| C-23.3.2 | Typography | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
+| C-23.3 | Design language and tokens | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | Owner, 2026-12-04: the original Kino's brand; `design/` generates the web CSS and the WinUI colours |
+| C-23.3.1 | Colour: the original Kino's ("Trinity"), light and dark | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | Win: accent ramp and brand brushes (`Themes/KinoColors.xaml`). Web: every Material role (`tokens.css`), theme choice. Missing: the automated contrast check (AC 1), status icons everywhere (AC 3); checked by tests and screenshots on 2026-12-04, not by hand |
+| C-23.3.2 | Typography | — | ⬜ | ⬜ | 🟨 | ⬜ | ⬜ | Web: Lexend (self-hosted) and the M3 type scale as tokens; not every text uses them yet |
 | C-23.3.3 | Spacing and sizing | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
-| C-23.3.4 | Corner radius | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
+| C-23.3.4 | Corner radius | — | ⬜ | ⬜ | 🟨 | ⬜ | ⬜ | Web: the M3 corner scale as tokens, used by buttons, cards, dialogs, rail, lists |
 | C-23.3.5 | Elevation | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
-| C-23.3.6 | Motion | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
-| C-23.3.7 | Token pipeline (one source, generated per platform) | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
-| C-23.4 | Iconography and app icon | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | Win and Web: the player bars use Fluent System Icons (`tools/make-icons.mjs`, `scripts/make-icons.mjs`); the other screens not yet |
+| C-23.3.6 | Motion | — | ⬜ | ⬜ | 🟨 | ⬜ | ⬜ | Web: M3 Expressive spring curves as tokens (buttons, dialogs, rows, toasts); reduced motion respected |
+| C-23.3.7 | Token pipeline (one source, generated per platform) | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | `design/build.mjs` (`npm run check` finds stale files); not yet in CI |
+| C-23.4 | Iconography and app icon | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | App icon: the original Kino's logo on both (`design/build.mjs`). Win: Fluent System Icons on the bars and rail. Web: Material Symbols Rounded (owner, 2026-12-04), not yet on every screen (emoji and text symbols remain in places) |
 | C-23.5 | Component library specification | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Sub-tasks C-23.5.1 to C-23.5.18 below |
 | C-23.6 | Layouts per form factor | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.6.1 | Desktop window | — | — | ⬜ | — | — | ⬜ | |
-| C-23.6.2 | Responsive browser | — | ⬜ | — | ⬜ | — | — | |
+| C-23.6.2 | Responsive browser | — | ⬜ | — | 🟨 | — | — | Web: M3 compact below 840 px (rail as a navigation bar, panel under), phone volume slider hidden; container queries and the other breakpoints not yet |
 | C-23.6.3 | Phone | — | — | — | ⬜ | ⬜ | — | Web = phone browsers |
 | C-23.6.4 | Tablet | — | — | — | ⬜ | ⬜ | — | Web = tablet browsers |
-| C-23.7 | Screen-by-screen redesign | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Sub-tasks C-23.7.1 to C-23.7.22 below |
+| C-23.7 | Screen-by-screen redesign | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | First pass 2026-12-04: Web lobby (C-23.7.1), screen view and controls (C-23.7.4, .5), rail and side panel (C-23.7.6); Windows top bar room pill and rail (C-23.7.4, .6). Inner panels, dialogs and overlays not yet; checked by tests and screenshots on 2026-12-04, not by hand |
 | C-23.8 | Accessibility, WCAG 2.2 AA | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.9 | Localisation readiness | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Th: C-23.9.6 needs a protocol addition |
-| C-23.10 | Per-platform implementation | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Detail in each platform roadmap (WIN-23, WEB-23) |
+| C-23.10 | Per-platform implementation | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | Detail in each platform roadmap (WIN-23, WEB-23) |
 | C-23.11 | Visual regression testing | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.12 | Usability testing | — | — | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.13 | Rollout | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |

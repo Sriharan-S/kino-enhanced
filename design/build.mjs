@@ -246,6 +246,8 @@ if (existsSync(web)) {
   emit(join(web, "public/kino.png"), png(512));
   emit(join(web, "public/apple-touch-icon.png"), png(180));
   emit(join(web, "public/favicon.ico"), ico([16, 32, 48]));
+  // Lexend (SIL Open Font Licence), the latin subset the website uses.
+  emit(join(web, "src/ui/fonts/lexend-latin-var.woff2"), readFileSync(join(repo, "site/src/fonts/lexend-latin-var.woff2")));
 }
 if (existsSync(win)) {
   emit(join(win, "src/Kino.App/Themes/KinoColors.xaml"), xaml());
