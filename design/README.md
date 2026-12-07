@@ -17,7 +17,9 @@ The design language every Kino client follows. Decisions by the owner, 2026-12-0
 | `tokens.json` | The tokens: colour roles (dark and light), tonal palettes, shape, motion, type scale, spacing, state layers. Generated. |
 | Web `src/ui/tokens.css` | The same as CSS custom properties (`--md-sys-color-*`, `--md-sys-shape-corner-*`, `--md-sys-motion-*`, `--md-sys-typescale-*`). |
 | Windows `src/Kino.App/Themes/KinoColors.xaml` | The WinUI accent ramp (`SystemAccentColor*`) and Kino brushes per theme. |
-| Icons | Web `favicon.svg`, `favicon.ico`, `kino.png`, `apple-touch-icon.png`; Windows `Assets/Kino.ico` (16 to 256) and `Kino.png`, all rendered from `site/branding/kino-logo.svg`. |
+| Android `app/src/main/kotlin/me/sriharan/kino/ui/theme/KinoColors.kt` | Compose colour schemes (dark and light, every Material 3 role) and `KinoExtraColors` (fixed roles, Kino's status colours). |
+| Android `app/src/main/res` | The adaptive launcher icon (`ic_launcher_foreground`, `ic_launcher_monochrome` for themed icons, background colour), the logo as a VectorDrawable (`kino_logo`), the window colours, and Lexend (`font/lexend.ttf`). |
+| Icons | Web `favicon.svg`, `favicon.ico`, `kino.png`, `apple-touch-icon.png`; Windows `Assets/Kino.ico` (16 to 256) and `Kino.png`; Android VectorDrawables, all from `site/branding/kino-logo.svg`. |
 
 ## Brand (from the original Kino)
 
