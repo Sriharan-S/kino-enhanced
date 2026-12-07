@@ -138,11 +138,11 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⏸ 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | ⏸ 12 | ⏸ 12 |
 | 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | ⏸ 8 | ⏸ 8 |
-| 20 | ✅ 3 | ✅ 4 · 🟨 3 | ✅ 4 · 🟨 2 | ⏸ 7 | ⏸ 7 |
+| 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 5 · 🟨 1 | ⏸ 7 | ⏸ 7 |
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ⏸ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⏸ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 173 · 🟨 53 · ⬜ 35 · ⏸ 3** | **✅ 192 · 🟨 37 · ⬜ 35 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 174 · 🟨 52 · ⬜ 35 · ⏸ 3** | **✅ 193 · 🟨 36 · ⬜ 35 · ⏸ 3** | **⬜ 27 · ⏸ 237** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1807,7 +1807,7 @@ Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}
 | C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual |
 | C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | ⏸ | ⏸ | Aurora and Nova in all three |
 | C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | ⏸ | ⏸ | Win: a version line in the lobby only. Web: About dialog, e2e |
-| C-20.8 | Production defaults: only media, controls and interactions on by default | — | — | 🟨 | 🟨 | ⏸ | ⏸ | Owner decision 2026-12-03. Ready in both clients behind one switch each (Win `ReleaseDefaults.Production`, Web `PRODUCTION_DEFAULTS`), off until the final production release; the viewer's own choice is remembered |
+| C-20.8 | Production defaults: only media, controls and interactions on by default | — | — | ✅ | ✅ | ⏸ | ⏸ | Owner decisions 2026-12-03 and 2026-12-07: on in both clients (Win `ReleaseDefaults.Production` from 0.2.0, Web `PRODUCTION_DEFAULTS` from 2026-12-07); the sync details are off until turned on; checked by tests, not by hand |
 
 #### C-20.1 Release packages
 Acceptance criteria:
