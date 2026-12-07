@@ -119,7 +119,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 
 | Phase | Th | Win | Web | And | Lin |
 |---|---|---|---|---|---|
-| 0 | ✅ 9 · ⬜ 1 | ✅ 7 | ✅ 6 · 🟨 1 | ✅ 1 · 🟨 2 · ⬜ 4 | ⏸ 7 |
+| 0 | ✅ 9 · ⬜ 1 | ✅ 7 | ✅ 6 · 🟨 1 | ✅ 3 · ⬜ 4 | ⏸ 7 |
 | 1 | ✅ 11 · 🟨 1 · ⬜ 2 | — | — | — | — |
 | 2 | ✅ 4 · ⬜ 1 | ✅ 2 · 🟨 1 | ✅ 3 | ⬜ 3 | ⏸ 3 |
 | 3 | ✅ 6 · ⬜ 1 | ✅ 7 · 🟨 2 | ✅ 8 · 🟨 1 | 🟨 1 · ⬜ 8 | ⏸ 9 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ⬜ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 193 · 🟨 36 · ⬜ 35 · ⏸ 3** | **✅ 1 · 🟨 5 · ⬜ 258** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 193 · 🟨 36 · ⬜ 35 · ⏸ 3** | **✅ 3 · 🟨 3 · ⬜ 258** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -153,8 +153,8 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-0.1 | Repositories set up | §3.1, R0.1, R0.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Android: `kino-enhanced-android` started 2026-12-08 (local; on GitHub once the repo is created). No repo yet for Linux |
-| C-0.2 | READMEs | R0.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
+| C-0.1 | Repositories set up | §3.1, R0.1, R0.6 | ✅ | ✅ | ✅ | ✅ | ⏸ | Android: `kino-enhanced-android` (2026-12-08), CI with emulator device tests. No repo yet for Linux |
+| C-0.2 | READMEs | R0.2 | ✅ | ✅ | ✅ | ✅ | ⏸ | |
 | C-0.3 | Wiki specification | §1–§22, R0.3 | ✅ | — | — | — | — | Some sections are out of date: C-0.10 |
 | C-0.4 | One repo per client; this repo holds theatre, protocol and docs | §3.1, R0.4 | ✅ | — | — | — | — | |
 | C-0.5 | Native stack chosen per platform | §15.1, R0.5 | ✅ | — | — | — | — | Windows C#/WinUI 3 + libmpv; Web TS/React; Android Kotlin/Compose + libmpv; Linux C++/Qt 6 + libmpv |
