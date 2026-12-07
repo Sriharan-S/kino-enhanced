@@ -122,7 +122,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 0 | ✅ 9 · ⬜ 1 | ✅ 7 | ✅ 6 · 🟨 1 | ✅ 1 · 🟨 2 · ⬜ 4 | ⏸ 7 |
 | 1 | ✅ 11 · 🟨 1 · ⬜ 2 | — | — | — | — |
 | 2 | ✅ 4 · ⬜ 1 | ✅ 2 · 🟨 1 | ✅ 3 | ⬜ 3 | ⏸ 3 |
-| 3 | ✅ 6 · ⬜ 1 | ✅ 6 · 🟨 3 | ✅ 8 · 🟨 1 | ⬜ 9 | ⏸ 9 |
+| 3 | ✅ 6 · ⬜ 1 | ✅ 7 · 🟨 2 | ✅ 8 · 🟨 1 | 🟨 1 · ⬜ 8 | ⏸ 9 |
 | 4 | ✅ 4 · ⬜ 1 | ✅ 9 · 🟨 3 · ⬜ 1 | ✅ 8 · 🟨 4 · ⬜ 1 | ⬜ 13 | ⏸ 13 |
 | 5 | ✅ 22 · 🟨 3 | ✅ 19 · 🟨 3 | ✅ 22 | ⬜ 22 | ⏸ 22 |
 | 6 | ✅ 7 · ⬜ 1 | ✅ 6 · 🟨 2 · ⬜ 1 | ✅ 8 · ⬜ 1 | ⬜ 9 | ⏸ 9 |
@@ -130,7 +130,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 8 | ✅ 12 | ✅ 11 · 🟨 2 | ✅ 11 · 🟨 2 | ⬜ 13 | ⏸ 13 |
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | ⬜ 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⬜ 11 | ⏸ 11 |
-| 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | ⬜ 28 | ⏸ 28 |
+| 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 2 · ⬜ 26 | ⏸ 28 |
 | 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | ⬜ 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | ⬜ 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⬜ 10 | ⏸ 10 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ⬜ 14 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 174 · 🟨 52 · ⬜ 35 · ⏸ 3** | **✅ 193 · 🟨 36 · ⬜ 35 · ⏸ 3** | **✅ 1 · 🟨 2 · ⬜ 261** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 193 · 🟨 36 · ⬜ 35 · ⏸ 3** | **✅ 1 · 🟨 5 · ⬜ 258** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -437,7 +437,7 @@ Acceptance criteria:
 | C-3.4 | Per-screen token | §5, R3.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Win unit (matches the theatre's HMAC); Web live (joins) |
 | C-3.5 | Reconnect restores everything | §5, R3.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live; Web live (member rejoins without password) |
 | C-3.6 | Host ownership by owner token (one-time claim) | §5, §19.1, R3.5 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke |
-| C-3.7 | Automatic reconnect after a network drop | §6.4, R2.6 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Win: 3 clock samples after a reconnect instead of the 8-sample burst (§14.3); a give-up returns to the lobby (C-19.2). Web: full 8-sample burst; live test drops the connection and checks seat, sync and anchors after the reconnect |
+| C-3.7 | Automatic reconnect after a network drop | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Full 8-sample clock burst after a reconnect on every client; a give-up returns to the lobby (C-19.2). Fixed 2026-12-08 on every client: a drop during the join's clock burst was ignored (looked joined, was offline); now it reconnects. Win: a refused reconnect reported its end twice, now once. Live tests (Win, Web, And): drop and reconnect, drop during the join, refused reconnect. And: core only, no UI yet |
 | C-3.8 | One live session per viewer | §6.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th: older socket closed with 4000 |
 | C-3.9 | Profiles: separate identities on one device | §21.1 | — | ✅ | ✅ | ⬜ | ⏸ | Win `--profile`; Web `?profile=` |
 
@@ -1061,8 +1061,8 @@ same tests.
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-11.1 | Sync only, never stream | §1, R11.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | |
-| C-11.2 | Clock sync burst on join | §14.3, R11.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit (`ClockSync`) |
-| C-11.3 | Periodic re-sync and smoothing | §14.3, R11.2 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
+| C-11.2 | Clock sync burst on join | §14.3, R11.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit (`ClockSync`); And: ported with the Windows tests (core only, no UI yet) |
+| C-11.3 | Periodic re-sync and smoothing | §14.3, R11.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit. One burst at a time on every client (Win and And since 2026-12-08, as the web; live test). And: core only |
 | C-11.4 | Immediate re-sync when RTT jumps by more than 50% | §14.3 | — | ✅ | ✅ | ⬜ | ⏸ | Trigger defined in §14.3 (Appendix B 12): judged on the re-sync round's own samples, no extra messages. Unit and live tests in both |
 | C-11.5 | Anchors and `seq` ordering | §14.4, R11.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit; Win unit; Web unit (stale anchors) |
 | C-11.6 | Expected position (latency compensation) | §14.4, R11.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit; Web unit |
