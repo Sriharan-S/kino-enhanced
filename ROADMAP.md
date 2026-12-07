@@ -2139,7 +2139,9 @@ size or duration.
 > **Owner decisions, 2026-12-04** (these replace the proposals below where they differ):
 > - **Brand from the original Kino** (github.com/Sriharan-S/kino): its logo, its "Trinity" colours (seeds ultraviolet
 >   `#9879EF`, orchid `#C331D8`, coral `#D86B75`, through Material's TonalSpot; dark by default, light as its
->   "Daylight"), its gradient, and Lexend on the web. The "Sky & stars" palette (C-23.3.1) is dropped.
+>   "Daylight") and Lexend on the web. The "Sky & stars" palette (C-23.3.1) is dropped.
+> - **No gradients (2026-12-07):** the original's gradient isn't used; the brand shows as flat primary and secondary
+>   (play button, seek bar, main actions), and scrims over video are flat.
 > - **Web:** redesign and relayout in **Material 3 Expressive** (m3.material.io): M3 colour roles, shape scale, type
 >   scale and expressive motion; Material Symbols (Rounded) as the icon family on the web.
 > - **Windows:** **relayout only**, native WinUI (Fluent) controls and Segoe UI Variable; the original's colours as the
@@ -2181,8 +2183,8 @@ accents.
   `forced-colors` (web) map tokens to system colours instead of the palette.
 - Role colours are picked by people (C-8.5), so they can't be trusted for contrast: a role is shown as a coloured dot
   or bar next to text in `text-primary`, never as coloured text on its own.
-- An optional decorative starfield (dark) or dawn gradient (light) on the lobby only; never behind text without a
-  surface; off under reduced motion and reduced transparency.
+- No gradients anywhere (owner, 2026-12-07); an optional decorative starfield (dark) on the lobby only, never behind
+  text without a surface, off under reduced motion and reduced transparency.
 
 Acceptance criteria:
 1. Every text token on every surface it is used on meets 4.5:1 (normal text) or 3:1 (text ≥ 18.66 px bold or 24 px);

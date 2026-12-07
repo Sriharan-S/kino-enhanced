@@ -14,8 +14,8 @@ The design language every Kino client follows. Decisions by the owner, 2026-12-0
 | File | What |
 |---|---|
 | `build.mjs` | Generates everything below from the original's seeds and logo. `npm install && npm run build`; `npm run check` fails if a generated file is out of date. |
-| `tokens.json` | The tokens: colour roles (dark and light), tonal palettes, brand gradient, shape, motion, type scale, spacing, state layers. Generated. |
-| Web `src/ui/tokens.css` | The same as CSS custom properties (`--md-sys-color-*`, `--md-sys-shape-corner-*`, `--md-sys-motion-*`, `--md-sys-typescale-*`, `--kino-gradient`). |
+| `tokens.json` | The tokens: colour roles (dark and light), tonal palettes, shape, motion, type scale, spacing, state layers. Generated. |
+| Web `src/ui/tokens.css` | The same as CSS custom properties (`--md-sys-color-*`, `--md-sys-shape-corner-*`, `--md-sys-motion-*`, `--md-sys-typescale-*`). |
 | Windows `src/Kino.App/Themes/KinoColors.xaml` | The WinUI accent ramp (`SystemAccentColor*`) and Kino brushes per theme. |
 | Icons | Web `favicon.svg`, `favicon.ico`, `kino.png`, `apple-touch-icon.png`; Windows `Assets/Kino.ico` (16 to 256) and `Kino.png`, all rendered from `site/branding/kino-logo.svg`. |
 
@@ -25,16 +25,16 @@ The design language every Kino client follows. Decisions by the owner, 2026-12-0
   it, a small live dot on its shoulder. App icon colours: mark `#6750A4`, dot `#FF8A65`, ground `#EADDFF`. In the app
   the mark takes the theme: cookie in primary, dot in tertiary. Source: the original's `art/kino_logo.md`,
   `docs/branding/kino-logo.svg` (the same file as `site/branding/kino-logo.svg` here).
-- **Colours, "Trinity":** three seeds, ultraviolet `#9879EF`, orchid `#C331D8`, coral `#D86B75` (the logo gradient's
-  stops at 25%, 55% and 88%; the original's `buildSrc/AppConfig.kt`). The scheme is Material's **TonalSpot** from those
+- **Colours, "Trinity":** three seeds, ultraviolet `#9879EF`, orchid `#C331D8`, coral `#D86B75` (the original's logo
+  gradient stops at 25%, 55% and 88%; the original's `buildSrc/AppConfig.kt`). The scheme is Material's **TonalSpot** from those
   seeds (spec 2021, contrast 0), as the original builds it with materialkolor (`app/theme/BuiltinThemes.kt`,
   `SaveableTheme.kt`): primary from the ultraviolet hue at chroma 36, secondary and tertiary from the orchid and coral
   seeds as whole colours, neutrals from the primary hue (chroma 6 and 8). The result matches the website's palette
   (`site/index.html`: surface `#141218`, primary `#CFBDFF` there and `#CFBDFE` here, orchid container `#7C008D`, coral `#FFB2B7`).
 - **Themes:** dark is the default (the original's "Violet"); light is the original's "Daylight". The web follows the
   system unless the person chooses; Windows follows the Windows theme.
-- **Gradient:** ultraviolet → orchid → coral, on the main play button and the seek bar's played part (the original's
-  player), and in brand moments; never behind text without a surface.
+- **No gradients** (owner, 2026-12-07): the original's gradient isn't used. The play button, the seek bar's played
+  part and the main actions are flat primary (secondary where a second accent is needed); scrims over video are flat.
 - **Status colours** (Kino's, outside Material's set): ready / in sync green `#6ECB5A` (from the original), warning
   amber, problem red (Material's error). Never colour alone (C-23.3.1 AC 3).
 - **Typeface: Lexend** (variable) on the web, as the original and the website use it (`site/branding/Lexend_variable.ttf`).
