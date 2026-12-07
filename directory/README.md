@@ -58,7 +58,7 @@ Setting it up (once, in the Cloudflare dashboard, the account that holds srihara
    | Field | Value |
    | --- | --- |
    | Git branch | `main` |
-   | Root directory | `directory` |
+   | Root directory | `directory` (not `site`: that uploads the site's source files as the Worker) |
    | Build command | empty |
    | Deploy command | `npx wrangler deploy` (the default) |
    | Build watch paths | include `directory/*` |
