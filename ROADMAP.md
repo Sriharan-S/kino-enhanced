@@ -520,7 +520,8 @@ can join the same screen as different viewers (for testing).
 
 #### C-4.1 Theatre list
 Acceptance criteria:
-1. The client fetches `https://kino-directory.srie.workers.dev/servers.json` at start-up.
+1. The client fetches `https://kino.sriharan.me/servers.json` at start-up (then the same file at its old address,
+   `kino-directory.srie.workers.dev`, which apps released before 2026-12-07 use).
 2. A file is accepted only if `version` is 1; entries with a missing field, a duplicate `id` or a non-HTTPS URL
    (loopback HTTP excepted, for development) are skipped; a file with no valid entry is rejected.
 3. A good live file is cached locally; if the fetch fails or is rejected, the cached copy is used; if there is none, the
@@ -754,8 +755,9 @@ Acceptance criteria:
 #### C-6.3 Invite link formats
 Acceptance criteria: every client parses all of these, case-insensitively for the code:
 1. `kino://join/<theatreId>/<code>` (app link).
-2. `https://kino-directory.srie.workers.dev/join#<theatreId>/<code>` (web link; the page offers app and browser).
-3. `https://kino-web.srie.workers.dev/#<theatreId>/<code>` (straight into the web app).
+2. `https://kino.sriharan.me/join#<theatreId>/<code>` (web link; the page offers app and browser; links on any
+   host parse, so the old `kino-directory.srie.workers.dev/join` links still work).
+3. `https://app.kino.sriharan.me/#<theatreId>/<code>` (straight into the web app).
 4. `<theatreId>/<code>`.
 Anything else is rejected. An unknown theatre id falls back to looking the code up on every theatre.
 
@@ -1484,7 +1486,7 @@ Acceptance criteria: URL and YouTube items are on every viewer's playlist as soo
 
 #### C-14.5 YouTube player
 Acceptance criteria: YouTube items play through the official IFrame Player API with YouTube's own controls hidden and
-Kino's controls on top; Windows hosts it in WebView2 on `https://kino-directory.srie.workers.dev/yt` (an https origin,
+Kino's controls on top; Windows hosts it in WebView2 on `https://kino.sriharan.me/yt` (an https origin,
 which the API needs); the web client uses the API directly (WEB-14.P1); the engine drives it with play, pause, seek and
 volume; position is read from the player at least every 250 ms (extrapolated between reports).
 
@@ -1838,7 +1840,7 @@ Acceptance criteria:
   in a screen).
 
 #### C-20.5 Download page
-Acceptance criteria: `https://kino-directory.srie.workers.dev/download` detects x64, ARM64 or x86 and offers the
+Acceptance criteria: `https://kino.sriharan.me/download` detects x64, ARM64 or x86 and offers the
 matching installer, with links to every file.
 
 #### C-20.6 Bundled theatre list
@@ -1993,7 +1995,7 @@ under one design language: the same Kino everywhere, native-feeling on each plat
 **Owner decisions (2026-12-03), recorded ahead of the gate:**
 
 - **Design direction.** The web client follows **Material 3 Expressive**, like the website
-  (`kino-directory.srie.workers.dev`, built on its rules): shape, motion, colour roles and type scale from M3
+  (`kino.sriharan.me`, built on its rules): shape, motion, colour roles and type scale from M3
   Expressive, mapped to the Kino tokens (C-23.3). Windows uses **native WinUI 3 / Fluent controls**, at least for now,
   with the Kino accent; no custom-drawn control set.
 - **Side panel relayout.** The tabbed side panel (Viewers / Playlist / Chat) feels old-fashioned, and the experience
