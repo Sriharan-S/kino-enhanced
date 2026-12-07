@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch: # runs everything and deploys every theatre
 
 permissions:
   contents: read
@@ -64,3 +65,67 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tools/roadmap-counts.mjs --check
+
+  # ---- Theatre deploys -----------------------------------------------------------------------------------------------
+  # Each theatre is its own Cloudflare account, so Cloudflare's GitHub builds (one account) can't deploy them. This
+  # job does, after every check above passes, on a push to main that changes theatre/ or protocol/ (or a manual run).
+  # The theatres are the ones in directory/public/servers.json, in its order, one at a time: the first is the canary,
+  # and a failed deploy or smoke test stops the rest. Each theatre's account is in a GitHub environment named
+  # theatre-<id> with two secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (theatre/README.md).
+  changes:
+    name: What changed
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    outputs:
+      theatre: ${{ steps.diff.outputs.theatre }}
+      theatres: ${{ steps.list.outputs.theatres }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "theatre=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE '^(theatre|protocol)/'; then
+            echo "theatre=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "theatre=false" >> "$GITHUB_OUTPUT"
+          fi
+      - id: list
+        run: echo "theatres=$(jq -c .theatres directory/public/servers.json)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy ${{ matrix.theatre.name }}
+    needs: [changes, theatre, smoke, protocol]
+    if: github.ref == 'refs/heads/main' && needs.changes.outputs.theatre == 'true'
+    runs-on: ubuntu-24.04
+    environment: theatre-${{ matrix.theatre.id }}
+    concurrency:
+      group: theatre-${{ matrix.theatre.id }}
+      cancel-in-progress: false
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        theatre: ${{ fromJSON(needs.changes.outputs.theatres) }}
+    defaults:
+      run:
+        working-directory: theatre
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: theatre/package-lock.json
+      - run: npm ci
+      - name: Deploy (waits until /info shows this deployment)
+        run: node scripts/deploy.mjs "${{ matrix.theatre.id }}" "${{ matrix.theatre.name }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Smoke test against the live theatre
+        run: npm run smoke -- "${{ matrix.theatre.url }}"

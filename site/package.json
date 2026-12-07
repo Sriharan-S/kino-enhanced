@@ -2,7 +2,7 @@
   "name": "kino-site",
   "private": true,
   "version": "2.0.0",
-  "description": "The Kino landing page, served by the theatre directory at kino-directory.srie.workers.dev/",
+  "description": "The Kino landing page, served by the directory Worker at kino.sriharan.me/",
   "type": "module",
   "license": "GPL-3.0-or-later",
   "scripts": {

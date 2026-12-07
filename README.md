@@ -6,7 +6,7 @@ Kino Enhanced only syncs playback. It never streams the video itself. Each viewe
 
 It is a full rework and restructure of the original [Kino](https://github.com/Sriharan-S/kino), which is now outdated.
 
-🌐 **Website:** [kino-directory.srie.workers.dev](https://kino-directory.srie.workers.dev)
+🌐 **Website:** [kino.sriharan.me](https://kino.sriharan.me)
 
 📖 **Full specification:** [Wiki → docs](https://github.com/Sriharan-S/kino-enhanced/wiki/docs)
 
@@ -14,10 +14,10 @@ It is a full rework and restructure of the original [Kino](https://github.com/Sr
 
 | Platform | Get it | |
 |---|---|---|
-| **Windows** 10/11 | **[Download page](https://kino-directory.srie.workers.dev/download)** (picks the right file for your PC) · [all files](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest) | Installer or portable, for x64, ARM64 and x86 |
+| **Windows** 10/11 | **[Download page](https://kino.sriharan.me/download)** (picks the right file for your PC) · [all files](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest) | Installer or portable, for x64, ARM64 and x86 |
 | Linux | Not yet | On hold |
 | Android | Not yet | On hold |
-| **Web** (any modern browser) | **[Open Kino for the web](https://kino-web.srie.workers.dev)** | Early: local files and links; nothing to install |
+| **Web** (any modern browser) | **[Open Kino for the web](https://app.kino.sriharan.me)** | Early: local files and links; nothing to install |
 
 Direct links to the newest Windows version (they never change):
 
@@ -49,14 +49,14 @@ form with version-less file names, so they always fetch the newest stable releas
 
 | Repo | Purpose | Releases | Status |
 |---|---|---|---|
-| `kino-enhanced` (this) | Theatre Worker (`theatre/`), website, theatre list and download page (`directory/`, the website's source in `site/`), protocol spec (`protocol/`), docs, [master roadmap](ROADMAP.md) | Theatres deploy from here | Active |
+| `kino-enhanced` (this) | Theatre Worker (`theatre/`), website, theatre list and download page (`directory/`, the website's source in `site/`), protocol spec (`protocol/`), docs, [master roadmap](ROADMAP.md) | Theatres deploy from here (GitHub Actions, one Cloudflare account each); the website from `main` (Cloudflare) | Active |
 | [`kino-enhanced-windows`](https://github.com/Sriharan-S/kino-enhanced-windows) | Windows client (C# / WinUI 3 + libmpv) | [Latest](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest) | Active |
 | `kino-enhanced-linux` | Linux client (C++ / Qt 6 + libmpv) | n/a | On hold |
 | `kino-enhanced-android` | Android client (Kotlin / Compose + libmpv) | n/a | On hold |
-| [`kino-enhanced-web`](https://github.com/Sriharan-S/kino-enhanced-web) | Web client (TypeScript / React) | [Live site](https://kino-web.srie.workers.dev), deployed from `main` | Active |
+| [`kino-enhanced-web`](https://github.com/Sriharan-S/kino-enhanced-web) | Web client (TypeScript / React) | [Live site](https://app.kino.sriharan.me), deployed from `main` (Cloudflare) | Active |
 
 **Live theatres:** Aurora (`kino-aurora.srie.workers.dev`) and Nova (`kino-nova.sri-me.workers.dev`), each on its own free
-Cloudflare account. The [theatre list](https://kino-directory.srie.workers.dev/servers.json) tells the apps where they are.
+Cloudflare account. The [theatre list](https://kino.sriharan.me/servers.json) tells the apps where they are.
 
 ---
 
@@ -67,7 +67,7 @@ Cloudflare account. The [theatre list](https://kino-directory.srie.workers.dev/s
 | **Theatres** | Cloudflare Worker backend; Aurora and Nova live on separate free accounts; theatre list | ✅ Done |
 | **Windows 0.1** | The full feature set: sync, lobby, roles, playlists, YouTube, chat, subtitles, player; installer and portable for x64 / x86 / ARM64 | ✅ [Released](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest) |
 | **Windows code signing** | Signed releases through SignPath Foundation (free for open source); the pipeline is ready | 🟨 Waiting for SignPath approval |
-| **Web** | Browser client in [`kino-enhanced-web`](https://github.com/Sriharan-S/kino-enhanced-web), [live](https://kino-web.srie.workers.dev) on Cloudflare: lobby, create/join, sync engine, player and playlist done; the rest is planned in its [roadmap](https://github.com/Sriharan-S/kino-enhanced-web/blob/main/ROADMAP.md) | 🟨 In progress |
+| **Web** | Browser client in [`kino-enhanced-web`](https://github.com/Sriharan-S/kino-enhanced-web), [live](https://app.kino.sriharan.me) on Cloudflare: lobby, create/join, sync engine, player and playlist done; the rest is planned in its [roadmap](https://github.com/Sriharan-S/kino-enhanced-web/blob/main/ROADMAP.md) | 🟨 In progress |
 | **Cross-platform** | Every platform in the same screen ([C-21.7](ROADMAP.md#phase-21-quality-and-the-cross-platform-test)) | ⬜ After Web |
 | **Android** | Native client (Kotlin / Compose + libmpv) | ⏸ On hold |
 | **Linux** | Native client (C++ / Qt 6 + libmpv) | ⏸ On hold |

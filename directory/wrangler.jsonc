@@ -1,8 +1,12 @@
-// Theatre directory: a static-assets-only Worker that serves servers.json.
-// Static asset requests are free and unlimited on the Workers free plan.
+// The Kino site and theatre directory: a static-assets-only Worker (free, unlimited requests). It serves the landing
+// page (built from ../site), servers.json, /join, /download and /yt at https://kino.sriharan.me, and the same files at
+// https://kino-directory.srie.workers.dev, which released apps have built in (keep workers.dev on).
+// Deployed by Cloudflare Workers Builds on every push to main that changes directory/ (see README).
 {
-  "$schema": "../theatre/node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "kino-directory",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "kino.sriharan.me", "custom_domain": true }],
   "assets": { "directory": "./public", "not_found_handling": "404-page" }
 }

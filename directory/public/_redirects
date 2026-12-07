@@ -1,0 +1,3 @@
+# The old Kino web app lived at /app/ on this address; the new one is its own subdomain.
+/app https://app.kino.sriharan.me/ 301
+/app/* https://app.kino.sriharan.me/ 301

@@ -27,11 +27,12 @@ const CLAIMS = [
   { re: /\balways\b/gi, allow: [], why: '"always"' },
   { re: /\brooms?\b/gi, allow: [/living room/gi], why: '"room" (Kino calls them screens)' },
   // The old app's facts, none of which are true of this Kino.
-  { re: /syncplay|android tv|\bapks?\b|altstore|\bagpl\b|affero|opensubtitles|iphone|ipad|\bios\b|exoplayer|kiteplayer|material you|side-by-side|kino\.sriharan\.me/gi, allow: [], why: 'the old app' },
+  { re: /syncplay|android tv|\bapks?\b|altstore|\bagpl\b|affero|opensubtitles|iphone|ipad|\bios\b|exoplayer|kiteplayer|material you|side-by-side/gi, allow: [], why: 'the old app' },
 ];
 
-// Links that must not appear anywhere in the markup: the old site, its app and invite pages, the old repo.
-const DEAD_LINKS = /kino\.sriharan\.me|github\.com\/Sriharan-S\/kino(?![\w-])|href="\/app\/|href="\/join\//gi;
+// Links that must not appear anywhere in the markup: the old app and invite pages, the old repo. (kino.sriharan.me
+// is this site since 2026-12-07; the app is app.kino.sriharan.me.)
+const DEAD_LINKS = /github\.com\/Sriharan-S\/kino(?![\w-])|href="\/app\/|href="\/join\//gi;
 
 function readable(html) {
   const attrs = [...html.matchAll(/\s(?:alt|aria-label|title|content)="([^"]*)"/g)].map((m) => m[1]);

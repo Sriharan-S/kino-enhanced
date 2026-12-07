@@ -88,7 +88,7 @@ ${text('Kino', { x: 152, y: 108, size: 34, weight: 600, fill: '#E6E1E9' })}
 ${text('Different screens.', { x: 72, y: 296, size: 64, weight: 600, fill: '#E6E1E9', tracking: -1.28 })}
 ${text('Same second.', { x: 72, y: 372, size: 64, weight: 600, fill: '#E6E1E9', tracking: -1.28 })}
 ${text('Watch together, in sync.', { x: 72, y: 448, size: 26, weight: 400, fill: '#CAC4CF' })}
-${text('kino-directory.srie.workers.dev', { x: 72, y: 566, size: 22, weight: 500, fill: '#CFBDFF' })}
+${text('kino.sriharan.me', { x: 72, y: 566, size: 22, weight: 500, fill: '#CFBDFF' })}
 ${poster}
 ${labels}
 </svg>`;
