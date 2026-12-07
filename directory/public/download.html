@@ -1,99 +1,161 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download Kino</title>
-  <meta name="description" content="Kino: watch videos together, in sync, everyone playing their own copy.">
-  <style>
-    :root { --bg: #f6f6f8; --card: #ffffff; --text: #1b1b1f; --muted: #5e5e6a; --accent: #5b3fa8; --accent-text: #fff; --line: #e2e2e8; --chip: #efeaf9; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #121216; --card: #1c1c22; --text: #ececf1; --muted: #a0a0ad; --accent: #9d84f0; --accent-text: #0d0d12; --line: #2c2c35; --chip: #2a2440; }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
-           background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
-    header { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
-    header img { width: 56px; height: 56px; }
-    h1 { font-size: 1.5rem; margin: 0; }
-    p { margin: 8px 0; color: var(--muted); }
-    .version { font-size: .9rem; color: var(--muted); }
-    a.button { display: block; text-align: center; margin: 18px 0 8px; padding: 14px; border-radius: 10px; text-decoration: none;
-               background: var(--accent); color: var(--accent-text); font-weight: 650; font-size: 1.05rem; }
-    a.secondary { display: block; text-align: center; padding: 10px; border-radius: 10px; text-decoration: none;
-                  border: 1px solid var(--line); color: var(--text); }
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: .95rem; }
-    th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); }
-    th { color: var(--muted); font-weight: 500; }
-    td a { color: var(--accent); }
-    .chip { display: inline-block; background: var(--chip); border-radius: 999px; padding: 1px 10px; font-size: .85rem; }
-    small { display: block; margin-top: 18px; color: var(--muted); line-height: 1.45; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download Kino for Windows</title>
+<meta name="description" content="Kino for Windows: watch videos together, in sync. Installer or portable, for x64, ARM64 and x86 PCs.">
+<link rel="canonical" href="https://kino.sriharan.me/download">
+<meta name="theme-color" content="#141218">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Download Kino for Windows">
+<meta property="og:description" content="Watch videos together, in sync. Installer or portable, for x64, ARM64 and x86 PCs.">
+<meta property="og:url" content="https://kino.sriharan.me/download">
+<meta property="og:image" content="https://kino.sriharan.me/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>@font-face{font-family:Lexend;src:url(/assets/lexend-latin-var-Dsx9DUK_.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}@font-face{font-family:Lexend Fallback;src:local(Arial),local(ArialMT);font-weight:300 500;size-adjust:108.5%;ascent-override:92.2%;descent-override:23%;line-gap-override:0%}@font-face{font-family:Lexend Fallback;src:local("Arial Bold"),local(Arial-BoldMT);font-weight:600 700;size-adjust:104.8%;ascent-override:95.4%;descent-override:23.9%;line-gap-override:0%}@view-transition{navigation:auto}:root{--ground:#141218;--surface-low:#1C1B20;--surface:#211F24;--surface-high:#2B292F;--surface-top:#36343A;--ink:#E6E1E9;--ink-dim:#CAC4CF;--outline:#948F99;--rule:#48454E;--accent:#CFBDFF;--on-accent:#390B8C;--accent-box:#502EA2;--on-accent-box:#E8DDFF;--ease:cubic-bezier(.2,0,0,1);--quick:.12s;--move:.22s;--gutter:16px;--gap:16px;--max:75rem;--nav-h:56px;--pl:max(var(--gutter),env(safe-area-inset-left));--pr:max(var(--gutter),env(safe-area-inset-right));--font:Lexend,"Lexend Fallback",system-ui,sans-serif;color-scheme:dark}@media(min-width:414px){:root{--gutter:20px}}@media(min-width:768px){:root{--gutter:32px;--gap:20px;--nav-h:64px}}@media(min-width:1024px){:root{--gutter:40px;--gap:24px}}@media(min-width:1280px){:root{--gutter:48px}}*,*:before,*:after{box-sizing:border-box}html{font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ground)}body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(2.25rem,1.2rem + 4vw,4.5rem);font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(1.75rem,1.1rem + 2.2vw,2.75rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}h3{font-size:1.25rem;font-weight:600;line-height:1.3}.lead{font-size:clamp(1.0625rem,.95rem + .5vw,1.375rem);line-height:1.5;color:var(--ink-dim);max-width:44ch}a{color:var(--accent);text-underline-offset:.2em}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}.defs{position:absolute;width:0;height:0;overflow:hidden}.wrap{width:100%;max-width:calc(var(--max) + 2 * var(--gutter));margin-inline:auto;padding-left:var(--pl);padding-right:var(--pr)}.skip{position:absolute;left:12px;top:-200px;z-index:100;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}.skip:focus{top:8px}.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3.25rem;padding:8px 24px;border:0;border-radius:28px;font:inherit;font-size:1rem;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-radius var(--quick) var(--ease),background-color var(--move) var(--ease)}.btn:active{border-radius:16px}@media(min-width:768px){.btn{min-height:3.5rem}}.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{background:#daccff}.btn-tonal{background:var(--surface-top);color:var(--ink)}.btn-tonal:hover{background:#424047}.btn-text{display:inline-flex;align-items:center;min-height:3rem;padding:0 12px;margin-inline:-12px;border-radius:24px;color:var(--accent);font-weight:600;text-decoration:none}.btn-text:hover{text-decoration:underline}.btn .size{font-weight:400;opacity:.8;font-variant-numeric:tabular-nums}.btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nav{position:sticky;top:0;z-index:30;height:var(--nav-h);background:#141218f0;border-bottom:1px solid var(--rule)}.nav-row{height:100%;display:flex;align-items:center;gap:16px}.brand{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding-right:6px;margin-right:auto;border-radius:12px;color:var(--ink);text-decoration:none}.mark{width:28px;height:28px;flex:none;view-transition-name:kino-mark}@media(min-width:768px){.mark{width:2rem;height:2rem}}.brand-name{font-size:1.25rem;font-weight:600;line-height:1}.nav-links{display:none}@media(min-width:768px){.nav-links{display:flex;gap:4px}}.nav-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;color:var(--ink);font-size:.9375rem;font-weight:500;text-decoration:none}.nav-links a:hover{color:var(--accent)}.btn-nav{min-height:2.5rem;padding:0 18px;font-size:.9375rem}@media(min-width:768px){.btn-nav{min-height:2.5rem}}.hero{padding-block:clamp(32px,6vw,72px) clamp(32px,5vw,56px)}.hero h1{max-width:12ch}.hero .lead{margin-top:16px}.pick{margin-top:clamp(24px,4vw,40px);padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--surface);max-width:44rem}.pick-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:var(--ink-dim);font-size:.9375rem}.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 14px;border-radius:8px;background:var(--accent-box);color:var(--on-accent-box);font-size:.875rem;font-weight:600}.ctas{display:flex;flex-direction:column;gap:12px;margin-top:20px}.ctas .btn{width:100%}@media(min-width:600px){.ctas{flex-direction:row;flex-wrap:wrap}.ctas .btn{width:auto}}.fine{margin-top:16px;color:var(--ink-dim);font-size:.9375rem}.elsewhere{margin-top:clamp(24px,4vw,40px);max-width:44rem;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(20px,3vw,28px);border-radius:28px;background:var(--accent-box);color:var(--on-accent-box)}.elsewhere p{color:var(--on-accent-box)}.sec{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--rule)}.sec .lead{margin-top:12px}.arch-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none}@media(min-width:900px){.arch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.arch{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:28px;background:var(--surface-low);box-shadow:inset 0 0 0 1px var(--surface-high)}.arch.this{background:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}.arch p{color:var(--ink-dim)}.arch .tag{position:absolute;top:20px;right:20px}.arch-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}.arch-files .btn{min-height:2.75rem;padding:6px 18px;font-size:.9375rem}.steps{display:grid;gap:var(--gap);margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none;counter-reset:step}@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}.steps li{counter-increment:step;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:28px;background:var(--surface)}.steps li:before{content:counter(step);display:grid;place-items:center;width:40px;height:40px;margin-bottom:4px;border-radius:12px;background:var(--accent-box);color:var(--on-accent-box);font-weight:600}.steps p{color:var(--ink-dim)}.extra{display:grid;gap:var(--gap);margin-top:var(--gap)}@media(min-width:768px){.extra{grid-template-columns:repeat(2,minmax(0,1fr))}}.extra .card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border-radius:28px;background:var(--surface-low);box-shadow:inset 0 0 0 1px var(--surface-high)}.extra p{color:var(--ink-dim)}kbd{font:inherit;font-weight:600;color:var(--ink)}.foot{padding-block:56px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}.foot-grid{display:grid;gap:20px}.foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.foot-brand .mark{view-transition-name:none}.foot-brand b{font-size:1.25rem;font-weight:600}.foot-brand p{flex-basis:100%;color:var(--ink-dim)}.foot-links{display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;list-style:none}.foot-links a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink)}.foot-line{max-width:70ch;font-size:.875rem;color:var(--ink-dim)}@media(min-width:1024px){.foot-grid{grid-template-columns:minmax(0,1fr) auto;align-items:start}.foot-line{grid-column:1 / -1}}@media(prefers-reduced-motion:reduce){*{transition-duration:0s!important}@view-transition{navigation:none}}@media(forced-colors:active){.pick,.arch,.steps li,.extra .card,.elsewhere{border:1px solid CanvasText}}</style>
 </head>
 <body>
-  <main>
-    <header>
-      <img src="kino.png" alt="">
-      <div>
-        <h1>Kino for Windows</h1>
-        <div class="version" id="version">Latest version</div>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="kc" fill-rule="evenodd" d="M128 16.2C129.3 16.2 130.61 16.36 131.89 16.65C133.17 16.94 134.45 17.4 135.69 17.96C136.94 18.52 138.16 19.23 139.35 20.01C140.54 20.79 141.69 21.7 142.81 22.63C143.93 23.55 145.01 24.58 146.06 25.58C147.11 26.58 148.12 27.64 149.12 28.63C150.12 29.62 151.08 30.63 152.05 31.54C153.02 32.45 153.96 33.33 154.93 34.09C155.89 34.86 156.85 35.56 157.85 36.15C158.84 36.73 159.85 37.22 160.9 37.6C161.96 37.99 163.04 38.26 164.18 38.45C165.32 38.64 166.5 38.72 167.73 38.76C168.97 38.79 170.25 38.72 171.58 38.65C172.91 38.57 174.29 38.42 175.69 38.3C177.1 38.18 178.55 38.02 180 37.93C181.45 37.84 182.94 37.75 184.39 37.76C185.84 37.77 187.31 37.81 188.72 37.98C190.13 38.15 191.53 38.39 192.84 38.76C194.15 39.13 195.43 39.6 196.6 40.2C197.77 40.8 198.87 41.52 199.86 42.36C200.86 43.19 201.76 44.15 202.55 45.2C203.35 46.25 204.04 47.42 204.63 48.65C205.22 49.88 205.7 51.21 206.11 52.57C206.52 53.93 206.82 55.37 207.08 56.8C207.34 58.23 207.51 59.71 207.67 61.15C207.83 62.59 207.93 64.05 208.05 65.46C208.18 66.86 208.27 68.25 208.43 69.57C208.58 70.88 208.74 72.16 208.99 73.37C209.23 74.58 209.52 75.73 209.91 76.82C210.29 77.91 210.75 78.93 211.31 79.9C211.87 80.87 212.53 81.78 213.28 82.66C214.03 83.54 214.88 84.36 215.8 85.18C216.73 85.99 217.76 86.77 218.82 87.56C219.89 88.36 221.04 89.13 222.19 89.94C223.34 90.75 224.56 91.57 225.73 92.43C226.9 93.29 228.09 94.18 229.2 95.12C230.31 96.06 231.41 97.04 232.38 98.07C233.35 99.1 234.27 100.19 235.03 101.31C235.8 102.44 236.47 103.62 236.98 104.83C237.49 106.05 237.88 107.31 238.1 108.59C238.33 109.86 238.4 111.18 238.33 112.49C238.27 113.81 238.04 115.15 237.71 116.47C237.37 117.79 236.88 119.12 236.32 120.43C235.76 121.73 235.07 123.02 234.35 124.29C233.63 125.55 232.8 126.79 232 128C231.2 129.21 230.33 130.39 229.53 131.55C228.72 132.7 227.9 133.82 227.17 134.93C226.44 136.05 225.74 137.13 225.15 138.21C224.57 139.3 224.04 140.36 223.64 141.44C223.24 142.52 222.93 143.6 222.74 144.7C222.54 145.81 222.46 146.93 222.47 148.08C222.48 149.24 222.61 150.41 222.79 151.63C222.97 152.85 223.26 154.11 223.56 155.4C223.87 156.7 224.26 158.03 224.62 159.39C224.98 160.75 225.39 162.16 225.73 163.57C226.07 164.98 226.42 166.43 226.66 167.86C226.91 169.29 227.12 170.75 227.2 172.17C227.28 173.58 227.28 175 227.15 176.36C227.01 177.71 226.76 179.05 226.38 180.31C225.99 181.56 225.47 182.78 224.82 183.9C224.17 185.02 223.38 186.08 222.49 187.04C221.59 188.01 220.56 188.89 219.45 189.68C218.34 190.48 217.11 191.19 215.85 191.82C214.58 192.46 213.22 193.01 211.85 193.51C210.49 194.02 209.06 194.44 207.67 194.85C206.28 195.26 204.86 195.61 203.5 195.98C202.14 196.35 200.79 196.68 199.51 197.06C198.24 197.44 197.01 197.82 195.86 198.27C194.71 198.72 193.63 199.2 192.63 199.77C191.62 200.34 190.7 200.97 189.84 201.69C188.98 202.42 188.2 203.22 187.46 204.11C186.73 205 186.07 205.98 185.42 207.03C184.78 208.08 184.19 209.23 183.59 210.42C182.99 211.61 182.43 212.88 181.83 214.15C181.24 215.43 180.65 216.77 180 218.07C179.35 219.37 178.69 220.7 177.96 221.95C177.22 223.21 176.45 224.46 175.6 225.6C174.75 226.73 173.84 227.82 172.87 228.77C171.89 229.73 170.84 230.59 169.74 231.31C168.63 232.02 167.46 232.61 166.24 233.06C165.02 233.5 163.74 233.8 162.43 233.97C161.12 234.13 159.77 234.14 158.41 234.04C157.05 233.94 155.65 233.68 154.27 233.36C152.89 233.03 151.49 232.57 150.12 232.09C148.76 231.6 147.39 231 146.06 230.42C144.73 229.84 143.42 229.19 142.14 228.6C140.86 228.01 139.61 227.4 138.39 226.87C137.17 226.35 135.98 225.84 134.81 225.45C133.64 225.06 132.51 224.73 131.37 224.52C130.23 224.31 129.12 224.2 128 224.2C126.88 224.2 125.77 224.31 124.63 224.52C123.49 224.73 122.36 225.06 121.19 225.45C120.02 225.84 118.83 226.35 117.61 226.87C116.39 227.4 115.14 228.01 113.86 228.6C112.58 229.19 111.27 229.84 109.94 230.42C108.61 231 107.24 231.6 105.88 232.09C104.51 232.57 103.11 233.03 101.73 233.36C100.35 233.68 98.95 233.94 97.59 234.04C96.23 234.14 94.88 234.13 93.57 233.97C92.26 233.8 90.98 233.5 89.76 233.06C88.54 232.61 87.37 232.02 86.26 231.31C85.16 230.59 84.11 229.73 83.13 228.77C82.16 227.82 81.25 226.73 80.4 225.6C79.55 224.46 78.78 223.21 78.04 221.95C77.31 220.7 76.65 219.37 76 218.07C75.35 216.77 74.76 215.43 74.17 214.15C73.57 212.88 73.01 211.61 72.41 210.42C71.81 209.23 71.22 208.08 70.58 207.03C69.93 205.98 69.27 205 68.54 204.11C67.8 203.22 67.02 202.42 66.16 201.69C65.3 200.97 64.38 200.34 63.37 199.77C62.37 199.2 61.29 198.72 60.14 198.27C58.99 197.82 57.76 197.44 56.49 197.06C55.21 196.68 53.86 196.35 52.5 195.98C51.14 195.61 49.72 195.26 48.33 194.85C46.94 194.44 45.51 194.02 44.15 193.51C42.78 193.01 41.42 192.46 40.15 191.82C38.89 191.19 37.66 190.48 36.55 189.68C35.44 188.89 34.41 188.01 33.51 187.04C32.62 186.08 31.83 185.02 31.18 183.9C30.53 182.78 30.01 181.56 29.62 180.31C29.24 179.05 28.99 177.71 28.85 176.36C28.72 175 28.72 173.58 28.8 172.17C28.88 170.75 29.09 169.29 29.34 167.86C29.58 166.43 29.93 164.98 30.27 163.57C30.61 162.16 31.02 160.75 31.38 159.39C31.74 158.03 32.13 156.7 32.44 155.4C32.74 154.11 33.03 152.85 33.21 151.63C33.39 150.41 33.52 149.24 33.53 148.08C33.54 146.93 33.46 145.81 33.26 144.7C33.07 143.6 32.76 142.52 32.36 141.44C31.96 140.36 31.43 139.3 30.85 138.21C30.26 137.13 29.56 136.05 28.83 134.93C28.1 133.82 27.28 132.7 26.47 131.55C25.67 130.39 24.8 129.21 24 128C23.2 126.79 22.37 125.55 21.65 124.29C20.93 123.02 20.24 121.73 19.68 120.43C19.12 119.12 18.63 117.79 18.29 116.47C17.96 115.15 17.73 113.81 17.67 112.49C17.6 111.18 17.67 109.86 17.9 108.59C18.12 107.31 18.51 106.05 19.02 104.83C19.53 103.62 20.2 102.44 20.97 101.31C21.73 100.19 22.65 99.1 23.62 98.07C24.59 97.04 25.69 96.06 26.8 95.12C27.91 94.18 29.1 93.29 30.27 92.43C31.44 91.57 32.66 90.75 33.81 89.94C34.96 89.13 36.11 88.36 37.18 87.56C38.24 86.77 39.27 85.99 40.2 85.18C41.12 84.36 41.97 83.54 42.72 82.66C43.47 81.78 44.13 80.87 44.69 79.9C45.25 78.93 45.71 77.91 46.09 76.82C46.48 75.73 46.77 74.58 47.01 73.37C47.26 72.16 47.42 70.88 47.57 69.57C47.73 68.25 47.82 66.86 47.95 65.46C48.07 64.05 48.17 62.59 48.33 61.15C48.49 59.71 48.66 58.23 48.92 56.8C49.18 55.37 49.48 53.93 49.89 52.57C50.3 51.21 50.78 49.88 51.37 48.65C51.96 47.42 52.65 46.25 53.45 45.2C54.24 44.15 55.14 43.19 56.14 42.36C57.13 41.52 58.23 40.8 59.4 40.2C60.57 39.6 61.85 39.13 63.16 38.76C64.47 38.39 65.87 38.15 67.28 37.98C68.69 37.81 70.16 37.77 71.61 37.76C73.06 37.75 74.55 37.84 76 37.93C77.45 38.02 78.9 38.18 80.31 38.3C81.71 38.42 83.09 38.57 84.42 38.65C85.75 38.72 87.03 38.79 88.27 38.76C89.5 38.72 90.68 38.64 91.82 38.45C92.96 38.26 94.04 37.99 95.1 37.6C96.15 37.22 97.16 36.73 98.15 36.15C99.15 35.56 100.11 34.86 101.07 34.09C102.04 33.33 102.98 32.45 103.95 31.54C104.92 30.63 105.88 29.62 106.88 28.63C107.88 27.64 108.89 26.58 109.94 25.58C110.99 24.58 112.07 23.55 113.19 22.63C114.31 21.7 115.46 20.79 116.65 20.01C117.84 19.23 119.06 18.52 120.31 17.96C121.55 17.4 122.83 16.94 124.11 16.65C125.39 16.36 126.7 16.2 128 16.2ZM103.13 153.75A14 14 0 0 0 124.13 165.88L168.74 140.12A14 14 0 0 0 168.74 115.88L124.13 90.12A14 14 0 0 0 103.13 102.25Z"/><mask id="km" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle cx="206" cy="50" r="30"/></mask><symbol id="kl" viewBox="0 0 256 256"><use href="#kc" mask="url(#km)" fill="#CFBDFF"/><circle cx="206" cy="50" r="22" fill="#FFB2B7"/></symbol><symbol id="tile" viewBox="0 0 48 48"><path d="M24 0.8L26 1.3L27.8 2.7L29.3 4.2L30.8 5.2L32.6 5.5L34.8 5.3L37 5.4L38.9 6.2L40.1 7.9L40.5 10.1L40.8 12.3L41.3 14L42.5 15.4L44.3 16.6L46 18.1L46.9 20L46.7 22L45.6 24L44.4 25.8L43.7 27.5L43.8 29.3L44.3 31.4L44.6 33.6L44.1 35.6L42.6 37L40.5 37.9L38.5 38.5L36.8 39.3L35.7 40.8L34.8 42.7L33.6 44.6L31.9 45.8L29.9 46L27.8 45.3L25.8 44.4L24 44L22.2 44.4L20.2 45.3L18.1 46L16.1 45.8L14.4 44.6L13.2 42.7L12.3 40.8L11.2 39.3L9.5 38.5L7.5 37.9L5.4 37L3.9 35.6L3.4 33.6L3.7 31.4L4.2 29.3L4.3 27.5L3.6 25.8L2.4 24L1.3 22L1.1 20L2 18.1L3.7 16.6L5.5 15.4L6.7 14L7.2 12.3L7.5 10.1L7.9 7.9L9.1 6.2L11 5.4L13.2 5.3L15.4 5.5L17.2 5.2L18.7 4.2L20.2 2.7L22 1.3Z" fill="#502EA2"/></symbol></defs></svg>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Kino, home"><svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#kl"/></svg><span class="brand-name">Kino</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/#how">How it works</a>
+      <a href="/#get">Get Kino</a>
+    </nav>
+    <a class="btn btn-primary btn-nav" href="https://app.kino.sriharan.me/">Open Kino</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <h1 id="hero-h">Kino for Windows.</h1>
+    <p class="lead">Watch together, in sync, in a player built on libmpv: practically every format, hardware decoding and your own subtitles.</p>
+
+    <div class="elsewhere" id="elsewhere" hidden>
+      <h3>This doesn't look like a Windows PC.</h3>
+      <p>Kino for Windows runs on Windows 10 and 11. On this device, Kino works in the browser: nothing to install.</p>
+      <a class="btn btn-primary" href="https://app.kino.sriharan.me/">Open Kino in your browser</a>
+    </div>
+
+    <div class="pick">
+      <div class="pick-meta">
+        <span class="chip" id="detected">For most PCs (x64)</span>
+        <span id="version">The latest version</span>
       </div>
-    </header>
-    <p>Watch videos together, in sync. Everyone plays their own copy; Kino keeps play, pause and seek in step.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" id="primary" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Setup-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the installer <span class="size" id="primary-size"></span></a>
+        <a class="btn btn-tonal" id="portable" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Portable-x64.zip">Portable zip <span class="size" id="portable-size"></span></a>
+      </div>
+      <p class="fine">Windows 10 (version 2004) or Windows 11. Free, and no admin rights needed.</p>
+    </div>
+  </div>
+</section>
 
-    <a class="button" id="primary" href="#">Download the installer</a>
-    <a class="secondary" id="portable" href="#">Portable edition (no install)</a>
-    <p style="text-align:center;margin-top:10px"><span class="chip" id="detected">For 64-bit PCs (x64)</span></p>
+<section class="sec" aria-labelledby="arch-h">
+  <div class="wrap">
+    <h2 id="arch-h">Pick your PC.</h2>
+    <p class="lead">Not sure which you have? Open Settings, then System, then About, and look at <kbd>System type</kbd>.</p>
+    <ul class="arch-grid">
+      <li class="arch" data-arch="x64"><span class="chip tag" hidden>Recommended</span><h3>Most PCs</h3><p>Intel and AMD, 64-bit (x64).</p><div class="arch-files"><a class="btn btn-tonal" data-file="Kino-Setup-x64.exe">Installer</a><a class="btn btn-tonal" data-file="Kino-Portable-x64.zip">Portable</a></div></li>
+      <li class="arch" data-arch="arm64"><span class="chip tag" hidden>Recommended</span><h3>ARM PCs</h3><p>Snapdragon and other ARM64 processors, such as Copilot+ PCs.</p><div class="arch-files"><a class="btn btn-tonal" data-file="Kino-Setup-arm64.exe">Installer</a><a class="btn btn-tonal" data-file="Kino-Portable-arm64.zip">Portable</a></div></li>
+      <li class="arch" data-arch="x86"><span class="chip tag" hidden>Recommended</span><h3>Older 32-bit PCs</h3><p>32-bit Windows (x86).</p><div class="arch-files"><a class="btn btn-tonal" data-file="Kino-Setup-x86.exe">Installer</a><a class="btn btn-tonal" data-file="Kino-Portable-x86.zip">Portable</a></div></li>
+    </ul>
+  </div>
+</section>
 
-    <table>
-      <thead><tr><th>Your PC</th><th>Installer</th><th>Portable</th></tr></thead>
-      <tbody>
-        <tr><td>Most PCs (x64)</td><td><a data-file="Kino-Setup-x64.exe">Setup</a></td><td><a data-file="Kino-Portable-x64.zip">Zip</a></td></tr>
-        <tr><td>ARM (Snapdragon)</td><td><a data-file="Kino-Setup-arm64.exe">Setup</a></td><td><a data-file="Kino-Portable-arm64.zip">Zip</a></td></tr>
-        <tr><td>Older 32-bit (x86)</td><td><a data-file="Kino-Setup-x86.exe">Setup</a></td><td><a data-file="Kino-Portable-x86.zip">Zip</a></td></tr>
-      </tbody>
-    </table>
+<section class="sec" aria-labelledby="install-h">
+  <div class="wrap">
+    <h2 id="install-h">Installing.</h2>
+    <ol class="steps">
+      <li><h3>Open the installer</h3><p>It installs Kino for you only, with no admin rights, and adds it to Start and to Settings, Apps.</p></li>
+      <li><h3>If Windows warns you</h3><p>Kino isn't code-signed yet, so Windows may say "Windows protected your PC". Choose <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p></li>
+      <li><h3>Stay up to date</h3><p>Kino checks for new versions and tells you in its lobby, with what changed.</p></li>
+    </ol>
+    <div class="extra">
+      <div class="card"><h3>Portable edition</h3><p>Unzip it anywhere, a USB drive too, and run <kbd>Kino.exe</kbd>. Your settings stay in its <kbd>Data</kbd> folder, and nothing is installed.</p></div>
+      <div class="card"><h3>Check the files</h3><p>Every release lists the SHA-256 of each file, with its release notes.</p><a class="btn-text" id="all" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest">All files and release notes</a></div>
+    </div>
+  </div>
+</section>
+</main>
 
-    <small>
-      Windows 10 (2004) or later. The installer needs no admin rights and adds Kino to the Start menu and Settings → Apps.
-      Windows may say "Windows protected your PC" because the app isn't code-signed yet: choose <b>More info → Run anyway</b>.
-      Not sure which you have? Settings → System → About → System type.
-      <br><a href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest" id="all">All files, checksums and release notes</a>
-    </small>
-    <p style="text-align:center">Not on Windows, or can't install? <a href="https://app.kino.sriharan.me/">Use Kino in your browser</a>.</p>
-  </main>
-  <script>
-    "use strict";
-    const base = "https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/";
-    const labels = { x64: "For 64-bit PCs (x64)", arm64: "For ARM PCs (arm64)", x86: "For 32-bit PCs (x86)" };
-    for (const a of document.querySelectorAll("a[data-file]")) a.href = base + a.dataset.file;
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#kl"/></svg><b>Kino</b><p>Watch together, in sync.</p></div>
+    <ul class="foot-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="https://app.kino.sriharan.me/">Kino in your browser</a></li>
+      <li><a href="https://github.com/Sriharan-S/kino-enhanced-windows">Source on GitHub</a></li>
+      <li><a href="https://github.com/Sriharan-S/kino-enhanced-windows/releases">Release notes</a></li>
+      <li><a href="https://github.com/Sriharan-S/kino-enhanced/issues">Report a bug</a></li>
+    </ul>
+    <p class="foot-line">Kino is free software under the GNU GPL, version 3 or later. It is part of the Kino Enhanced project, made by Sriharan-S.</p>
+  </div>
+</footer>
 
-    function show(arch) {
-      document.getElementById("primary").href = base + "Kino-Setup-" + arch + ".exe";
-      document.getElementById("portable").href = base + "Kino-Portable-" + arch + ".zip";
-      document.getElementById("detected").textContent = labels[arch];
-    }
-    show("x64"); // most PCs; refined below where the browser can tell
+<script>
+(function () {
+  "use strict";
+  var repo = "https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/";
+  var labels = { x64: "For most PCs (x64)", arm64: "For ARM PCs (ARM64)", x86: "For 32-bit PCs (x86)" };
+  var sizes = {};
+  var arch = "x64";
+  var ua = navigator.userAgent;
+  var windows = /Windows NT/.test(ua) || (navigator.userAgentData && navigator.userAgentData.platform === "Windows");
+  var $ = function (id) { return document.getElementById(id); };
+  var mb = function (n) { return n ? Math.round(n / 1048576) + " MB" : ""; };
 
-    (async () => {
-      try {
-        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-          const v = await navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]);
-          if (v.architecture === "arm") show(v.bitness === "64" ? "arm64" : "x86");
-          else if (v.architecture === "x86") show(v.bitness === "32" ? "x86" : "x64");
-        } else if (/Windows NT/.test(navigator.userAgent) && !/Win64|WOW64|x64/.test(navigator.userAgent)) {
-          show("x86");
-        }
-      } catch { /* keep x64 */ }
-      try {
-        const r = await fetch("https://api.github.com/repos/Sriharan-S/kino-enhanced-windows/releases/latest");
-        if (r.ok) {
-          const rel = await r.json();
-          if (typeof rel.tag_name === "string") document.getElementById("version").textContent = "Version " + rel.tag_name.replace(/^v/, "");
-        }
-      } catch { /* the links work regardless */ }
-    })();
-  </script>
+  document.querySelectorAll("a[data-file]").forEach(function (a) { a.href = repo + a.dataset.file; });
+
+  function show(a) {
+    arch = a;
+    $("primary").href = repo + "Kino-Setup-" + a + ".exe";
+    $("portable").href = repo + "Kino-Portable-" + a + ".zip";
+    $("detected").textContent = labels[a];
+    document.querySelectorAll(".arch").forEach(function (li) {
+      var me = windows && li.dataset.arch === a;
+      li.classList.toggle("this", me);
+      li.querySelector(".tag").hidden = !me;
+    });
+    paintSizes();
+  }
+
+  function paintSizes() {
+    $("primary-size").textContent = mb(sizes["Kino-Setup-" + arch + ".exe"]);
+    $("portable-size").textContent = mb(sizes["Kino-Portable-" + arch + ".zip"]);
+    document.querySelectorAll("a[data-file]").forEach(function (a) {
+      var s = sizes[a.dataset.file];
+      a.setAttribute("aria-label", a.textContent.replace(/ ·.*$/, "") + (s ? ", " + mb(s) : ""));
+    });
+  }
+
+  if (!windows) $("elsewhere").hidden = false;
+
+  show(windows && !/Win64|WOW64|x64|ARM64/i.test(ua) && !navigator.userAgentData ? "x86" : "x64");
+  if (windows && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]).then(function (v) {
+      if (v.architecture === "arm") show(v.bitness === "32" ? "x86" : "arm64");
+      else if (v.architecture === "x86") show(v.bitness === "32" ? "x86" : "x64");
+    }).catch(function () {});
+  }
+
+  fetch("https://api.github.com/repos/Sriharan-S/kino-enhanced-windows/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || typeof rel.tag_name !== "string") return;
+      var when = rel.published_at ? new Date(rel.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+      $("version").textContent = "Version " + rel.tag_name.replace(/^v/, "") + (when ? ", released " + when : "");
+      (rel.assets || []).forEach(function (a) { sizes[a.name] = a.size; });
+      paintSizes();
+    })
+    .catch(function () { /* the links work without it */ });
+})();
+</script>
 </body>
 </html>

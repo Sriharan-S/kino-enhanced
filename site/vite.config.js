@@ -5,8 +5,8 @@ import { defsSvg, posterSvg } from './scripts/markup.mjs';
 
 const root = import.meta.dirname;
 // The build goes straight into the theatre directory's static assets (directory/public), which also
-// holds files this project does not own (_headers, servers.json, download.html, join.html, yt.html,
-// kino.png). So the folder is never emptied: the build writes only index.html, 404.html, the three
+// holds files this project does not own (_headers, _redirects, servers.json, join.html, yt.html,
+// kino.png). So the folder is never emptied: the build writes only index.html, 404.html, download.html, the three
 // icons from public/ (favicon.svg, apple-touch-icon.png, og.png) and assets/, which it owns and
 // clears first so old hashed files do not pile up.
 const outDir = resolve(root, '../directory/public');
@@ -76,6 +76,7 @@ export default defineConfig({
       input: {
         index: resolve(root, 'index.html'),
         404: resolve(root, '404.html'),
+        download: resolve(root, 'download.html'),
       },
       output: {
         entryFileNames: 'assets/landing-[hash].js',

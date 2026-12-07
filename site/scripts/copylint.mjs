@@ -50,7 +50,7 @@ function readable(html) {
 }
 
 let failures = 0;
-for (const file of ['index.html', '404.html']) {
+for (const file of ['index.html', '404.html', 'download.html']) {
   const p = join(dist, file);
   if (!existsSync(p)) continue;
   const raw = readFileSync(p, 'utf8');

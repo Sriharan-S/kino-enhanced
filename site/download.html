@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download Kino for Windows</title>
+<meta name="description" content="Kino for Windows: watch videos together, in sync. Installer or portable, for x64, ARM64 and x86 PCs.">
+<link rel="canonical" href="https://kino.sriharan.me/download">
+<meta name="theme-color" content="#141218">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Download Kino for Windows">
+<meta property="og:description" content="Watch videos together, in sync. Installer or portable, for x64, ARM64 and x86 PCs.">
+<meta property="og:url" content="https://kino.sriharan.me/download">
+<meta property="og:image" content="https://kino.sriharan.me/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Lexend;src:url(/src/fonts/lexend-latin-var.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Lexend Fallback";src:local(Arial),local(ArialMT);font-weight:300 500;size-adjust:108.5%;ascent-override:92.2%;descent-override:23%;line-gap-override:0%}
+@font-face{font-family:"Lexend Fallback";src:local("Arial Bold"),local(Arial-BoldMT);font-weight:600 700;size-adjust:104.8%;ascent-override:95.4%;descent-override:23.9%;line-gap-override:0%}
+@view-transition{navigation:auto}
+:root{
+  --ground:#141218; --surface-low:#1C1B20; --surface:#211F24; --surface-high:#2B292F; --surface-top:#36343A;
+  --ink:#E6E1E9; --ink-dim:#CAC4CF; --outline:#948F99; --rule:#48454E;
+  --accent:#CFBDFF; --on-accent:#390B8C; --accent-box:#502EA2; --on-accent-box:#E8DDFF;
+  --ease:cubic-bezier(.2,0,0,1); --quick:120ms; --move:220ms;
+  --gutter:16px; --gap:16px; --max:75rem; --nav-h:56px;
+  --pl:max(var(--gutter),env(safe-area-inset-left)); --pr:max(var(--gutter),env(safe-area-inset-right));
+  --font:Lexend,"Lexend Fallback",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (min-width:414px){:root{--gutter:20px}}
+@media (min-width:768px){:root{--gutter:32px;--gap:20px;--nav-h:64px}}
+@media (min-width:1024px){:root{--gutter:40px;--gap:24px}}
+@media (min-width:1280px){:root{--gutter:48px}}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(2.25rem,1.2rem + 4vw,4.5rem);font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.75rem,1.1rem + 2.2vw,2.75rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1.25rem;font-weight:600;line-height:1.3}
+.lead{font-size:clamp(1.0625rem,.95rem + .5vw,1.375rem);line-height:1.5;color:var(--ink-dim);max-width:44ch}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:100%;max-width:calc(var(--max) + 2 * var(--gutter));margin-inline:auto;padding-left:var(--pl);padding-right:var(--pr)}
+.skip{position:absolute;left:12px;top:-200px;z-index:100;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.skip:focus{top:8px}
+
+/* Buttons (as on the home page) */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3.25rem;padding:8px 24px;border:0;border-radius:28px;font:inherit;font-size:1rem;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-radius var(--quick) var(--ease),background-color var(--move) var(--ease)}
+.btn:active{border-radius:16px}
+@media (min-width:768px){.btn{min-height:3.5rem}}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:#DACCFF}
+.btn-tonal{background:var(--surface-top);color:var(--ink)}
+.btn-tonal:hover{background:#424047}
+.btn-text{display:inline-flex;align-items:center;min-height:3rem;padding:0 12px;margin-inline:-12px;border-radius:24px;color:var(--accent);font-weight:600;text-decoration:none}
+.btn-text:hover{text-decoration:underline}
+.btn .size{font-weight:400;opacity:.8;font-variant-numeric:tabular-nums}
+.btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:30;height:var(--nav-h);background:rgb(20 18 24 / .94);border-bottom:1px solid var(--rule)}
+.nav-row{height:100%;display:flex;align-items:center;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding-right:6px;margin-right:auto;border-radius:12px;color:var(--ink);text-decoration:none}
+.mark{width:28px;height:28px;flex:none;view-transition-name:kino-mark}
+@media (min-width:768px){.mark{width:2rem;height:2rem}}
+.brand-name{font-size:1.25rem;font-weight:600;line-height:1}
+.nav-links{display:none}
+@media (min-width:768px){.nav-links{display:flex;gap:4px}}
+.nav-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;color:var(--ink);font-size:.9375rem;font-weight:500;text-decoration:none}
+.nav-links a:hover{color:var(--accent)}
+.btn-nav{min-height:2.5rem;padding:0 18px;font-size:.9375rem}
+@media (min-width:768px){.btn-nav{min-height:2.5rem}}
+
+/* Hero: the file for this PC */
+.hero{padding-block:clamp(32px,6vw,72px) clamp(32px,5vw,56px)}
+.hero h1{max-width:12ch}
+.hero .lead{margin-top:16px}
+.pick{margin-top:clamp(24px,4vw,40px);padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--surface);max-width:44rem}
+.pick-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:var(--ink-dim);font-size:.9375rem}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 14px;border-radius:8px;background:var(--accent-box);color:var(--on-accent-box);font-size:.875rem;font-weight:600}
+.ctas{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.ctas .btn{width:100%}
+@media (min-width:600px){.ctas{flex-direction:row;flex-wrap:wrap}.ctas .btn{width:auto}}
+.fine{margin-top:16px;color:var(--ink-dim);font-size:.9375rem}
+.elsewhere{margin-top:clamp(24px,4vw,40px);max-width:44rem;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(20px,3vw,28px);border-radius:28px;background:var(--accent-box);color:var(--on-accent-box)}
+.elsewhere p{color:var(--on-accent-box)}
+
+/* Sections */
+.sec{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--rule)}
+.sec .lead{margin-top:12px}
+.arch-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none}
+@media (min-width:900px){.arch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.arch{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:28px;background:var(--surface-low);box-shadow:inset 0 0 0 1px var(--surface-high)}
+.arch.this{background:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
+.arch p{color:var(--ink-dim)}
+.arch .tag{position:absolute;top:20px;right:20px}
+.arch-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.arch-files .btn{min-height:2.75rem;padding:6px 18px;font-size:.9375rem}
+.steps{display:grid;gap:var(--gap);margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none;counter-reset:step}
+@media (min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps li{counter-increment:step;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:28px;background:var(--surface)}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:40px;height:40px;margin-bottom:4px;border-radius:12px;background:var(--accent-box);color:var(--on-accent-box);font-weight:600}
+.steps p{color:var(--ink-dim)}
+.extra{display:grid;gap:var(--gap);margin-top:var(--gap)}
+@media (min-width:768px){.extra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.extra .card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border-radius:28px;background:var(--surface-low);box-shadow:inset 0 0 0 1px var(--surface-high)}
+.extra p{color:var(--ink-dim)}
+kbd{font:inherit;font-weight:600;color:var(--ink)}
+
+/* Footer (as on the home page) */
+.foot{padding-block:56px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+.foot-grid{display:grid;gap:20px}
+.foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.foot-brand .mark{view-transition-name:none}
+.foot-brand b{font-size:1.25rem;font-weight:600}
+.foot-brand p{flex-basis:100%;color:var(--ink-dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;list-style:none}
+.foot-links a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink)}
+.foot-line{max-width:70ch;font-size:.875rem;color:var(--ink-dim)}
+@media (min-width:1024px){.foot-grid{grid-template-columns:minmax(0,1fr) auto;align-items:start}.foot-line{grid-column:1 / -1}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}@view-transition{navigation:none}}
+@media (forced-colors:active){.pick,.arch,.steps li,.extra .card,.elsewhere{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!--kino:defs-->
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Kino, home"><svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#kl"/></svg><span class="brand-name">Kino</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/#how">How it works</a>
+      <a href="/#get">Get Kino</a>
+    </nav>
+    <a class="btn btn-primary btn-nav" href="https://app.kino.sriharan.me/">Open Kino</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <h1 id="hero-h">Kino for Windows.</h1>
+    <p class="lead">Watch together, in sync, in a player built on libmpv: practically every format, hardware decoding and your own subtitles.</p>
+
+    <div class="elsewhere" id="elsewhere" hidden>
+      <h3>This doesn't look like a Windows PC.</h3>
+      <p>Kino for Windows runs on Windows 10 and 11. On this device, Kino works in the browser: nothing to install.</p>
+      <a class="btn btn-primary" href="https://app.kino.sriharan.me/">Open Kino in your browser</a>
+    </div>
+
+    <div class="pick">
+      <div class="pick-meta">
+        <span class="chip" id="detected">For most PCs (x64)</span>
+        <span id="version">The latest version</span>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-primary" id="primary" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Setup-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the installer <span class="size" id="primary-size"></span></a>
+        <a class="btn btn-tonal" id="portable" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Portable-x64.zip">Portable zip <span class="size" id="portable-size"></span></a>
+      </div>
+      <p class="fine">Windows 10 (version 2004) or Windows 11. Free, and no admin rights needed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="arch-h">
+  <div class="wrap">
+    <h2 id="arch-h">Pick your PC.</h2>
+    <p class="lead">Not sure which you have? Open Settings, then System, then About, and look at <kbd>System type</kbd>.</p>
+    <ul class="arch-grid">
+      <li class="arch" data-arch="x64"><span class="chip tag" hidden>Recommended</span><h3>Most PCs</h3><p>Intel and AMD, 64-bit (x64).</p><div class="arch-files"><a class="btn btn-tonal" data-file="Kino-Setup-x64.exe">Installer</a><a class="btn btn-tonal" data-file="Kino-Portable-x64.zip">Portable</a></div></li>
+      <li class="arch" data-arch="arm64"><span class="chip tag" hidden>Recommended</span><h3>ARM PCs</h3><p>Snapdragon and other ARM64 processors, such as Copilot+ PCs.</p><div class="arch-files"><a class="btn btn-tonal" data-file="Kino-Setup-arm64.exe">Installer</a><a class="btn btn-tonal" data-file="Kino-Portable-arm64.zip">Portable</a></div></li>
+      <li class="arch" data-arch="x86"><span class="chip tag" hidden>Recommended</span><h3>Older 32-bit PCs</h3><p>32-bit Windows (x86).</p><div class="arch-files"><a class="btn btn-tonal" data-file="Kino-Setup-x86.exe">Installer</a><a class="btn btn-tonal" data-file="Kino-Portable-x86.zip">Portable</a></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="install-h">
+  <div class="wrap">
+    <h2 id="install-h">Installing.</h2>
+    <ol class="steps">
+      <li><h3>Open the installer</h3><p>It installs Kino for you only, with no admin rights, and adds it to Start and to Settings, Apps.</p></li>
+      <li><h3>If Windows warns you</h3><p>Kino isn't code-signed yet, so Windows may say "Windows protected your PC". Choose <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p></li>
+      <li><h3>Stay up to date</h3><p>Kino checks for new versions and tells you in its lobby, with what changed.</p></li>
+    </ol>
+    <div class="extra">
+      <div class="card"><h3>Portable edition</h3><p>Unzip it anywhere, a USB drive too, and run <kbd>Kino.exe</kbd>. Your settings stay in its <kbd>Data</kbd> folder, and nothing is installed.</p></div>
+      <div class="card"><h3>Check the files</h3><p>Every release lists the SHA-256 of each file, with its release notes.</p><a class="btn-text" id="all" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest">All files and release notes</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#kl"/></svg><b>Kino</b><p>Watch together, in sync.</p></div>
+    <ul class="foot-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="https://app.kino.sriharan.me/">Kino in your browser</a></li>
+      <li><a href="https://github.com/Sriharan-S/kino-enhanced-windows">Source on GitHub</a></li>
+      <li><a href="https://github.com/Sriharan-S/kino-enhanced-windows/releases">Release notes</a></li>
+      <li><a href="https://github.com/Sriharan-S/kino-enhanced/issues">Report a bug</a></li>
+    </ul>
+    <p class="foot-line">Kino is free software under the GNU GPL, version 3 or later. It is part of the Kino Enhanced project, made by Sriharan-S.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var repo = "https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/";
+  var labels = { x64: "For most PCs (x64)", arm64: "For ARM PCs (ARM64)", x86: "For 32-bit PCs (x86)" };
+  var sizes = {};
+  var arch = "x64";
+  var ua = navigator.userAgent;
+  var windows = /Windows NT/.test(ua) || (navigator.userAgentData && navigator.userAgentData.platform === "Windows");
+  var $ = function (id) { return document.getElementById(id); };
+  var mb = function (n) { return n ? Math.round(n / 1048576) + " MB" : ""; };
+
+  document.querySelectorAll("a[data-file]").forEach(function (a) { a.href = repo + a.dataset.file; });
+
+  function show(a) {
+    arch = a;
+    $("primary").href = repo + "Kino-Setup-" + a + ".exe";
+    $("portable").href = repo + "Kino-Portable-" + a + ".zip";
+    $("detected").textContent = labels[a];
+    document.querySelectorAll(".arch").forEach(function (li) {
+      var me = windows && li.dataset.arch === a;
+      li.classList.toggle("this", me);
+      li.querySelector(".tag").hidden = !me;
+    });
+    paintSizes();
+  }
+
+  function paintSizes() {
+    $("primary-size").textContent = mb(sizes["Kino-Setup-" + arch + ".exe"]);
+    $("portable-size").textContent = mb(sizes["Kino-Portable-" + arch + ".zip"]);
+    document.querySelectorAll("a[data-file]").forEach(function (a) {
+      var s = sizes[a.dataset.file];
+      a.setAttribute("aria-label", a.textContent.replace(/ ·.*$/, "") + (s ? ", " + mb(s) : ""));
+    });
+  }
+
+  if (!windows) $("elsewhere").hidden = false;
+
+  show(windows && !/Win64|WOW64|x64|ARM64/i.test(ua) && !navigator.userAgentData ? "x86" : "x64");
+  if (windows && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]).then(function (v) {
+      if (v.architecture === "arm") show(v.bitness === "32" ? "x86" : "arm64");
+      else if (v.architecture === "x86") show(v.bitness === "32" ? "x86" : "x64");
+    }).catch(function () {});
+  }
+
+  fetch("https://api.github.com/repos/Sriharan-S/kino-enhanced-windows/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || typeof rel.tag_name !== "string") return;
+      var when = rel.published_at ? new Date(rel.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+      $("version").textContent = "Version " + rel.tag_name.replace(/^v/, "") + (when ? ", released " + when : "");
+      (rel.assets || []).forEach(function (a) { sizes[a.name] = a.size; });
+      paintSizes();
+    })
+    .catch(function () { /* the links work without it */ });
+})();
+</script>
+</body>
+</html>
