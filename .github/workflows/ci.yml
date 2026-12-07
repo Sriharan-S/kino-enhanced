@@ -68,7 +68,8 @@ jobs:
 
   # ---- Theatre deploys -----------------------------------------------------------------------------------------------
   # Each theatre is its own Cloudflare account, so Cloudflare's GitHub builds (one account) can't deploy them. This
-  # job does, after every check above passes, on a push to main that changes theatre/ or protocol/ (or a manual run).
+  # job does, after every check above passes, on a push to main that changes theatre/ or protocol/ (Markdown aside),
+  # or on a manual run.
   # The theatres are the ones in directory/public/servers.json, in its order, one at a time: the first is the canary,
   # and a failed deploy or smoke test stops the rest. Each theatre's account is in a GitHub environment named
   # theatre-<id> with two secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (theatre/README.md).
@@ -89,7 +90,7 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             echo "theatre=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE '^(theatre|protocol)/'; then
+          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -vE '\.md$' | grep -qE '^(theatre|protocol)/'; then
             echo "theatre=true" >> "$GITHUB_OUTPUT"
           else
             echo "theatre=false" >> "$GITHUB_OUTPUT"

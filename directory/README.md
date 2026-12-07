@@ -65,4 +65,5 @@ Setting it up (once, in the Cloudflare dashboard, the account that holds srihara
    | Non-production branch builds | off |
    | API token | let Cloudflare create one |
 
-3. Save, then **Retry build** (or push to `main`). Check https://kino.sriharan.me/servers.json.
+3. Save, then **Retry build** (or push to `main`). Connecting alone doesn't build: until a build has deployed the
+   `routes` line, kino.sriharan.me has no DNS record at all. Check https://kino.sriharan.me/servers.json.

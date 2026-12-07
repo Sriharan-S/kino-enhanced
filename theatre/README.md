@@ -29,15 +29,18 @@ Each Cloudflare account hosts one theatre, which spreads the free-tier limits. T
 (Aurora, Nova, Orion, Lyra, Vega, Polaris…). Each has a unique id and name, and its Worker is `kino-<id>`.
 
 **Theatres are deployed by GitHub Actions, not by hand.** The `deploy` job in `.github/workflows/ci.yml` runs after
-every check passes, on a push to `main` that changes `theatre/` or `protocol/` (or a manual run of CI). It deploys
+every check passes, on a push to `main` that changes `theatre/` or `protocol/` (Markdown aside), or a manual run of CI
+(**Actions**, **CI**, **Run workflow**). It deploys
 the theatres listed in [`../directory/public/servers.json`](../directory/public/servers.json), in that order and one
 at a time, and smoke-tests each one live; a failure stops the rest, so the first (Aurora) is the canary.
 
 Each theatre's Cloudflare account is a GitHub **environment** named `theatre-<id>` holding two secrets. Setting one up:
 
-1. In that Cloudflare account: **My Profile** (or **Manage account**), **API Tokens**, **Create Token**, the **Edit
-   Cloudflare Workers** template; under Account Resources choose only this account (Zone Resources: none needed,
-   theatres are on workers.dev). Copy the token. The account ID is on the account's Workers & Pages overview.
+1. In that Cloudflare account: **My Profile**, **API Tokens** (newer layout: profile icon, **Settings**, **User
+   settings**, **API credentials**, **API tokens**), **Create Token**, **Create Custom Token**. Two permissions:
+   **Account / Workers Scripts / Edit** and **Account / Account Settings / Read**; **Account Resources**: Include,
+   only this account; no zone resources (theatres are on workers.dev). Copy the token (shown once). The account ID is
+   under **Workers & Pages**, **Account Details**. One token per account, so a leaked token reaches one theatre.
 2. In GitHub, the kino-enhanced repository: **Settings**, **Environments**, **New environment** `theatre-<id>`
    (for example `theatre-aurora`). Optionally limit it to the `main` branch (Deployment branches) and add yourself
    as a required reviewer if every theatre deploy should wait for a click.
