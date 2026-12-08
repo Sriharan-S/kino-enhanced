@@ -31,7 +31,7 @@ viewer plays their own copy, and no video is ever streamed or uploaded.
 | **Th** | Theatre: the Cloudflare Worker in `theatre/`, plus the directory site in `directory/` and the protocol in `protocol/` (all in this repo) |
 | **Win** | Windows client ([`kino-enhanced-windows`](https://github.com/Sriharan-S/kino-enhanced-windows)) |
 | **Web** | Web client ([`kino-enhanced-web`](https://github.com/Sriharan-S/kino-enhanced-web)) |
-| **And** | Android client (`kino-enhanced-android`, Kotlin / Compose / libmpv, Android 8 and later; started 2026-12-08) |
+| **And** | Android client (`kino-enhanced-android`, Kotlin / Compose / libmpv, Android 8 and later; started 2026-12-08). 🟨 there means implemented and covered by unit, live and screenshot tests (and the CI emulator's device tests), but not yet run on a phone or checked by hand |
 | **Lin** | Linux client (on hold, no repo yet) |
 | **§** | The spec section (wiki docs). "R" followed by a number is an old README checklist number. |
 | **Tests / notes** | What automated tests cover the task per platform, and why a status isn't ✅ |
@@ -121,29 +121,29 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 |---|---|---|---|---|---|
 | 0 | ✅ 9 · ⬜ 1 | ✅ 7 | ✅ 6 · 🟨 1 | ✅ 3 · ⬜ 4 | ⏸ 7 |
 | 1 | ✅ 11 · 🟨 1 · ⬜ 2 | — | — | — | — |
-| 2 | ✅ 4 · ⬜ 1 | ✅ 2 · 🟨 1 | ✅ 3 | ⬜ 3 | ⏸ 3 |
-| 3 | ✅ 6 · ⬜ 1 | ✅ 7 · 🟨 2 | ✅ 8 · 🟨 1 | 🟨 1 · ⬜ 8 | ⏸ 9 |
-| 4 | ✅ 4 · ⬜ 1 | ✅ 9 · 🟨 3 · ⬜ 1 | ✅ 8 · 🟨 4 · ⬜ 1 | ⬜ 13 | ⏸ 13 |
-| 5 | ✅ 22 · 🟨 3 | ✅ 19 · 🟨 3 | ✅ 22 | ⬜ 22 | ⏸ 22 |
-| 6 | ✅ 7 · ⬜ 1 | ✅ 6 · 🟨 2 · ⬜ 1 | ✅ 8 · ⬜ 1 | ⬜ 9 | ⏸ 9 |
-| 7 | ✅ 8 | ✅ 6 | ✅ 6 | ⬜ 6 | ⏸ 6 |
-| 8 | ✅ 12 | ✅ 11 · 🟨 2 | ✅ 11 · 🟨 2 | ⬜ 13 | ⏸ 13 |
-| 9 | ✅ 4 | ✅ 5 | ✅ 5 | ⬜ 5 | ⏸ 5 |
-| 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | ⬜ 11 | ⏸ 11 |
-| 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 2 · ⬜ 26 | ⏸ 28 |
-| 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | ⬜ 14 | ⏸ 13 |
-| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | ⬜ 22 | ⏸ 22 |
-| 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | ⬜ 10 | ⏸ 10 |
+| 2 | ✅ 4 · ⬜ 1 | ✅ 2 · 🟨 1 | ✅ 3 | 🟨 3 | ⏸ 3 |
+| 3 | ✅ 6 · ⬜ 1 | ✅ 7 · 🟨 2 | ✅ 8 · 🟨 1 | 🟨 7 · ⬜ 2 | ⏸ 9 |
+| 4 | ✅ 4 · ⬜ 1 | ✅ 9 · 🟨 3 · ⬜ 1 | ✅ 8 · 🟨 4 · ⬜ 1 | 🟨 12 · ⬜ 1 | ⏸ 13 |
+| 5 | ✅ 22 · 🟨 3 | ✅ 19 · 🟨 3 | ✅ 22 | 🟨 22 | ⏸ 22 |
+| 6 | ✅ 7 · ⬜ 1 | ✅ 6 · 🟨 2 · ⬜ 1 | ✅ 8 · ⬜ 1 | 🟨 8 · ⬜ 1 | ⏸ 9 |
+| 7 | ✅ 8 | ✅ 6 | ✅ 6 | 🟨 6 | ⏸ 6 |
+| 8 | ✅ 12 | ✅ 11 · 🟨 2 | ✅ 11 · 🟨 2 | 🟨 13 | ⏸ 13 |
+| 9 | ✅ 4 | ✅ 5 | ✅ 5 | 🟨 5 | ⏸ 5 |
+| 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | 🟨 10 · ⬜ 1 | ⏸ 11 |
+| 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 27 · ⬜ 1 | ⏸ 28 |
+| 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | 🟨 11 · ⬜ 3 | ⏸ 13 |
+| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | 🟨 14 · ⬜ 8 | ⏸ 22 |
+| 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | 🟨 2 · ⬜ 8 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⬜ 2 | ⏸ 2 |
-| 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | ⬜ 7 | ⏸ 7 |
-| 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | ⬜ 12 | ⏸ 12 |
-| 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | ⬜ 12 | ⏸ 12 |
-| 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | ⬜ 8 | ⏸ 8 |
-| 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 5 · 🟨 1 | ⬜ 7 | ⏸ 7 |
-| 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ⬜ 14 | ⏸ 14 |
+| 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | 🟨 7 | ⏸ 7 |
+| 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | 🟨 10 · ⬜ 2 | ⏸ 12 |
+| 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | 🟨 12 | ⏸ 12 |
+| 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | 🟨 5 · ⬜ 3 | ⏸ 8 |
+| 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 5 · 🟨 1 | 🟨 5 · ⬜ 2 | ⏸ 7 |
+| 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 193 · 🟨 36 · ⬜ 35 · ⏸ 3** | **✅ 3 · 🟨 3 · ⬜ 258** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 193 · 🟨 36 · ⬜ 35 · ⏸ 3** | **✅ 5 · 🟨 180 · ⬜ 79** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -383,10 +383,10 @@ Acceptance criteria:
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-2.1 | Versioned protocol spec with canonical examples | §19, R0.7 | ✅ | — | — | — | — | `protocol/README.md`, `protocol/examples/` (small drift: Appendix B 9) |
-| C-2.2 | Compatibility policy | §19.2, R0.8 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke (`update_required`); Win unit (old theatre, unknown types); Web unit (unknown types ignored) |
-| C-2.3 | Contract tests against `protocol/examples` | §19 | ⬜ | 🟨 | ✅ | ⬜ | ⏸ | Th: CI only checks the files are valid JSON. Win: parses the server examples, and is skipped (not passed) if the protocol folder is missing. Web: server examples parse; every client message is sent or listed as not sent with a reason; runs in CI's live job |
+| C-2.2 | Compatibility policy | §19.2, R0.8 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke (`update_required`); Win unit (old theatre, unknown types); Web unit (unknown types ignored) |
+| C-2.3 | Contract tests against `protocol/examples` | §19 | ⬜ | 🟨 | ✅ | 🟨 | ⏸ | Th: CI only checks the files are valid JSON. Win: parses the server examples, and is skipped (not passed) if the protocol folder is missing. Web: server examples parse; every client message is sent or listed as not sent with a reason; runs in CI's live job |
 | C-2.4 | Theatre validates every message | §8.5, R1.11 | ✅ | — | — | — | — | Th smoke (forbidden, bad requests) |
-| C-2.5 | Error envelope and fatal closes | §19.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Close 4001 carries the error code as the reason; 4000 = replaced |
+| C-2.5 | Error envelope and fatal closes | §19.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Close 4001 carries the error code as the reason; 4000 = replaced |
 
 #### C-2.1 Versioned protocol spec
 Acceptance criteria:
@@ -431,14 +431,14 @@ Acceptance criteria:
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-3.1 | Display name, 1–32 characters, saved locally | §5, R3.1 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Win: saved per profile, trimmed to 32 (unit); by-hand check pending. |
+| C-3.1 | Display name, 1–32 characters, saved locally | §5, R3.1 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: saved per profile, trimmed to 32 (unit); by-hand check pending. |
 | C-3.2 | Change the display name at any time | §5 | ⬜ | 🟨 | 🟨 | ⬜ | ⏸ | No rename message in the protocol; both clients apply a new name only on the next join |
-| C-3.3 | Device secret | §5, R3.2 | — | ✅ | ✅ | ⬜ | ⏸ | Win: `device.key` per profile; Web: `localStorage` |
-| C-3.4 | Per-screen token | §5, R3.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Win unit (matches the theatre's HMAC); Web live (joins) |
-| C-3.5 | Reconnect restores everything | §5, R3.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live; Web live (member rejoins without password) |
-| C-3.6 | Host ownership by owner token (one-time claim) | §5, §19.1, R3.5 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke |
+| C-3.3 | Device secret | §5, R3.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win: `device.key` per profile; Web: `localStorage` |
+| C-3.4 | Per-screen token | §5, R3.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit (matches the theatre's HMAC); Web live (joins) |
+| C-3.5 | Reconnect restores everything | §5, R3.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web live (member rejoins without password) |
+| C-3.6 | Host ownership by owner token (one-time claim) | §5, §19.1, R3.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
 | C-3.7 | Automatic reconnect after a network drop | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Full 8-sample clock burst after a reconnect on every client; a give-up returns to the lobby (C-19.2). Fixed 2026-12-08 on every client: a drop during the join's clock burst was ignored (looked joined, was offline); now it reconnects. Win: a refused reconnect reported its end twice, now once. Live tests (Win, Web, And): drop and reconnect, drop during the join, refused reconnect. And: core only, no UI yet |
-| C-3.8 | One live session per viewer | §6.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th: older socket closed with 4000 |
+| C-3.8 | One live session per viewer | §6.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th: older socket closed with 4000 |
 | C-3.9 | Profiles: separate identities on one device | §21.1 | — | ✅ | ✅ | ⬜ | ⏸ | Win `--profile`; Web `?profile=` |
 
 #### C-3.1 Display name
@@ -505,20 +505,20 @@ can join the same screen as different viewers (for testing).
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-4.1 | Theatre list: live, then cached, then bundled | §4.2, R1.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Win unit (5 tests); Web unit (directory parsing) |
-| C-4.2 | Parallel `/info` probes and theatre latency | §10.4, R7.4 | — | ✅ | 🟨 | ⬜ | ⏸ | Win unit. Web: no automated test of probing or of choosing the fastest |
-| C-4.3 | Incompatible theatres are unusable, and say why | §19.2 | — | 🟨 | 🟨 | ⬜ | ⏸ | Win: no "needs a newer Kino" hint. Web: lobby strip and Create say "needs a newer version of Kino (reload the page)" (unit-tested `probeProblem`); UI not yet checked by hand |
-| C-4.4 | Unavailable theatres greyed out and not usable for create | §4.4, R1.10 | — | 🟨 | 🟨 | ⬜ | ⏸ | Win: unavailable theatres are greyed out with the reason in Create, and Create is blocked when none is usable; the lobby badge still ignores `/info` health; by-hand check pending. Web: unusable theatres are disabled in Create with the reason, and Create is blocked with "No theatre is available right now" when none is usable; UI not yet checked by hand |
-| C-4.5 | Create suggests the fastest usable theatre | §4.4 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web: UI manual |
-| C-4.6 | Unified lobby across theatres | §10.1, R7.1, R7.2 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit (`mergeLobbies`) |
-| C-4.7 | Listing fields | §10.2, R7.3, R7.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | UI: manual |
+| C-4.1 | Theatre list: live, then cached, then bundled | §4.2, R1.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit (5 tests); Web unit (directory parsing) |
+| C-4.2 | Parallel `/info` probes and theatre latency | §10.4, R7.4 | — | ✅ | 🟨 | 🟨 | ⏸ | Win unit. Web: no automated test of probing or of choosing the fastest |
+| C-4.3 | Incompatible theatres are unusable, and say why | §19.2 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: no "needs a newer Kino" hint. Web: lobby strip and Create say "needs a newer version of Kino (reload the page)" (unit-tested `probeProblem`); UI not yet checked by hand |
+| C-4.4 | Unavailable theatres greyed out and not usable for create | §4.4, R1.10 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: unavailable theatres are greyed out with the reason in Create, and Create is blocked when none is usable; the lobby badge still ignores `/info` health; by-hand check pending. Web: unusable theatres are disabled in Create with the reason, and Create is blocked with "No theatre is available right now" when none is usable; UI not yet checked by hand |
+| C-4.5 | Create suggests the fastest usable theatre | §4.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web: UI manual |
+| C-4.6 | Unified lobby across theatres | §10.1, R7.1, R7.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit (`mergeLobbies`) |
+| C-4.7 | Listing fields | §10.2, R7.3, R7.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
 | C-4.8 | "Now playing" in the listing (host setting) | §10.2 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Not in the protocol yet |
 | C-4.9 | Visibility matrix | §10.3, R7.5–R7.7 | ✅ | — | — | — | — | Th smoke (hidden screens not listed) |
-| C-4.10 | Refresh and ping cadence | §10.4, R7.8 | — | 🟨 | 🟨 | ⬜ | ⏸ | Win: no ping when the lobby opens. Web: manual refresh doesn't re-ping |
-| C-4.11 | Partial results with a 3 s per-theatre timeout | §10.4, R7.9 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit. Web: 3 s for `/info`, `/lobby` and `/resolve` (`THEATRE_TIMEOUT_MS`) |
-| C-4.12 | Sort, filter and search | §10.4, R7.10 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit (4 tests); Web unit |
-| C-4.13 | Loading and empty states | §10 | — | ✅ | ✅ | ⬜ | ⏸ | UI: manual |
-| C-4.14 | Full screens shown as full and not joinable | §6.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Win, Web unit (full screens sort last) |
+| C-4.10 | Refresh and ping cadence | §10.4, R7.8 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: no ping when the lobby opens. Web: manual refresh doesn't re-ping |
+| C-4.11 | Partial results with a 3 s per-theatre timeout | §10.4, R7.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: 3 s for `/info`, `/lobby` and `/resolve` (`THEATRE_TIMEOUT_MS`) |
+| C-4.12 | Sort, filter and search | §10.4, R7.10 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit (4 tests); Web unit |
+| C-4.13 | Loading and empty states | §10 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
+| C-4.14 | Full screens shown as full and not joinable | §6.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win, Web unit (full screens sort last) |
 
 #### C-4.1 Theatre list
 Acceptance criteria:
@@ -608,32 +608,32 @@ enforces capacity (`full`) for joins by code; the owner is never refused for cap
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-5.1 | Terminology in the UI | §2, R2.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Theatre, Screen, Host, Co-host, Viewer |
-| C-5.2 | Create a screen | §6.1, R2.2, R2.9 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live; Web e2e |
-| C-5.2.1 | Name required, 1–64 | §6.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | |
-| C-5.2.2 | Public or private, password required for private | §6.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live; Web live |
-| C-5.2.3 | "Hide from lobby" shown only when private | §6.1, R7.7 | ✅ | ✅ | ✅ | ⬜ | ⏸ | UI: manual |
-| C-5.2.4 | Max viewers 2–25, default 10 | §6.1, R2.9 | ✅ | ✅ | ✅ | ⬜ | ⏸ | |
-| C-5.3 | Internal screen ID never shown | §6.2, R2.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | |
+| C-5.1 | Terminology in the UI | §2, R2.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Theatre, Screen, Host, Co-host, Viewer |
+| C-5.2 | Create a screen | §6.1, R2.2, R2.9 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web e2e |
+| C-5.2.1 | Name required, 1–64 | §6.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
+| C-5.2.2 | Public or private, password required for private | §6.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web live |
+| C-5.2.3 | "Hide from lobby" shown only when private | §6.1, R7.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
+| C-5.2.4 | Max viewers 2–25, default 10 | §6.1, R2.9 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
+| C-5.3 | Internal screen ID never shown | §6.2, R2.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
 | C-5.4 | Names don't have to be unique | §6.2, R2.4 | ✅ | — | — | — | — | |
-| C-5.5 | Join from the lobby | §6.4, R2.5 | — | ✅ | ✅ | ⬜ | ⏸ | UI: manual |
+| C-5.5 | Join from the lobby | §6.4, R2.5 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
 | C-5.6 | Join checks and their order | §6.4 | 🟨 | — | — | — | — | The theatre checks the password before capacity; §6.4 says capacity first (Appendix B 4) |
-| C-5.7 | Snapshot on join | §6.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win unit (welcome round-trip); Web live |
-| C-5.8 | Leave frees the seat at once | §6.4, R2.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live; Web e2e |
-| C-5.9 | 60 s reconnect grace, shown to others | §6.4, R2.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke (optional 65 s step); clients UI: manual |
+| C-5.7 | Snapshot on join | §6.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit (welcome round-trip); Web live |
+| C-5.8 | Leave frees the seat at once | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web e2e |
+| C-5.9 | 60 s reconnect grace, shown to others | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke (optional 65 s step); clients UI: manual |
 | C-5.10 | Capacity, with seats held for reconnecting viewers | §6.4, R2.9 | 🟨 | — | — | — | — | Implemented; no automated test of `full` or of held seats |
-| C-5.11 | Screen settings | §6.3, R2.10 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Th smoke. Web: Settings dialog sends only changed fields, follows `screen`, read-only without permission (unit + browser test) |
-| C-5.11.1 | Rename the screen | §6.3 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Win: the "needs a name" error shows on the settings page; by-hand check pending. Web: browser test (rename reaches the viewer) |
-| C-5.11.2 | Visibility and password | §6.3 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Win: the "Set a password" error shows on the settings page; by-hand check pending. Web: unit (password rules) |
-| C-5.11.3 | Hide from lobby | §6.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: only offered when private (unit) |
-| C-5.11.4 | Max viewers | §6.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: 2–25, validated (unit, browser test) |
-| C-5.11.5 | Show devices | §6.3, R9.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: unit |
-| C-5.11.6 | Auto-advance | §6.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke |
-| C-5.11.7 | Buffering policy | §6.3, §14.10 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: Keep playing / Wait for everyone (unit) |
+| C-5.11 | Screen settings | §6.3, R2.10 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th smoke. Web: Settings dialog sends only changed fields, follows `screen`, read-only without permission (unit + browser test) |
+| C-5.11.1 | Rename the screen | §6.3 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: the "needs a name" error shows on the settings page; by-hand check pending. Web: browser test (rename reaches the viewer) |
+| C-5.11.2 | Visibility and password | §6.3 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: the "Set a password" error shows on the settings page; by-hand check pending. Web: unit (password rules) |
+| C-5.11.3 | Hide from lobby | §6.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: only offered when private (unit) |
+| C-5.11.4 | Max viewers | §6.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: 2–25, validated (unit, browser test) |
+| C-5.11.5 | Show devices | §6.3, R9.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: unit |
+| C-5.11.6 | Auto-advance | §6.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
+| C-5.11.7 | Buffering policy | §6.3, §14.10 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: Keep playing / Wait for everyone (unit) |
 | C-5.12 | Lifecycle timers | §6.5, R2.11, R4.5 | 🟨 | — | — | — | — | Implemented; the 5 and 15 minute closes have no automated test |
-| C-5.13 | Close the screen | §6.5, R2.11 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: see sub-tasks; checked by code review and tests on 2026-12-01, not by hand |
-| C-5.13.1 | Host closes, with confirmation | §6.5 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: "Close screen…" in Settings for the host only (not the acting host), asks "Close the screen for everyone?" (browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-5.13.2 | Everyone else returns to the lobby with the reason | §6.5 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web live; the theatre's own reason is shown ("The host closed the screen."), browser test |
+| C-5.13 | Close the screen | §6.5, R2.11 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: see sub-tasks; checked by code review and tests on 2026-12-01, not by hand |
+| C-5.13.1 | Host closes, with confirmation | §6.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Close screen…" in Settings for the host only (not the acting host), asks "Close the screen for everyone?" (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-5.13.2 | Everyone else returns to the lobby with the reason | §6.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web live; the theatre's own reason is shown ("The host closed the screen."), browser test |
 
 #### C-5.1 Terminology
 Acceptance criteria: the UI says Theatre, Screen, Host, Co-host, Acting host and Viewer as defined in §2, never
@@ -730,17 +730,17 @@ Acceptance criteria: after closing, the code no longer resolves and the screen i
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-6.1 | Screen code: 6 characters, Crockford base32, unique per theatre | §6.2, R8.1 | ✅ | — | — | — | — | Th unit |
-| C-6.2 | Code entry: normalised, and accepts a pasted link | §11 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Win: spaces, dashes and case ignored, a pasted invite link joins that screen (unit); by-hand check pending. Web: spaces and dashes ignored, a pasted invite link joins that screen (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: spaces were kept and the letter s dropped |
-| C-6.3 | Invite link formats | §11, §21.1, R8.2 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
+| C-6.2 | Code entry: normalised, and accepts a pasted link | §11 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: spaces, dashes and case ignored, a pasted invite link joins that screen (unit); by-hand check pending. Web: spaces and dashes ignored, a pasted invite link joins that screen (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: spaces were kept and the letter s dropped |
+| C-6.3 | Invite link formats | §11, §21.1, R8.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-6.4 | Directory join page | §11, §21.1 | ✅ | — | — | — | — | UI: manual |
-| C-6.5 | Join by code across every theatre | §10.4, R8.3 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web live (resolve), UI: manual |
-| C-6.6 | Private join: password prompt in place | §11, R8.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live; Web live |
+| C-6.5 | Join by code across every theatre | §10.4, R8.3 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web live (resolve), UI: manual |
+| C-6.6 | Private join: password prompt in place | §11, R8.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web live |
 | C-6.7 | Password security and attempt limits | §11, R8.5 | ✅ | — | — | — | — | Th smoke (6th wrong password limited) |
-| C-6.8 | Members rejoin without the password | §6.4 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Web live. Win: reconnects skip it; not checked whether a later join from the lobby still asks |
-| C-6.9 | Invite panel: code and links with copy | §11 | — | ✅ | ✅ | ⬜ | ⏸ | Web: code, Copy code, invite and browser links, sharing sentence (adds "ask me for the password" when private) (browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-6.10 | Regenerate the code | §11, R8.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: asks first; the new code reaches every client and the old one stops resolving (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the address bar follows the new code |
+| C-6.8 | Members rejoin without the password | §6.4 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Web live. Win: reconnects skip it; not checked whether a later join from the lobby still asks |
+| C-6.9 | Invite panel: code and links with copy | §11 | — | ✅ | ✅ | 🟨 | ⏸ | Web: code, Copy code, invite and browser links, sharing sentence (adds "ask me for the password" when private) (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-6.10 | Regenerate the code | §11, R8.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: asks first; the new code reaches every client and the old one stops resolving (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the address bar follows the new code |
 | C-6.11 | `screen.invite` controls who sees the code | §8.1 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Spec and code disagree (Appendix B 8); decide first |
-| C-6.12 | Opening invite links on each platform | §11 | — | ✅ | ✅ | ⬜ | ⏸ | Win: `kino://` handler + single instance; Web: `#theatre/code` in the address |
+| C-6.12 | Opening invite links on each platform | §11 | — | ✅ | ✅ | 🟨 | ⏸ | Win: `kino://` handler + single instance; Web: `#theatre/code` in the address |
 
 #### C-6.1 Screen code
 Acceptance criteria: 6 characters from `0-9 A-Z` without `I L O U`, drawn without modulo bias; unique within its
@@ -823,14 +823,14 @@ Acceptance criteria:
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-7.1 | Appoint and remove co-hosts | §7.1, R4.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live. Web: "Make co-host" / "Remove co-host" in the host's viewer menu, full ordered list sent (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-7.2 | Co-host priority order | §7.1, R4.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: "Move up (takes over sooner)" / "Move down" (unit); checked by code review and tests on 2026-12-01, not by hand |
-| C-7.3 | Away co-hosts listed | §7.1, R2.7 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: "Away: name (co-host #n)" rows from `cohosts`, with remove and reorder; checked by code review and tests on 2026-12-01, not by hand |
-| C-7.4 | Acting host takes over the timeline | §7.2, R4.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live. Web: badge and engine switch; live test `a co-host stands in while the host is away`; checked by code review and tests on 2026-12-01, not by hand |
-| C-7.5 | Acting host limits | §7.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: the acting host is never offered co-host changes, ownership or closing, or actions on co-hosts (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-7.1 | Appoint and remove co-hosts | §7.1, R4.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live. Web: "Make co-host" / "Remove co-host" in the host's viewer menu, full ordered list sent (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-7.2 | Co-host priority order | §7.1, R4.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Move up (takes over sooner)" / "Move down" (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-7.3 | Away co-hosts listed | §7.1, R2.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Away: name (co-host #n)" rows from `cohosts`, with remove and reorder; checked by code review and tests on 2026-12-01, not by hand |
+| C-7.4 | Acting host takes over the timeline | §7.2, R4.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live. Web: badge and engine switch; live test `a co-host stands in while the host is away`; checked by code review and tests on 2026-12-01, not by hand |
+| C-7.5 | Acting host limits | §7.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: the acting host is never offered co-host changes, ownership or closing, or actions on co-hosts (unit); checked by code review and tests on 2026-12-01, not by hand |
 | C-7.6 | No co-host present | §7.3, R4.3 | ✅ | — | — | — | — | |
 | C-7.7 | Host returns and takes over | §7.4, R4.4 | ✅ | — | — | — | — | Th smoke. Client side is C-7.4 |
-| C-7.8 | Transfer ownership | §7.5, R4.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: "Make host…" asks "Make X the host? You become co-host #1"; browser test hands over and back; checked by code review and tests on 2026-12-01, not by hand |
+| C-7.8 | Transfer ownership | §7.5, R4.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: "Make host…" asks "Make X the host? You become co-host #1"; browser test hands over and back; checked by code review and tests on 2026-12-01, not by hand |
 
 #### C-7.1 Appoint and remove co-hosts
 Acceptance criteria: only the host (not the acting host) sees "Make co-host" and "Remove co-host" in a viewer's menu;
@@ -879,21 +879,21 @@ host name updates.
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-8.1 | Permission catalogue (19 permissions) | §8.1, R5.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit; Win unit (`Rank_matches_the_theatre`) |
-| C-8.2 | Role model and limits | §8.2, R5.2 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Th unit. Win: the 20-role cap isn't checked before sending. Web: name 1–32, colour or none, rank 1 to your rank − 1; "New role" disabled at 20 with the reason; checked by code review and tests on 2026-12-01, not by hand |
+| C-8.1 | Permission catalogue (19 permissions) | §8.1, R5.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit; Win unit (`Rank_matches_the_theatre`) |
+| C-8.2 | Role model and limits | §8.2, R5.2 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th unit. Win: the 20-role cap isn't checked before sending. Web: name 1–32, colour or none, rank 1 to your rank − 1; "New role" disabled at 20 with the reason; checked by code review and tests on 2026-12-01, not by hand |
 | C-8.3 | Default roles | §8.3, R5.3 | ✅ | — | — | — | — | Th unit |
-| C-8.4 | Resolution order; effective permissions from the theatre | §8.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit; Win unit (parse); clients never compute permissions |
-| C-8.5 | Roles page | §8.2, R5.4 | ✅ | ✅ | 🟨 | ⬜ | ⏸ | Th smoke; Win UI: manual. Web: roles page from the Viewers tab; theatre rejections shown on the page; fixed in the review: a refused create or edit now shows on the roles page (it closed first); not covered by a test |
-| C-8.5.1 | List roles by rank, with colour | §8.2 | — | ✅ | ✅ | ⬜ | ⏸ | Web: by rank, with colour dot and rank; locked roles marked; checked by code review and tests on 2026-12-01, not by hand |
-| C-8.5.2 | Create a role | §8.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: browser test creates a role; permissions you don't hold are disabled with "You don't have this permission"; checked by code review and tests on 2026-12-01, not by hand |
-| C-8.5.3 | Edit a role | §8.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: only roles below you (unit); checked by code review and tests on 2026-12-01, not by hand |
-| C-8.5.4 | Delete a role | §8.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: custom roles below you, with confirmation (unit); checked by code review and tests on 2026-12-01, not by hand |
-| C-8.5.5 | Built-in roles: Viewer permissions only; Co-host read-only | §8.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: Viewer permissions only; Co-host read-only (unit); checked by code review and tests on 2026-12-01, not by hand |
-| C-8.6 | Assign roles to viewers | §8.2, R5.5 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: role toggles in the viewer menu, only with `roles.assign`, for roles and viewers below you (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-8.7 | Per-viewer overrides: Inherit, Allow, Deny | §8.4, R5.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: "Permissions…" with Inherit (showing what roles give), Allow (disabled when you don't hold it) and Deny; full lists sent (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review (theatre): keeping an allow someone else granted no longer refuses the save |
+| C-8.4 | Resolution order; effective permissions from the theatre | §8.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit; Win unit (parse); clients never compute permissions |
+| C-8.5 | Roles page | §8.2, R5.4 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke; Win UI: manual. Web: roles page from the Viewers tab; theatre rejections shown on the page; fixed in the review: a refused create or edit now shows on the roles page (it closed first); not covered by a test |
+| C-8.5.1 | List roles by rank, with colour | §8.2 | — | ✅ | ✅ | 🟨 | ⏸ | Web: by rank, with colour dot and rank; locked roles marked; checked by code review and tests on 2026-12-01, not by hand |
+| C-8.5.2 | Create a role | §8.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: browser test creates a role; permissions you don't hold are disabled with "You don't have this permission"; checked by code review and tests on 2026-12-01, not by hand |
+| C-8.5.3 | Edit a role | §8.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: only roles below you (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-8.5.4 | Delete a role | §8.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: custom roles below you, with confirmation (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-8.5.5 | Built-in roles: Viewer permissions only; Co-host read-only | §8.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: Viewer permissions only; Co-host read-only (unit); checked by code review and tests on 2026-12-01, not by hand |
+| C-8.6 | Assign roles to viewers | §8.2, R5.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: role toggles in the viewer menu, only with `roles.assign`, for roles and viewers below you (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-8.7 | Per-viewer overrides: Inherit, Allow, Deny | §8.4, R5.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Permissions…" with Inherit (showing what roles give), Allow (disabled when you don't hold it) and Deny; full lists sent (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review (theatre): keeping an allow someone else granted no longer refuses the save |
 | C-8.8 | Enforcement in the Screen DO | §8.5, R5.7 | ✅ | — | — | — | — | Th unit, Th smoke (no escalation) |
-| C-8.9 | Permission-aware UI | §8.5, R5.8 | — | 🟨 | 🟨 | ⬜ | ⏸ | Win: everything except `screen.invite` (C-6.11). Web: playback, playlist, settings, ready check, invite, chat, moderation and roles follow the effective permissions; fixed in the review: links follow `playlist.add_external`, files `playlist.add` (links needed both); not covered by a test |
-| C-8.10 | Roles shown in the viewer list | §8.2, R2.7 | — | ✅ | ✅ | ⬜ | ⏸ | Win: role names as text with a colour dot. Web: role chips with a colour dot (browser test) |
+| C-8.9 | Permission-aware UI | §8.5, R5.8 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: everything except `screen.invite` (C-6.11). Web: playback, playlist, settings, ready check, invite, chat, moderation and roles follow the effective permissions; fixed in the review: links follow `playlist.add_external`, files `playlist.add` (links needed both); not covered by a test |
+| C-8.10 | Roles shown in the viewer list | §8.2, R2.7 | — | ✅ | ✅ | 🟨 | ⏸ | Win: role names as text with a colour dot. Web: role chips with a colour dot (browser test) |
 
 #### C-8.1 Permission catalogue
 Acceptance criteria: exactly the 19 keys of §8.1, spelt identically in the theatre (`rbac.ts`), every client and the
@@ -958,11 +958,11 @@ readable (a dot or bar, not coloured text on its own; see C-23.3.1).
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-9.1 | Chat mute and unmute | §9, R6.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke (muted can't chat). Web: menu action; the muted viewer's input says why; icon for everyone (browser test) |
-| C-9.2 | Kick | §9, R6.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live. Web: back to the lobby with "You were removed from the screen.", can rejoin (browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-9.3 | Ban | §9, R6.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: asks "Ban X from this screen? They can't come back."; removed, and rejoining is refused (browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-9.4 | Viewer actions menu, filtered by rank and permission | §8.2, §8.5 | — | ✅ | ✅ | ⬜ | ⏸ | Win UI: manual. Web: ⋯ menu per viewer with only the allowed actions, "No actions available" otherwise, never for yourself (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-9.5 | Being kicked or banned | §9 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win UI: manual. Web: the theatre's own reason (browser test) |
+| C-9.1 | Chat mute and unmute | §9, R6.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke (muted can't chat). Web: menu action; the muted viewer's input says why; icon for everyone (browser test) |
+| C-9.2 | Kick | §9, R6.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live. Web: back to the lobby with "You were removed from the screen.", can rejoin (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-9.3 | Ban | §9, R6.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: asks "Ban X from this screen? They can't come back."; removed, and rejoining is refused (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-9.4 | Viewer actions menu, filtered by rank and permission | §8.2, §8.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win UI: manual. Web: ⋯ menu per viewer with only the allowed actions, "No actions available" otherwise, never for yourself (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-9.5 | Being kicked or banned | §9 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win UI: manual. Web: the theatre's own reason (browser test) |
 
 #### C-9.1 Chat mute
 Acceptance criteria: needs `viewers.mute` and a target ranked below you; the muted viewer can't send chat, GIFs or
@@ -996,17 +996,17 @@ Acceptance criteria: the client stops reconnecting and returns to the lobby with
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-10.1 | Viewer rows: name, you, host, acting host, co-host #n | §12, R2.7 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Win unit (parse); UI: manual |
-| C-10.2 | Device reported in `hello` | §12, R9.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | `windows`, `web` (`linux`, `android` later) |
+| C-10.1 | Viewer rows: name, you, host, acting host, co-host #n | §12, R2.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit (parse); UI: manual |
+| C-10.2 | Device reported in `hello` | §12, R9.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | `windows`, `web` (`linux`, `android` later) |
 | C-10.3 | Device icon per viewer | §12, R9.2 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: shows the device as text, not an icon. Web: Windows, Linux, Android and web icons with the name as tooltip and accessible name; checked by code review and tests on 2026-12-01, not by hand; the icons' look not seen by a person |
-| C-10.4 | Show devices off: no devices sent or shown | §12, R9.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke |
-| C-10.5 | Own latency, updated live | §12, R9.4 | — | ✅ | ✅ | ⬜ | ⏸ | Win: in the sync overlay. Web: "Your ping" in the Viewers tab and in the player bar, with bands, after every clock sync; checked by code review and tests on 2026-12-01, not by hand |
-| C-10.6 | Others' latency with colour bands | §12, R9.5 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: "45 ms" with a green, yellow or red dot (unit), "–" when unknown; checked by code review and tests on 2026-12-01, not by hand; the colours not seen by a person |
-| C-10.7 | RTT reported after every clock sync | §12, §14.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | |
-| C-10.8 | Sync status per viewer (six states) | §12, R9.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win emoji, Web coloured words |
-| C-10.9 | Status reporter: on change only, buffering after 2 s | §12, §14.10 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-10.10 | Reconnecting viewers dimmed | §6.4 | — | ✅ | ✅ | ⬜ | ⏸ | UI: manual |
-| C-10.11 | Chat-mute icon | R2.7 | — | ✅ | ✅ | ⬜ | ⏸ | UI: manual |
+| C-10.4 | Show devices off: no devices sent or shown | §12, R9.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
+| C-10.5 | Own latency, updated live | §12, R9.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win: in the sync overlay. Web: "Your ping" in the Viewers tab and in the player bar, with bands, after every clock sync; checked by code review and tests on 2026-12-01, not by hand |
+| C-10.6 | Others' latency with colour bands | §12, R9.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "45 ms" with a green, yellow or red dot (unit), "–" when unknown; checked by code review and tests on 2026-12-01, not by hand; the colours not seen by a person |
+| C-10.7 | RTT reported after every clock sync | §12, §14.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
+| C-10.8 | Sync status per viewer (six states) | §12, R9.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win emoji, Web coloured words |
+| C-10.9 | Status reporter: on change only, buffering after 2 s | §12, §14.10 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-10.10 | Reconnecting viewers dimmed | §6.4 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
+| C-10.11 | Chat-mute icon | R2.7 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
 
 #### C-10.1 Viewer rows
 Acceptance criteria: one row per viewer, sorted host first, then co-hosts by priority, then by name; badges for "you",
@@ -1060,34 +1060,34 @@ same tests.
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-11.1 | Sync only, never stream | §1, R11.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | |
+| C-11.1 | Sync only, never stream | §1, R11.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
 | C-11.2 | Clock sync burst on join | §14.3, R11.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit (`ClockSync`); And: ported with the Windows tests (core only, no UI yet) |
 | C-11.3 | Periodic re-sync and smoothing | §14.3, R11.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit. One burst at a time on every client (Win and And since 2026-12-08, as the web; live test). And: core only |
-| C-11.4 | Immediate re-sync when RTT jumps by more than 50% | §14.3 | — | ✅ | ✅ | ⬜ | ⏸ | Trigger defined in §14.3 (Appendix B 12): judged on the re-sync round's own samples, no extra messages. Unit and live tests in both |
-| C-11.5 | Anchors and `seq` ordering | §14.4, R11.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit; Win unit; Web unit (stale anchors) |
-| C-11.6 | Expected position (latency compensation) | §14.4, R11.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit; Web unit |
-| C-11.7 | Scheduled start | §14.5, R11.5 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit (`startLead`); Win unit; Web unit |
-| C-11.8 | Anchors applied on arrival | §14.5 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-11.9 | Drift measurement | §14.6, R11.6 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-11.10 | Green zone with hysteresis | §14.7, R11.7 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-11.11 | Exact seek while paused | §14.7 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit. Both ignore the personal offset while paused (Appendix B 16) |
-| C-11.12 | Smooth rate controller with pitch correction | §14.8, R10.3, R11.8 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit + e2e |
-| C-11.13 | Hard seek with learned seek latency | §14.9, R11.9 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-11.14 | Late anchors | §14.5 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-11.15 | One timeline: no host re-anchor | §14.5, R11.10 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Since 2026-12-01 the theatre ignores `reanchor` and every player, the host's too, follows the anchor (speed for small drift, a seek for a big one). Th: ignored; Win unit (`A_player_that_jumps_to_0_by_itself_is_put_back_and_nothing_else_moves`); Web unit (same) and browser test |
-| C-11.16 | Late join and reconnect catch-up | §14.11, R11.11 | — | ✅ | ✅ | ⬜ | ⏸ | Win live; Web live + e2e. Reconnect burst size: C-3.7 |
-| C-11.17 | Buffering policy "Wait for everyone" | §14.10, R11.12 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live; Web UI: manual. The setting itself is C-5.11.7 |
-| C-11.18 | Playlist transitions | §14.12, R11.13 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win unit; Web unit |
-| C-11.19 | Ready check | §14.14, R11.14 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live. Web: see sub-tasks; checked by code review and tests on 2026-12-01, not by hand |
-| C-11.19.1 | Start a ready check | §14.14 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: "Ready check" in the top bar with `screen.ready_check` (browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-11.19.2 | Prompt with Ready and Not yet | §14.14 | ✅ | ✅ | ✅ | ⬜ | ⏸ | |
-| C-11.19.3 | Live tally | §14.14 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: "n of m ready" among connected viewers (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-11.19.4 | 30 s countdown | §14.14 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: seconds left from the theatre's deadline (browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-11.19.5 | Result shown | §14.14 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: "Everyone is ready" or "Ready check: n of m ready" for 5 s, and in chat (browser test); checked by code review and tests on 2026-12-01, not by hand |
-| C-11.20 | Personal sync offset | §14.15, R11.15 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit. Web: ⏱ control in the player bar, −2000 to +2000 ms, local only, remembered (browser test) |
-| C-11.21 | Sync readout for the viewer | §14 | — | ✅ | ✅ | ⬜ | ⏸ | Zone, drift, rate. UI: manual |
+| C-11.4 | Immediate re-sync when RTT jumps by more than 50% | §14.3 | — | ✅ | ✅ | 🟨 | ⏸ | Trigger defined in §14.3 (Appendix B 12): judged on the re-sync round's own samples, no extra messages. Unit and live tests in both |
+| C-11.5 | Anchors and `seq` ordering | §14.4, R11.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit; Win unit; Web unit (stale anchors) |
+| C-11.6 | Expected position (latency compensation) | §14.4, R11.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit; Web unit |
+| C-11.7 | Scheduled start | §14.5, R11.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit (`startLead`); Win unit; Web unit |
+| C-11.8 | Anchors applied on arrival | §14.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-11.9 | Drift measurement | §14.6, R11.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-11.10 | Green zone with hysteresis | §14.7, R11.7 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-11.11 | Exact seek while paused | §14.7 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit. Both ignore the personal offset while paused (Appendix B 16) |
+| C-11.12 | Smooth rate controller with pitch correction | §14.8, R10.3, R11.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit + e2e |
+| C-11.13 | Hard seek with learned seek latency | §14.9, R11.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-11.14 | Late anchors | §14.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-11.15 | One timeline: no host re-anchor | §14.5, R11.10 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Since 2026-12-01 the theatre ignores `reanchor` and every player, the host's too, follows the anchor (speed for small drift, a seek for a big one). Th: ignored; Win unit (`A_player_that_jumps_to_0_by_itself_is_put_back_and_nothing_else_moves`); Web unit (same) and browser test |
+| C-11.16 | Late join and reconnect catch-up | §14.11, R11.11 | — | ✅ | ✅ | 🟨 | ⏸ | Win live; Web live + e2e. Reconnect burst size: C-3.7 |
+| C-11.17 | Buffering policy "Wait for everyone" | §14.10, R11.12 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web UI: manual. The setting itself is C-5.11.7 |
+| C-11.18 | Playlist transitions | §14.12, R11.13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit; Web unit |
+| C-11.19 | Ready check | §14.14, R11.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live. Web: see sub-tasks; checked by code review and tests on 2026-12-01, not by hand |
+| C-11.19.1 | Start a ready check | §14.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Ready check" in the top bar with `screen.ready_check` (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-11.19.2 | Prompt with Ready and Not yet | §14.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
+| C-11.19.3 | Live tally | §14.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "n of m ready" among connected viewers (unit, browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-11.19.4 | 30 s countdown | §14.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: seconds left from the theatre's deadline (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-11.19.5 | Result shown | §14.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Everyone is ready" or "Ready check: n of m ready" for 5 s, and in chat (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-11.20 | Personal sync offset | §14.15, R11.15 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: ⏱ control in the player bar, −2000 to +2000 ms, local only, remembered (browser test) |
+| C-11.21 | Sync readout for the viewer | §14 | — | ✅ | ✅ | 🟨 | ⏸ | Zone, drift, rate. UI: manual |
 | C-11.22 | Shared sync test vectors across engines | §14 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Today the tests are ported by hand |
-| C-11.23 | Sleep, lock and background behaviour | §14.11 | — | ✅ | ✅ | ⬜ | ⏸ | Win: a tick gap over 3 s runs a full clock burst (live test), as on the web; a dropped socket also reconnects. Web: the engine ticks from a dedicated worker (not throttled in background tabs); a tick gap over 3 s runs a full clock burst (live test); 30 minutes hidden checked by hand |
+| C-11.23 | Sleep, lock and background behaviour | §14.11 | — | ✅ | ✅ | 🟨 | ⏸ | Win: a tick gap over 3 s runs a full clock burst (live test), as on the web; a dropped socket also reconnects. Web: the engine ticks from a dedicated worker (not throttled in background tabs); a tick gap over 3 s runs a full clock burst (live test); 30 minutes hidden checked by hand |
 
 #### C-11.1 Sync only
 Acceptance criteria: only playback state, times and small metadata (names, durations, links, chat, subtitle files the
@@ -1224,19 +1224,19 @@ Acceptance criteria:
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-12.1 | Playback engine integration | §15.1–15.3, R10.1, R10.7 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: libmpv in a child window, works, but no automated test drives libmpv. Web: `<video>`, exercised by Web e2e |
-| C-12.2 | Core playback controls | §15.4, R10.2 | — | ✅ | ✅ | ⬜ | ⏸ | UI: manual; Web e2e (play, seek, pause) |
-| C-12.3 | Fine playback rate with pitch correction | §15.2, R10.3 | — | ✅ | ✅ | ⬜ | ⏸ | |
-| C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: label above the bar with the time and chapter; unit-tested mapping; by-hand check pending. Web: unit and e2e; checked by code review and tests on 2026-12-01, not by hand |
-| C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | ⬜ | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
-| C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
+| C-12.1 | Playback engine integration | §15.1–15.3, R10.1, R10.7 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: libmpv in a child window, works, but no automated test drives libmpv. Web: `<video>`, exercised by Web e2e |
+| C-12.2 | Core playback controls | §15.4, R10.2 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual; Web e2e (play, seek, pause) |
+| C-12.3 | Fine playback rate with pitch correction | §15.2, R10.3 | — | ✅ | ✅ | 🟨 | ⏸ | |
+| C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: label above the bar with the time and chapter; unit-tested mapping; by-hand check pending. Web: unit and e2e; checked by code review and tests on 2026-12-01, not by hand |
+| C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | 🟨 | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
+| C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
 | C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | ✅ | ⬜ | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home); checked by code review and tests on 2026-12-01, not by hand. Win: by-hand check pending |
 | C-12.8 | Touch gestures | §15.4 | — | — | ⬜ | ⬜ | — | Web: phones and tablets |
-| C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: only `paused-for-cache` (spec also lists `core-idle` and `seeking`) |
-| C-12.10 | System media controls go through the screen | — | — | ✅ | ✅ | ⬜ | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand. Win: System Media Transport Controls; checked through Windows' media session API, hardware keys not by hand |
-| C-12.11 | Keep the display awake while playing | — | — | 🟨 | ✅ | ⬜ | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified. Web: Screen Wake Lock, by code review |
-| C-12.12 | Player layout | §15.4 | — | 🟨 | 🟨 | ⬜ | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; no chapter marks (browsers don't expose a file's chapters); e2e, not checked by hand |
-| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | ⬜ | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move); fixed in the review: notices and toasts move clear of the bars; a pause by anyone brings them back; a tap that wakes the bars doesn't also play or pause; not covered by a test |
+| C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: only `paused-for-cache` (spec also lists `core-idle` and `seeking`) |
+| C-12.10 | System media controls go through the screen | — | — | ✅ | ✅ | 🟨 | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand. Win: System Media Transport Controls; checked through Windows' media session API, hardware keys not by hand |
+| C-12.11 | Keep the display awake while playing | — | — | 🟨 | ✅ | 🟨 | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified. Web: Screen Wake Lock, by code review |
+| C-12.12 | Player layout | §15.4 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; no chapter marks (browsers don't expose a file's chapters); e2e, not checked by hand |
+| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move); fixed in the review: notices and toasts move clear of the bars; a pause by anyone brings them back; a tap that wakes the bars doesn't also play or pause; not covered by a test |
 | C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); checked by code review and tests on 2026-12-01, not by hand |
 
 #### C-12.1 Playback engine integration
@@ -1324,26 +1324,26 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-13.1 | Pick a single local file | §13.3, R12.1 | — | ✅ | ✅ | ⬜ | ⏸ | Web e2e |
+| C-13.1 | Pick a single local file | §13.3, R12.1 | — | ✅ | ✅ | 🟨 | ⏸ | Web e2e |
 | C-13.2 | Add a folder | §13.3, R12.2 | — | ✅ | 🟨 | ⬜ | ⏸ | Win: top level only. Web: picker and dropped folders, top level, natural order (unit); not in the browser test |
-| C-13.3 | Multi-select files | §13.3, R12.3 | — | ✅ | ✅ | ⬜ | ⏸ | |
-| C-13.4 | Natural A–Z order, ignoring case | §13.3, R12.4 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
+| C-13.3 | Multi-select files | §13.3, R12.3 | — | ✅ | ✅ | 🟨 | ⏸ | |
+| C-13.4 | Natural A–Z order, ignoring case | §13.3, R12.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.5 | The same media file types on every platform | §13.3 | — | ✅ | ✅ | ⬜ | ⏸ | Identical 26-extension lists |
 | C-13.6 | Drag files in from the system | §21.1 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: drop on the video (hint) or anywhere else (caption); rules unit-tested, not dropped by hand |
-| C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | 🟨 | ⬜ | ⏸ | Th smoke. Web: Move up, Move down (e2e) and drag (not in the browser test) |
-| C-13.8 | Remove an item | §13 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke |
-| C-13.9 | Play an item now | §13 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke |
+| C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke. Web: Move up, Move down (e2e) and drag (not in the browser test) |
+| C-13.8 | Remove an item | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
+| C-13.9 | Play an item now | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
 | C-13.10 | "Open now" for a file or a link | §13 | ✅ | 🟨 | 🟨 | ⬜ | ⏸ | Win: links are only appended. Web: "Open now…" for one file and in the link dialog; not in the browser test |
 | C-13.11 | Playlist limits and chunked adds | §13 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit |
-| C-13.12 | Automatic matching: duration first, then name | §13.4, R12.6 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-13.13 | "Choose my file…" per item | §13.4, R12.6 | — | ✅ | ✅ | ⬜ | ⏸ | Web e2e |
+| C-13.12 | Automatic matching: duration first, then name | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-13.13 | "Choose my file…" per item | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Web e2e |
 | C-13.14 | "Match my files…" (folder or several files) | §13.4, R12.6 | — | ✅ | ✅ | ⬜ | ⏸ | Web: files or a folder, "Matched n of m items" (e2e); checked by code review and tests on 2026-12-01, not by hand |
-| C-13.15 | "Pick your file" when an unmapped item comes up | §13.4 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit + e2e |
-| C-13.16 | Duration tolerance max(2 s, 0.5%) | §13.5, R12.7 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-13.17 | Name comparison | §13.5, R12.8 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit |
-| C-13.18 | Mismatch indicator and "different name" note | §13.5, R12.9 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit; UI: manual |
-| C-13.19 | Only name and duration leave the device | §13.2, R12.10 | ✅ | ✅ | ✅ | ⬜ | ⏸ | |
-| C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | 🟨 | ⬜ | ⏸ | Th smoke. Web: YouTube items can't play |
+| C-13.15 | "Pick your file" when an unmapped item comes up | §13.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit + e2e |
+| C-13.16 | Duration tolerance max(2 s, 0.5%) | §13.5, R12.7 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-13.17 | Name comparison | §13.5, R12.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
+| C-13.18 | Mismatch indicator and "different name" note | §13.5, R12.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit; UI: manual |
+| C-13.19 | Only name and duration leave the device | §13.2, R12.10 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
+| C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke. Web: YouTube items can't play |
 | C-13.21 | Resume position | §13.7, R12.16 | — | 🟨 | ✅ | ⬜ | ⏸ | Win unit: saved every 5 s, used only outside a screen. Web: saved, and offered in a screen to someone who may seek (unit, e2e); also applied when watching alone, with "Resumed at m:ss · Home restarts" (unit, e2e; checked by code review and tests on 2026-12-04, not by hand) |
 | C-13.22 | Watch alone, outside a screen | §13.7 | — | ✅ | ✅ | ⬜ | ⏸ | Web: from the lobby ("Watch alone: Open a file · Play a link", or a drop), with the local options and resume; a file open alone goes into a new screen as its first item, a link stays behind (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). No YouTube alone (Windows neither) |
 
@@ -1445,8 +1445,8 @@ a file opened before creating a screen becomes its first item.
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-14.1 | Add a link: direct URL or YouTube, detected | §13.6, R12.13 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win unit; Web unit |
-| C-14.2 | Direct URL items play on every viewer | §13.6, R12.13 | — | ✅ | ✅ | ⬜ | ⏸ | Web: subject to the browser's codecs (C-15.3) |
-| C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Th: `item.duration` from the host or acting host while the length is unknown; smoke: a link gets its length and the screen ends it. Web: links probed before they're sent, and the host reports the length once loaded; checked by code review and tests on 2026-12-01, not by hand. Win: the host reports the length once libmpv knows it; links aren't probed before adding |
+| C-14.2 | Direct URL items play on every viewer | §13.6, R12.13 | — | ✅ | ✅ | 🟨 | ⏸ | Web: subject to the browser's codecs (C-15.3) |
+| C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th: `item.duration` from the host or acting host while the length is unknown; smoke: a link gets its length and the screen ends it. Web: links probed before they're sent, and the host reports the length once loaded; checked by code review and tests on 2026-12-01, not by hand. Win: the host reports the length once libmpv knows it; links aren't probed before adding |
 | C-14.4 | External items reach everyone automatically | §13.6, R12.15 | ✅ | — | — | — | — | Th smoke |
 | C-14.5 | YouTube player | §13.6, R12.11 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th: `/yt` page. Win: WebView2. Web: the IFrame API directly (e2e plays a YouTube item); not checked by hand |
 | C-14.6 | YouTube sync rules | §14.13, R12.12 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit. Web: `YOUTUBE_SETTINGS` while a YouTube item is current |
@@ -1561,13 +1561,13 @@ the decoder, else with a WebAssembly decoder, and played in step with the video;
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-16.1 | Zoom 50–400% with pan | §16, R14.1 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit; Web unit, e2e |
-| C-16.2 | Aspect ratio override | §16, R14.2 | — | ✅ | ✅ | ⬜ | ⏸ | Web unit |
-| C-16.3 | Fit modes | §16, R14.3 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit (all five); Web unit (all five), e2e |
-| C-16.4 | Volume 0–100% and mute | §16, R14.4 | — | ✅ | ✅ | ⬜ | ⏸ | Web: the volume is remembered, mute is not |
-| C-16.5 | Volume boost to 200% with a one-time disclaimer | §16, R14.5 | — | ✅ | — | ⬜ | ⏸ | Web: none, by owner decision (2026-12-04) |
-| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | 🟨 | ⬜ | ⏸ | Win unit (`prefs.json`); Web e2e (no boost on the web, C-16.5) |
-| C-16.7 | Local-only guarantee | §16, R14.7 | ✅ | ✅ | ✅ | ⬜ | ⏸ | No protocol message carries them |
+| C-16.1 | Zoom 50–400% with pan | §16, R14.1 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit, e2e |
+| C-16.2 | Aspect ratio override | §16, R14.2 | — | ✅ | ✅ | 🟨 | ⏸ | Web unit |
+| C-16.3 | Fit modes | §16, R14.3 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit (all five); Web unit (all five), e2e |
+| C-16.4 | Volume 0–100% and mute | §16, R14.4 | — | ✅ | ✅ | 🟨 | ⏸ | Web: the volume is remembered, mute is not |
+| C-16.5 | Volume boost to 200% with a one-time disclaimer | §16, R14.5 | — | ✅ | — | 🟨 | ⏸ | Web: none, by owner decision (2026-12-04) |
+| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | 🟨 | 🟨 | ⏸ | Win unit (`prefs.json`); Web e2e (no boost on the web, C-16.5) |
+| C-16.7 | Local-only guarantee | §16, R14.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | No protocol message carries them |
 
 #### C-16.1 Zoom and pan
 Acceptance criteria: zoom from 50% to 400% in 5% steps; pan of ±100% appears when zoomed above 100%.
@@ -1603,18 +1603,18 @@ the protocol types confirms it.
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-17.1 | Load an external subtitle file | §17.1, R15.1 | — | ✅ | ✅ | ⬜ | ⏸ | |
+| C-17.1 | Load an external subtitle file | §17.1, R15.1 | — | ✅ | ✅ | 🟨 | ⏸ | |
 | C-17.2 | A same-named file next to the video | §17.1, R15.1 | — | 🟨 | 🟨 | ⬜ | ⏸ | Win: left to libmpv's default and not offered as a choice. Web: needs folder access |
-| C-17.3 | Formats: SRT, WebVTT, ASS/SSA | §17.1, R15.2 | ✅ | ✅ | 🟨 | ⬜ | ⏸ | Win unit |
-| C-17.4 | Embedded tracks ("In the file") | §17.1, R15.2 | — | ✅ | ⬜ | ⬜ | ⏸ | |
+| C-17.3 | Formats: SRT, WebVTT, ASS/SSA | §17.1, R15.2 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Win unit |
+| C-17.4 | Embedded tracks ("In the file") | §17.1, R15.2 | — | ✅ | ⬜ | 🟨 | ⏸ | |
 | C-17.5 | Subtitles belong to one playlist item | §17.1, R15.3 | ✅ | — | — | — | — | Th smoke (deleted with the item) |
-| C-17.6 | "Also share with viewers" (upload) | §17.2, R15.4, R15.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win live. Web: `uploadSubtitle` exists, no UI |
-| C-17.7 | Stop sharing (unshare) | §17.2 | ✅ | 🟨 | 🟨 | ⬜ | ⏸ | Th smoke. Win: "Stop sharing this file" in Subtitles; by-hand check pending. |
-| C-17.8 | Download shared subtitles | §17.2, R15.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Win live. Web: `downloadSubtitle` exists, no UI |
-| C-17.9 | Viewer's choice per item | §17.3, R15.5 | — | ✅ | 🟨 | ⬜ | ⏸ | |
-| C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | 🟨 | ⬜ | ⏸ | Win unit |
-| C-17.11 | Style | §17.4, R15.8 | — | 🟨 | 🟨 | ⬜ | ⏸ | Win: no outline colour |
-| C-17.12 | "{name} shared subtitles" announcement | §17.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: no chat to show it in |
+| C-17.6 | "Also share with viewers" (upload) | §17.2, R15.4, R15.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live. Web: `uploadSubtitle` exists, no UI |
+| C-17.7 | Stop sharing (unshare) | §17.2 | ✅ | 🟨 | 🟨 | 🟨 | ⏸ | Th smoke. Win: "Stop sharing this file" in Subtitles; by-hand check pending. |
+| C-17.8 | Download shared subtitles | §17.2, R15.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win live. Web: `downloadSubtitle` exists, no UI |
+| C-17.9 | Viewer's choice per item | §17.3, R15.5 | — | ✅ | 🟨 | 🟨 | ⏸ | |
+| C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | 🟨 | 🟨 | ⏸ | Win unit |
+| C-17.11 | Style | §17.4, R15.8 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: no outline colour |
+| C-17.12 | "{name} shared subtitles" announcement | §17.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: no chat to show it in |
 | C-17.13 | No subtitles for YouTube items | §17.1 | — | 🟨 | — | ⬜ | ⏸ | Win: the Subtitles flyout still opens on YouTube items |
 
 #### C-17.1 Load a file
@@ -1677,18 +1677,18 @@ videos" (§17.1).
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-18.1 | Text chat with an unread count | §18, R16.1 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke; Win unit (parse). Web: browser test; checked by hand |
-| C-18.2 | Chat history for late joiners | §18, R16.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: browser test; checked by hand |
-| C-18.3 | Emoji reactions | §18, R16.3 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: browser test; checked by hand |
-| C-18.3.1 | Send a reaction | §18 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Web: browser test; checked by hand |
-| C-18.3.2 | Reactions float over the video for 3 s | §18 | — | ✅ | ✅ | ⬜ | ⏸ | Web: browser test; checked by hand |
-| C-18.4 | GIF search (GIPHY, key kept on the device) | §18, R16.4, R16.5 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit. Web: unit (parse), browser test with `KINO_GIPHY_KEY` (not in CI); checked by hand |
-| C-18.5 | Pasted GIF links | §18, R16.4 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit (allow list); Win unit. Web: unit and browser test; checked by hand |
-| C-18.6 | System messages | §18, R16.6 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: browser test; checked by hand |
-| C-18.7 | Chat permissions and muted state | §18, R16.7 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: permissions, mute ("You are muted in this screen.") and "Slow down a little" (browser test); mute checked by hand |
-| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | ⬜ | ⏸ | Owner request 2026-12-03. Web e2e. Win: built, unit (prefs), not checked by hand |
-| C-18.9 | Mute someone's pop-ups, only for you | §18 | — | 🟨 | ✅ | ⬜ | ⏸ | Owner request 2026-12-03. Local only, nothing sent. Web unit and e2e. Win unit (prefs) |
-| C-18.10 | Hide someone's chat, only for you | §18 | — | 🟨 | ✅ | ⬜ | ⏸ | Owner request 2026-12-03. Local only. Web unit and e2e. Win unit (prefs) |
+| C-18.1 | Text chat with an unread count | §18, R16.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit (parse). Web: browser test; checked by hand |
+| C-18.2 | Chat history for late joiners | §18, R16.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
+| C-18.3 | Emoji reactions | §18, R16.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
+| C-18.3.1 | Send a reaction | §18 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: browser test; checked by hand |
+| C-18.3.2 | Reactions float over the video for 3 s | §18 | — | ✅ | ✅ | 🟨 | ⏸ | Web: browser test; checked by hand |
+| C-18.4 | GIF search (GIPHY, key kept on the device) | §18, R16.4, R16.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: unit (parse), browser test with `KINO_GIPHY_KEY` (not in CI); checked by hand |
+| C-18.5 | Pasted GIF links | §18, R16.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit (allow list); Win unit. Web: unit and browser test; checked by hand |
+| C-18.6 | System messages | §18, R16.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
+| C-18.7 | Chat permissions and muted state | §18, R16.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: permissions, mute ("You are muted in this screen.") and "Slow down a little" (browser test); mute checked by hand |
+| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Web e2e. Win: built, unit (prefs), not checked by hand |
+| C-18.9 | Mute someone's pop-ups, only for you | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Local only, nothing sent. Web unit and e2e. Win unit (prefs) |
+| C-18.10 | Hide someone's chat, only for you | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Local only. Web unit and e2e. Win unit (prefs) |
 
 #### C-18.1 Text chat
 Acceptance criteria: a Chat tab; messages up to 500 characters (newlines kept, control characters dropped; the client
@@ -1748,13 +1748,13 @@ Acceptance criteria: without `chat.send`, or when muted, the input is disabled w
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-19.1 | Plain-language text for every error code | §19.2 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: `rate_limited` and `forbidden` show the theatre's raw text |
-| C-19.2 | Kicked, banned, closed or replaced: back to the lobby with the reason | §6.5, §9 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Win: every end returns to the lobby with the reason (unit for the wording); by-hand check pending. |
-| C-19.3 | Reconnecting indicator, visible everywhere | §6.4 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: hidden in fullscreen; the overlay copy is overwritten |
+| C-19.1 | Plain-language text for every error code | §19.2 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: `rate_limited` and `forbidden` show the theatre's raw text |
+| C-19.2 | Kicked, banned, closed or replaced: back to the lobby with the reason | §6.5, §9 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: every end returns to the lobby with the reason (unit for the wording); by-hand check pending. |
+| C-19.3 | Reconnecting indicator, visible everywhere | §6.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: hidden in fullscreen; the overlay copy is overwritten |
 | C-19.4 | Errors and notices stay long enough to read | — | — | 🟨 | ✅ | ⬜ | ⏸ | Win: a notice area over the video: 6 s notices, errors that need an action stay until dismissed, at most 3; by-hand check pending. Web: 5 s toasts |
 | C-19.5 | `update_required` tells people to update | §19.2 | — | ✅ | ✅ | ⬜ | ⏸ | |
-| C-19.6 | Form errors shown where the form is | — | — | 🟨 | ✅ | ⬜ | ⏸ | Win: settings-page errors show on the page; by-hand check pending. |
-| C-19.7 | Progress for slow actions | — | — | ✅ | ✅ | ⬜ | ⏸ | Connecting, joining, creating, reading files |
+| C-19.6 | Form errors shown where the form is | — | — | 🟨 | ✅ | 🟨 | ⏸ | Win: settings-page errors show on the page; by-hand check pending. |
+| C-19.7 | Progress for slow actions | — | — | ✅ | ✅ | 🟨 | ⏸ | Connecting, joining, creating, reading files |
 | C-19.8 | Diagnostics log anyone can save | — | — | ✅ | ✅ | ⬜ | ⏸ | Win: Screen settings → Save diagnostics… (unit; by code review, not by hand). Web: "Download diagnostics" in Screen settings (unit, e2e); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the host's log held the names of files it added |
 
 #### C-19.1 Error wording
@@ -1802,14 +1802,14 @@ Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-20.1 | Release packages | §21, R17.1, R17.3, R17.4, R17.5 | — | ✅ | ✅ | ⬜ | ⏸ | Win: installer and portable, x64/x86/ARM64. Web: static build. Android APK, Linux AppImage/deb on hold |
-| C-20.2 | Release pipeline in each repo's CI | §21 | ✅ | ✅ | 🟨 | ⬜ | ⏸ | Th: deploy script. Web: `npm run deploy` by hand; the README's "deployed from main" can't be confirmed from the repo |
-| C-20.3 | Signed releases | — | — | 🟨 | — | ⬜ | ⏸ | Win: SignPath pipeline ready, waiting for approval |
+| C-20.1 | Release packages | §21, R17.1, R17.3, R17.4, R17.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win: installer and portable, x64/x86/ARM64. Web: static build. Android APK, Linux AppImage/deb on hold |
+| C-20.2 | Release pipeline in each repo's CI | §21 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th: deploy script. Web: `npm run deploy` by hand; the README's "deployed from main" can't be confirmed from the repo |
+| C-20.3 | Signed releases | — | — | 🟨 | — | 🟨 | ⏸ | Win: SignPath pipeline ready, waiting for approval |
 | C-20.4 | Update notice | — | — | ✅ | ✅ | ⬜ | ⏸ | Win: in-app updater (pop-up, download, SHA-256 check, silent install or portable swap, restart), unit (`UpdatesTests`, `UpdaterTests`) and a scripted portable update. Web: `/version.json`, Reload bar, unit and e2e |
 | C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual |
-| C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Aurora and Nova in all three |
+| C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Aurora and Nova in all three |
 | C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | ⬜ | ⏸ | Win: a version line in the lobby only. Web: About dialog, e2e |
-| C-20.8 | Production defaults: only media, controls and interactions on by default | — | — | ✅ | ✅ | ⬜ | ⏸ | Owner decisions 2026-12-03 and 2026-12-07: on in both clients (Win `ReleaseDefaults.Production` from 0.2.0, Web `PRODUCTION_DEFAULTS` from 2026-12-07); the sync details are off until turned on; checked by tests, not by hand |
+| C-20.8 | Production defaults: only media, controls and interactions on by default | — | — | ✅ | ✅ | 🟨 | ⏸ | Owner decisions 2026-12-03 and 2026-12-07: on in both clients (Win `ReleaseDefaults.Production` from 0.2.0, Web `PRODUCTION_DEFAULTS` from 2026-12-07); the sync details are off until turned on; checked by tests, not by hand |
 
 #### C-20.1 Release packages
 Acceptance criteria:
@@ -1869,10 +1869,10 @@ recorded so it can be saved.
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-21.1 | Theatre tests in CI | — | ✅ | — | — | — | — | Th unit, Th smoke |
-| C-21.2 | Client core unit tests in CI | — | — | ✅ | ✅ | ⬜ | ⏸ | Win: about 140 test cases; Web: Vitest |
-| C-21.3 | Live tests against a real theatre in CI | — | — | ✅ | ✅ | ⬜ | ⏸ | Win: CI's `live` job runs them against `wrangler dev`; without a theatre they are skipped, not passed. Web: CI starts `wrangler dev` |
+| C-21.2 | Client core unit tests in CI | — | — | ✅ | ✅ | ✅ | ⏸ | Win: about 140 test cases; Web: Vitest |
+| C-21.3 | Live tests against a real theatre in CI | — | — | ✅ | ✅ | ✅ | ⏸ | Win: CI's `live` job runs them against `wrangler dev`; without a theatre they are skipped, not passed. Web: CI starts `wrangler dev` |
 | C-21.4 | Browser end-to-end test in CI | — | — | — | ✅ | — | — | Chrome only |
-| C-21.5 | UI test suite per client | — | — | ⬜ | 🟨 | ⬜ | ⏸ | Web e2e covers create, open, join, play, seek, pause and leave only |
+| C-21.5 | UI test suite per client | — | — | ⬜ | 🟨 | 🟨 | ⏸ | Web e2e covers create, open, join, play, seek, pause and leave only |
 | C-21.6 | Release test checklist per platform | — | ⬜ | 🟨 | 🟨 | ⬜ | ⏸ | The manual part of the definition of done, written down. Win and Web: `RELEASE-CHECKLIST.md`, not yet run for a release |
 | C-21.7 | Cross-platform sync test | §21, R17.6 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Sub-tasks below |
 | C-21.7.1 | Test plan and matrix | §21 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | |
