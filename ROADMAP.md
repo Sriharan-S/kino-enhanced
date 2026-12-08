@@ -1444,7 +1444,7 @@ a file opened before creating a screen becomes its first item.
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-14.1 | Add a link: direct URL or YouTube, detected | §13.6, R12.13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit; Web unit. And: the web's Add a link dialog (Playlist tab and the empty video), `LinkItems` unit, screenshots; checked by tests, not by hand |
+| C-14.1 | Add a link: direct URL or YouTube, detected | §13.6, R12.13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit; Web unit. And: the web's Add a link dialog (Playlist tab and the empty video), `LinkItems` unit, screenshots; checked by tests, not by hand. Device test (CI emulator): an https MP4 loads and plays (libmpv with Mozilla's CA bundle, verified), a YouTube item gets ready; playing it, YouTube answers error 150 on CI's emulator, so that part waits for a phone |
 | C-14.2 | Direct URL items play on every viewer | §13.6, R12.13 | — | ✅ | ✅ | 🟨 | ⏸ | Web: subject to the browser's codecs (C-15.3) |
 | C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th: `item.duration` from the host or acting host while the length is unknown; smoke: a link gets its length and the screen ends it. Web: links probed before they're sent, and the host reports the length once loaded; checked by code review and tests on 2026-12-01, not by hand. Win: the host reports the length once libmpv knows it; links aren't probed before adding |
 | C-14.4 | External items reach everyone automatically | §13.6, R12.15 | ✅ | — | — | — | — | Th smoke |
@@ -1677,7 +1677,7 @@ videos" (§17.1).
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-18.1 | Text chat with an unread count | §18, R16.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit (parse). Web: browser test; checked by hand |
+| C-18.1 | Text chat with an unread count | §18, R16.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit (parse). Web: browser test; checked by hand. And (owner report 2026-12-08, fixed): the input stays above the navigation bar and the keyboard; typing keeps the video and the input (the rest makes way); fullscreen has a chat panel. Screenshots and tests, not on a phone |
 | C-18.2 | Chat history for late joiners | §18, R16.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
 | C-18.3 | Emoji reactions | §18, R16.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
 | C-18.3.1 | Send a reaction | §18 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: browser test; checked by hand |
@@ -1686,7 +1686,7 @@ videos" (§17.1).
 | C-18.5 | Pasted GIF links | §18, R16.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit (allow list); Win unit. Web: unit and browser test; checked by hand |
 | C-18.6 | System messages | §18, R16.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
 | C-18.7 | Chat permissions and muted state | §18, R16.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: permissions, mute ("You are muted in this screen.") and "Slow down a little" (browser test); mute checked by hand |
-| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03; redesigned 2026-12-08 (the owner's design, every client): bottom left, the initial and the name in the person's colour (shared palette, FNV-1a of the viewer id), a flat bubble, the mute icon only while the pointer is near, a click opens the chat. Web e2e (look, near, click) and a screenshot. Win: built, unit (`ChatColorsTests`), not seen on screen |
+| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03; redesigned 2026-12-08 (the owner's design, every client): bottom left, the initial and the name in the person's colour (shared palette, FNV-1a of the viewer id), a flat bubble, the mute icon only while the pointer is near, a click opens the chat. Web e2e (look, near, click) and a screenshot. Win: built, unit (`ChatColorsTests`), not seen on screen. And: the same bubble (long-press to mute: no hover), a tap opens the Chat tab or, in fullscreen, the chat panel; unit (`ChatColorsTest`), screenshots and tests, not on a phone |
 | C-18.9 | Mute someone's pop-ups, only for you | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Local only, nothing sent. Web unit and e2e. Win unit (prefs) |
 | C-18.10 | Hide someone's chat, only for you | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Local only. Web unit and e2e. Win unit (prefs) |
 
