@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "me.sriharan.kino",
+      "sha256_cert_fingerprints": ["E1:64:C3:BC:1A:03:AB:01:CF:F4:F3:9A:88:30:CE:7B:E2:4C:EE:F1:23:45:8F:6F:71:B1:53:DD:79:B4:8F:01"]
+    }
+  }
+]
