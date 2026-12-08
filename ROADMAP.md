@@ -138,12 +138,12 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | 🟨 7 | ⏸ 7 |
 | 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | 🟨 11 · ⬜ 1 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | 🟨 12 | ⏸ 12 |
-| 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | 🟨 5 · ⬜ 3 | ⏸ 8 |
-| 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 6 | ✅ 2 · 🟨 4 · ⬜ 1 | ⏸ 7 |
+| 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | 🟨 6 · ⬜ 2 | ⏸ 8 |
+| 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 6 | ✅ 2 · 🟨 5 | ⏸ 7 |
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 194 · ⬜ 63** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 196 · ⬜ 61** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1755,7 +1755,7 @@ Acceptance criteria: without `chat.send`, or when muted, the input is disabled w
 | C-19.5 | `update_required` tells people to update | §19.2 | — | ✅ | ✅ | ⬜ | ⏸ | |
 | C-19.6 | Form errors shown where the form is | — | — | 🟨 | ✅ | 🟨 | ⏸ | Win: settings-page errors show on the page; by-hand check pending. |
 | C-19.7 | Progress for slow actions | — | — | ✅ | ✅ | 🟨 | ⏸ | Connecting, joining, creating, reading files |
-| C-19.8 | Diagnostics log anyone can save | — | — | ✅ | ✅ | ⬜ | ⏸ | Win: Screen settings → Save diagnostics… (unit; by code review, not by hand). Web: "Download diagnostics" in Screen settings (unit, e2e); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the host's log held the names of files it added |
+| C-19.8 | Diagnostics log anyone can save | — | — | ✅ | ✅ | 🟨 | ⏸ | Win: Screen settings → Save diagnostics… (unit; by code review, not by hand). Web: "Download diagnostics" in Screen settings (unit, e2e); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the host's log held the names of files it added. And: Screen settings → Save diagnostics… (Windows' file name and header lines; `DiagReport` unit, screenshot); checked by tests, not by hand |
 
 #### C-19.1 Error wording
 Acceptance criteria: each code in protocol §4.4 has client wording: `wrong_password` "Wrong password."; `full` "This
@@ -1808,7 +1808,7 @@ Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}
 | C-20.4 | Update notice | — | — | ✅ | ✅ | 🟨 | ⏸ | Win: in-app updater (pop-up, download, SHA-256 check, silent install or portable swap, restart), unit (`UpdatesTests`, `UpdaterTests`) and a scripted portable update. Web: `/version.json`, Reload bar, unit and e2e |
 | C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual. Since 2026-12-08 a Windows / Android switch (this device's first, or `#windows`, `#android`); Android picks the APK by processor type (arm64-v8a unless the browser says otherwise) with links and sizes from the latest release. Headless screenshots, not checked by hand. Downloads (and the release info) come from this site since 2026-12-08: `/get/<app>/latest/<file>` streams the file from GitHub Releases (`directory/worker.js`, `node --test` in CI); the copy lint refuses a GitHub download link |
 | C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Aurora and Nova in all three |
-| C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | ⬜ | ⏸ | Win: a version line in the lobby only. Web: About dialog, e2e |
+| C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | 🟨 | ⏸ | Win: a version line in the lobby only. Web: About dialog, e2e. And: About in the lobby (version, licence, source, what stays and what is shared, credits; screenshot), not by hand |
 | C-20.8 | Production defaults: only media, controls and interactions on by default | — | — | ✅ | ✅ | 🟨 | ⏸ | Owner decisions 2026-12-03 and 2026-12-07: on in both clients (Win `ReleaseDefaults.Production` from 0.2.0, Web `PRODUCTION_DEFAULTS` from 2026-12-07); the sync details are off until turned on; checked by tests, not by hand |
 
 #### C-20.1 Release packages
