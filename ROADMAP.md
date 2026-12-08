@@ -133,17 +133,17 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 27 · ⬜ 1 | ⏸ 28 |
 | 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | 🟨 11 · ⬜ 3 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | 🟨 14 · ⬜ 8 | ⏸ 22 |
-| 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | 🟨 2 · ⬜ 8 | ⏸ 10 |
+| 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | 🟨 7 · ⬜ 3 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⬜ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | 🟨 7 | ⏸ 7 |
-| 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | 🟨 10 · ⬜ 2 | ⏸ 12 |
+| 17 | ✅ 6 | ✅ 8 · 🟨 4 | ✅ 4 · 🟨 6 · ⬜ 1 | 🟨 11 · ⬜ 1 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | 🟨 12 | ⏸ 12 |
 | 19 | ✅ 1 | ✅ 3 · 🟨 5 | ✅ 8 | 🟨 5 · ⬜ 3 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 6 | ✅ 2 · 🟨 4 · ⬜ 1 | ⏸ 7 |
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 179 · ⬜ 78** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 185 · ⬜ 72** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1343,7 +1343,7 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | C-13.17 | Name comparison | §13.5, R12.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.18 | Mismatch indicator and "different name" note | §13.5, R12.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit; UI: manual |
 | C-13.19 | Only name and duration leave the device | §13.2, R12.10 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
-| C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke. Web: YouTube items can't play |
+| C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke. Web: YouTube items can't play. And: YouTube items play since 2026-12-08 |
 | C-13.21 | Resume position | §13.7, R12.16 | — | 🟨 | ✅ | ⬜ | ⏸ | Win unit: saved every 5 s, used only outside a screen. Web: saved, and offered in a screen to someone who may seek (unit, e2e); also applied when watching alone, with "Resumed at m:ss · Home restarts" (unit, e2e; checked by code review and tests on 2026-12-04, not by hand) |
 | C-13.22 | Watch alone, outside a screen | §13.7 | — | ✅ | ✅ | ⬜ | ⏸ | Web: from the lobby ("Watch alone: Open a file · Play a link", or a drop), with the local options and resume; a file open alone goes into a new screen as its first item, a link stays behind (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). No YouTube alone (Windows neither) |
 
@@ -1448,12 +1448,12 @@ a file opened before creating a screen becomes its first item.
 | C-14.2 | Direct URL items play on every viewer | §13.6, R12.13 | — | ✅ | ✅ | 🟨 | ⏸ | Web: subject to the browser's codecs (C-15.3) |
 | C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th: `item.duration` from the host or acting host while the length is unknown; smoke: a link gets its length and the screen ends it. Web: links probed before they're sent, and the host reports the length once loaded; checked by code review and tests on 2026-12-01, not by hand. Win: the host reports the length once libmpv knows it; links aren't probed before adding |
 | C-14.4 | External items reach everyone automatically | §13.6, R12.15 | ✅ | — | — | — | — | Th smoke |
-| C-14.5 | YouTube player | §13.6, R12.11 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th: `/yt` page. Win: WebView2. Web: the IFrame API directly (e2e plays a YouTube item); not checked by hand |
-| C-14.6 | YouTube sync rules | §14.13, R12.12 | — | ✅ | ✅ | ⬜ | ⏸ | Win unit. Web: `YOUTUBE_SETTINGS` while a YouTube item is current |
-| C-14.7 | Ads and YouTube buffering count as buffering | §14.13 | — | ✅ | ✅ | ⬜ | ⏸ | Win and Web: YouTube buffering, and unstarted while asked to play, count as buffering |
-| C-14.8 | End of a YouTube item: wait for everyone, host can skip | §14.13 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th smoke. Web: sends `item.ended` at its end, or at once when it can't play it (with the reason), so it never holds the screen up; e2e: Next moves on |
+| C-14.5 | YouTube player | §13.6, R12.11 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th: `/yt` page. Win: WebView2. Web: the IFrame API directly (e2e plays a YouTube item); not checked by hand. And: the same /yt page in a WebView, `window.chrome.webview` over a WebMessageListener for Kino's origin (2026-12-08); checked by unit and screenshot tests, not by hand |
+| C-14.6 | YouTube sync rules | §14.13, R12.12 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: `YOUTUBE_SETTINGS` while a YouTube item is current. And: `SyncSettings.YouTube` through a `PlaybackSwitch`, as Windows (unit) |
+| C-14.7 | Ads and YouTube buffering count as buffering | §14.13 | — | ✅ | ✅ | 🟨 | ⏸ | Win and Web: YouTube buffering, and unstarted while asked to play, count as buffering. And: `YouTubeClock` (unit) |
+| C-14.8 | End of a YouTube item: wait for everyone, host can skip | §14.13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: sends `item.ended` at its end, or at once when it can't play it (with the reason), so it never holds the screen up; e2e: Next moves on. And: `item.ended` once per item at its end, on an error or an invalid link |
 | C-14.9 | YouTube titles | §13.6 | — | ✅ | ✅ | ⬜ | ⏸ | Win and Web: oEmbed title (e2e on the web) |
-| C-14.10 | YouTube errors explained | §15.5 | — | ✅ | ✅ | ⬜ | ⏸ | Embedding disabled, private, removed; Web: the screen isn't held up |
+| C-14.10 | YouTube errors explained | §15.5 | — | ✅ | ✅ | 🟨 | ⏸ | Embedding disabled, private, removed; Web: the screen isn't held up. And: Windows' texts in the video area (screenshot); also an old WebView, no WebView, the page not loading |
 | C-14.11 | A link that won't play says why | §15.5 | — | ⬜ | ✅ | ⬜ | ⏸ | Win: libmpv's "Can't play this file" in the overlay (C-19.4). Web: names a refusal ("The link answered 403…"), a web page, or a network error (unit, e2e); checked by code review and tests on 2026-12-01, not by hand |
 
 #### C-14.11 A link that won't play
@@ -1615,7 +1615,7 @@ the protocol types confirms it.
 | C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | 🟨 | 🟨 | ⏸ | Win unit |
 | C-17.11 | Style | §17.4, R15.8 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: no outline colour |
 | C-17.12 | "{name} shared subtitles" announcement | §17.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: no chat to show it in |
-| C-17.13 | No subtitles for YouTube items | §17.1 | — | 🟨 | — | ⬜ | ⏸ | Win: the Subtitles flyout still opens on YouTube items |
+| C-17.13 | No subtitles for YouTube items | §17.1 | — | 🟨 | — | 🟨 | ⏸ | Win: the Subtitles flyout still opens on YouTube items. And: the Subtitles button is off for YouTube items; the Audio track sheet has only the YouTube controls switch |
 
 #### C-17.1 Load a file
 Acceptance criteria: "Load a file…" in the Subtitles menu accepts `.srt`, `.vtt`, `.ass`, `.ssa`; the file is used for
