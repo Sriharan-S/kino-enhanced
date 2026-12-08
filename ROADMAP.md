@@ -1686,7 +1686,7 @@ videos" (§17.1).
 | C-18.5 | Pasted GIF links | §18, R16.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit (allow list); Win unit. Web: unit and browser test; checked by hand |
 | C-18.6 | System messages | §18, R16.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
 | C-18.7 | Chat permissions and muted state | §18, R16.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: permissions, mute ("You are muted in this screen.") and "Slow down a little" (browser test); mute checked by hand |
-| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Web e2e. Win: built, unit (prefs), not checked by hand |
+| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03; redesigned 2026-12-08 (the owner's design, every client): bottom left, the initial and the name in the person's colour (shared palette, FNV-1a of the viewer id), a flat bubble, the mute icon only while the pointer is near, a click opens the chat. Web e2e (look, near, click) and a screenshot. Win: built, unit (`ChatColorsTests`), not seen on screen |
 | C-18.9 | Mute someone's pop-ups, only for you | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Local only, nothing sent. Web unit and e2e. Win unit (prefs) |
 | C-18.10 | Hide someone's chat, only for you | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Local only. Web unit and e2e. Win unit (prefs) |
 
