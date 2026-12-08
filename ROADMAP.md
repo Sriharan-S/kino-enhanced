@@ -1802,11 +1802,11 @@ Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-20.1 | Release packages | §21, R17.1, R17.3, R17.4, R17.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win: installer and portable, x64/x86/ARM64. Web: static build. Android APK, Linux AppImage/deb on hold |
-| C-20.2 | Release pipeline in each repo's CI | §21 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th: deploy script. Web: `npm run deploy` by hand; the README's "deployed from main" can't be confirmed from the repo |
-| C-20.3 | Signed releases | — | — | 🟨 | — | 🟨 | ⏸ | Win: SignPath pipeline ready, waiting for approval |
+| C-20.1 | Release packages | §21, R17.1, R17.3, R17.4, R17.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win: installer and portable, x64/x86/ARM64. Web: static build. And: 0.1.0 published 2026-12-08, one signed APK per processor type (arm64-v8a, armeabi-v7a, x86_64, x86) with `SHA256SUMS.txt`; built in CI and tested on its emulator, not yet installed on a phone. Linux AppImage/deb on hold |
+| C-20.2 | Release pipeline in each repo's CI | §21 | ✅ | ✅ | ✅ | ✅ | ⏸ | Th: GitHub Actions deploys each theatre to its own Cloudflare account (environment `theatre-<id>`), canary first. Web: Cloudflare Workers Builds deploys every push to `main` (since 2026-12-07). And: tag `v<version>` tests, builds, signs, checks the signing key's fingerprint, checksums and publishes (`release.yml`; 0.1.0 on 2026-12-08) |
+| C-20.3 | Signed releases | — | — | 🟨 | — | ✅ | ⏸ | Win: SignPath pipeline ready, waiting for approval. And: signed with the release key (stored as repository secrets); the workflow refuses an APK whose certificate isn't the one in `assetlinks.json` |
 | C-20.4 | Update notice | — | — | ✅ | ✅ | 🟨 | ⏸ | Win: in-app updater (pop-up, download, SHA-256 check, silent install or portable swap, restart), unit (`UpdatesTests`, `UpdaterTests`) and a scripted portable update. Web: `/version.json`, Reload bar, unit and e2e |
-| C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual |
+| C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual. Since 2026-12-08 a Windows / Android switch (this device's first, or `#windows`, `#android`); Android picks the APK by processor type (arm64-v8a unless the browser says otherwise) with links and sizes from the latest release. Headless screenshots, not checked by hand |
 | C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Aurora and Nova in all three |
 | C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | ⬜ | ⏸ | Win: a version line in the lobby only. Web: About dialog, e2e |
 | C-20.8 | Production defaults: only media, controls and interactions on by default | — | — | ✅ | ✅ | 🟨 | ⏸ | Owner decisions 2026-12-03 and 2026-12-07: on in both clients (Win `ReleaseDefaults.Production` from 0.2.0, Web `PRODUCTION_DEFAULTS` from 2026-12-07); the sync details are off until turned on; checked by tests, not by hand |
@@ -1843,7 +1843,8 @@ Acceptance criteria:
 
 #### C-20.5 Download page
 Acceptance criteria: `https://kino.sriharan.me/download` detects x64, ARM64 or x86 and offers the
-matching installer, with links to every file.
+matching installer, with links to every file. On Android it shows Kino for Android first and offers the APK for the
+phone's processor type (arm64-v8a by default), with links to every APK.
 
 #### C-20.6 Bundled theatre list
 Acceptance criteria: every client's bundled list has the same entries as `servers.json`; adding a theatre updates all of

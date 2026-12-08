@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="Kino: watch together, in sync">
 <meta name="twitter:description" content="Kino plays the same video for everyone at the same second. Each person plays their own copy, from a file, a link or YouTube; Kino keeps play, pause and seek in step.">
 <meta name="twitter:image" content="https://kino.sriharan.me/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kino","url":"https://kino.sriharan.me/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Web","description":"Kino plays the same video for everyone at the same second. Each person plays their own copy, from a file, a link or YouTube; Kino keeps play, pause and seek in step.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","downloadUrl":"https://kino.sriharan.me/download"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kino","url":"https://kino.sriharan.me/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Android, Web","description":"Kino plays the same video for everyone at the same second. Each person plays their own copy, from a file, a link or YouTube; Kino keeps play, pause and seek in step.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","downloadUrl":"https://kino.sriharan.me/download"}</script>
 <link rel="preload" href="/src/fonts/lexend-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Lexend;src:url(/src/fonts/lexend-latin-var.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
@@ -378,9 +378,9 @@ a{color:var(--accent);text-underline-offset:.2em}
     <p class="lead hero-lead">Kino plays the same video for everyone at the same second. Each of you plays your own copy, from a file, a link or YouTube. When anyone plays, pauses or seeks, every player follows.</p>
     <div class="ctas" id="hero-ctas">
       <a class="btn btn-primary" href="https://app.kino.sriharan.me/"><span class="l-long">Open Kino in your browser</span><span class="l-short">Open in browser</span></a>
-      <a class="btn btn-tonal" href="/download"><span class="l-long">Get Kino for Windows</span><span class="l-short">Kino for Windows</span></a>
+      <a class="btn btn-tonal" href="/download"><span class="l-long">Get Kino for Windows or Android</span><span class="l-short">Get the app</span></a>
     </div>
-    <script>(function(){if(!/Windows/.test(navigator.userAgent))return;var c=document.getElementById('hero-ctas'),a=c.children[0],b=c.children[1];c.insertBefore(b,a);a.className='btn btn-tonal';b.className='btn btn-primary'})()</script>
+    <script>(function(){if(!/Windows|Android/.test(navigator.userAgent))return;var c=document.getElementById('hero-ctas'),a=c.children[0],b=c.children[1];c.insertBefore(b,a);a.className='btn btn-tonal';b.className='btn btn-primary'})()</script>
     <div class="hero-stage">
       <div class="stage-box">
         <div class="stage" role="img" aria-label="Animation: a TV, a laptop, a tablet and a phone, some on Kino for Windows and some in a browser, each play their own copy of the same film. When one person plays, pauses or jumps, the others do the same at the same moment.">
@@ -520,8 +520,8 @@ a{color:var(--accent);text-underline-offset:.2em}
     <ul class="get-grid">
       <li class="get-card big"><h3>In your browser</h3><p>Nothing to install. Local files, links and YouTube, in Chrome, Edge and Firefox.</p><a class="btn btn-primary" href="https://app.kino.sriharan.me/">Open Kino</a></li>
       <li class="get-card big"><h3>Kino for Windows</h3><p>Installer or portable, for x64, x86 and ARM64. Built on libmpv, so it plays practically every format.</p><a class="btn btn-tonal" href="/download">Download for Windows</a></li>
-      <li class="get-card small"><h3>Android and Linux</h3><p>Planned, and on hold for now.</p><a class="btn-text" href="https://github.com/Sriharan-S/kino-enhanced/blob/main/ROADMAP.md">Roadmap</a></li>
-      <li class="get-card small"><h3>Docs and source</h3><p>How Kino works in detail, and the code for the theatres and both apps.</p><a class="btn-text" href="https://github.com/Sriharan-S/kino-enhanced/wiki">Read the docs</a></li>
+      <li class="get-card small"><h3>Kino for Android</h3><p>For phones and tablets with Android 8 or later. Built on libmpv too.</p><a class="btn-text" href="/download#android">Download for Android</a></li>
+      <li class="get-card small"><h3>Docs and source</h3><p>How Kino works in detail, and the code for the theatres and the apps.</p><a class="btn-text" href="https://github.com/Sriharan-S/kino-enhanced/wiki">Read the docs</a></li>
     </ul>
   </div>
 </section>
@@ -535,9 +535,9 @@ a{color:var(--accent);text-underline-offset:.2em}
       <details><summary>Do we all need the exact same file?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>The same video, yes, but each copy can come from anywhere. Match my files pairs the shared playlist with your own copies.</p></div></div></details>
       <details><summary>Do I need an account?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>No. Pick any name. A screen knows you by that name and this device.</p></div></div></details>
       <details><summary>Can I make a private screen?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>Yes. Give it a password, and hide it from the lobby if you like. Friends join with its 6-character code or an invite link.</p></div></div></details>
-      <details><summary>Can Windows and browser viewers watch together?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>Yes. Kino for Windows and Kino in the browser join the same screens on the same theatres.</p></div></div></details>
-      <details><summary>Which videos play?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>Kino for Windows is built on libmpv, so it plays practically every format. In the browser it depends on the browser: MP4 and WebM play everywhere, MKV in Chrome and Edge. YouTube plays in both, through YouTube's official player.</p></div></div></details>
-      <details><summary>Is there an Android or Linux app?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>Both are planned, but on hold for now.</p></div></div></details>
+      <details><summary>Can Windows, Android and browser viewers watch together?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>Yes. Kino for Windows, Kino for Android and Kino in the browser join the same screens on the same theatres.</p></div></div></details>
+      <details><summary>Which videos play?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>Kino for Windows and Kino for Android are built on libmpv, so they play practically every format. In the browser it depends on the browser: MP4 and WebM play everywhere, MKV in Chrome and Edge. YouTube plays on Windows and in the browser, through YouTube's official player; it isn't in Kino for Android yet.</p></div></div></details>
+      <details><summary>Is there a Linux app?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>Planned, but on hold for now.</p></div></div></details>
       <details><summary>Is Kino free?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><div class="faq-a"><div class="faq-in"><p>Yes. Kino is free software under the GNU GPL, version 3 or later, and the theatres are free to use.</p></div></div></details>
     </div>
   </div>
@@ -549,7 +549,7 @@ a{color:var(--accent);text-underline-offset:.2em}
     <p class="closing-line">The film starts when everyone's here.</p>
     <div class="ctas">
       <a class="btn btn-primary" href="https://app.kino.sriharan.me/">Open Kino in your browser</a>
-      <a class="btn btn-tonal" href="/download">Get Kino for Windows</a>
+      <a class="btn btn-tonal" href="/download">Get Kino for Windows or Android</a>
     </div>
   </div>
 </div>
