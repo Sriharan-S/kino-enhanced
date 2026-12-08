@@ -33,6 +33,8 @@ const CLAIMS = [
 // Links that must not appear anywhere in the markup: the old app and invite pages, the old repo. (kino.sriharan.me
 // is this site since 2026-12-07; the app is app.kino.sriharan.me.)
 const DEAD_LINKS = /github\.com\/Sriharan-S\/kino(?![\w-])|href="\/app\/|href="\/join\//gi;
+// Downloads and release info come from this site (/get/, owner decision 2026-12-08), never from GitHub directly.
+const GITHUB_DOWNLOADS = /github\.com\/[^"'\s]*\/releases\/(?:latest\/)?download|api\.github\.com/gi;
 
 function readable(html) {
   const attrs = [...html.matchAll(/\s(?:alt|aria-label|title|content)="([^"]*)"/g)].map((m) => m[1]);
@@ -58,6 +60,11 @@ for (const file of ['index.html', '404.html', 'download.html']) {
   if (dead) {
     failures++;
     console.error(`${file}: dead or old link(s): ${[...new Set(dead)].join(', ')}`);
+  }
+  const direct = raw.match(GITHUB_DOWNLOADS);
+  if (direct) {
+    failures++;
+    console.error(`${file}: a download from GitHub instead of /get/: ${[...new Set(direct)].join(', ')}`);
   }
   const text = readable(raw).replace(NAME, 'Kino');
   for (const w of BANNED) {

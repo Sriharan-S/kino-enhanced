@@ -15,21 +15,28 @@ It is a full rework and restructure of the original [Kino](https://github.com/Sr
 | Platform | Get it | |
 |---|---|---|
 | **Windows** 10/11 | **[Download page](https://kino.sriharan.me/download)** (picks the right file for your PC) · [all files](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest) | Installer or portable, for x64, ARM64 and x86 |
+| **Android** 8 and later | **[Download page](https://kino.sriharan.me/download#android)** (picks the right APK for your phone) | One APK per processor type; updates itself. 0.1.0: no YouTube yet |
 | Linux | Not yet | On hold |
-| Android | Not yet | On hold |
 | **Web** (any modern browser) | **[Open Kino for the web](https://app.kino.sriharan.me)** | Early: local files and links; nothing to install |
 
-Direct links to the newest Windows version (they never change):
+Direct links to the newest version (they never change), served from kino.sriharan.me:
 
 | | Installer | Portable |
 |---|---|---|
-| x64 (most PCs) | [Kino-Setup-x64.exe](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Setup-x64.exe) | [Kino-Portable-x64.zip](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Portable-x64.zip) |
-| ARM64 (Snapdragon) | [Kino-Setup-arm64.exe](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Setup-arm64.exe) | [Kino-Portable-arm64.zip](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Portable-arm64.zip) |
-| x86 (32-bit) | [Kino-Setup-x86.exe](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Setup-x86.exe) | [Kino-Portable-x86.zip](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Portable-x86.zip) |
+| x64 (most PCs) | [Kino-Setup-x64.exe](https://kino.sriharan.me/get/windows/latest/Kino-Setup-x64.exe) | [Kino-Portable-x64.zip](https://kino.sriharan.me/get/windows/latest/Kino-Portable-x64.zip) |
+| ARM64 (Snapdragon) | [Kino-Setup-arm64.exe](https://kino.sriharan.me/get/windows/latest/Kino-Setup-arm64.exe) | [Kino-Portable-arm64.zip](https://kino.sriharan.me/get/windows/latest/Kino-Portable-arm64.zip) |
+| x86 (32-bit) | [Kino-Setup-x86.exe](https://kino.sriharan.me/get/windows/latest/Kino-Setup-x86.exe) | [Kino-Portable-x86.zip](https://kino.sriharan.me/get/windows/latest/Kino-Portable-x86.zip) |
+
+| Android | APK |
+|---|---|
+| Almost every phone (arm64-v8a) | [Kino-arm64-v8a.apk](https://kino.sriharan.me/get/android/latest/Kino-arm64-v8a.apk) |
+| Older 32-bit phones (armeabi-v7a) | [Kino-armeabi-v7a.apk](https://kino.sriharan.me/get/android/latest/Kino-armeabi-v7a.apk) |
+| Intel and AMD tablets, emulators | [Kino-x86_64.apk](https://kino.sriharan.me/get/android/latest/Kino-x86_64.apk) · [Kino-x86.apk](https://kino.sriharan.me/get/android/latest/Kino-x86.apk) |
 
 **Where releases live:** each app is released from **its own repo**, built and attached by that repo's CI, so each
-platform has its own version history. This repo links to them. The links above use GitHub's `releases/latest/download/`
-form with version-less file names, so they always fetch the newest stable release.
+platform has its own version history. Visitors download them from the website: `kino.sriharan.me/get/<app>/latest/<file>`
+finds the newest stable release and streams the file from GitHub Releases (`directory/worker.js`), so the links above
+never change.
 
 ## Terminology
 
@@ -49,10 +56,10 @@ form with version-less file names, so they always fetch the newest stable releas
 
 | Repo | Purpose | Releases | Status |
 |---|---|---|---|
-| `kino-enhanced` (this) | Theatre Worker (`theatre/`), website, theatre list and download page (`directory/`, the website's source in `site/`), protocol spec (`protocol/`), docs, [master roadmap](ROADMAP.md) | Theatres deploy from here (GitHub Actions, one Cloudflare account each); the website from `main` (Cloudflare) | Active |
+| `kino-enhanced` (this) | Theatre Worker (`theatre/`), website, theatre list, download page and downloads (`directory/`, the website's source in `site/`), protocol spec (`protocol/`), docs, [master roadmap](ROADMAP.md) | Theatres deploy from here (GitHub Actions, one Cloudflare account each); the website from `main` (Cloudflare) | Active |
 | [`kino-enhanced-windows`](https://github.com/Sriharan-S/kino-enhanced-windows) | Windows client (C# / WinUI 3 + libmpv) | [Latest](https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest) | Active |
 | `kino-enhanced-linux` | Linux client (C++ / Qt 6 + libmpv) | n/a | On hold |
-| `kino-enhanced-android` | Android client (Kotlin / Compose + libmpv) | n/a | On hold |
+| [`kino-enhanced-android`](https://github.com/Sriharan-S/kino-enhanced-android) | Android client (Kotlin / Compose + libmpv) | [Latest](https://github.com/Sriharan-S/kino-enhanced-android/releases/latest) | Active |
 | [`kino-enhanced-web`](https://github.com/Sriharan-S/kino-enhanced-web) | Web client (TypeScript / React) | [Live site](https://app.kino.sriharan.me), deployed from `main` (Cloudflare) | Active |
 
 **Live theatres:** Aurora (`kino-aurora.srie.workers.dev`) and Nova (`kino-nova.sri-me.workers.dev`), each on its own free
@@ -69,7 +76,7 @@ Cloudflare account. The [theatre list](https://kino.sriharan.me/servers.json) te
 | **Windows code signing** | Signed releases through SignPath Foundation (free for open source); the pipeline is ready | 🟨 Waiting for SignPath approval |
 | **Web** | Browser client in [`kino-enhanced-web`](https://github.com/Sriharan-S/kino-enhanced-web), [live](https://app.kino.sriharan.me) on Cloudflare: lobby, create/join, sync engine, player and playlist done; the rest is planned in its [roadmap](https://github.com/Sriharan-S/kino-enhanced-web/blob/main/ROADMAP.md) | 🟨 In progress |
 | **Cross-platform** | Every platform in the same screen ([C-21.7](ROADMAP.md#phase-21-quality-and-the-cross-platform-test)) | ⬜ After Web |
-| **Android** | Native client (Kotlin / Compose + libmpv) | ⏸ On hold |
+| **Android 0.1** | Native client in [`kino-enhanced-android`](https://github.com/Sriharan-S/kino-enhanced-android) (Kotlin / Compose + libmpv, Android 8+): lobby, screens, sync, chat, media, people, in-app updates; signed APKs on the [download page](https://kino.sriharan.me/download#android). YouTube, links, folders and the rest are next | 🟨 [Released](https://kino.sriharan.me/download#android), in progress |
 | **Linux** | Native client (C++ / Qt 6 + libmpv) | ⏸ On hold |
 | **Later / to be planned** | User-added theatres, more theatres (Orion, Lyra, Vega, Polaris), own YouTube player (not yet planned) ([Phase 22](ROADMAP.md#phase-22-later--to-be-planned)) | ⏸ |
 | **Layout and Design Language rework** | One design language for every distribution: tokens, components, layouts, accessibility (WCAG 2.2 AA). **Gated:** starts only after every feature is complete and tested on Windows, Web, Android and Linux ([Phase 23](ROADMAP.md#phase-23-layout-and-design-language-rework-gated)) | ⬜ Gated |

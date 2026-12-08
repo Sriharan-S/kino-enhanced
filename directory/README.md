@@ -7,15 +7,20 @@ The Worker `kino-directory` serves, at **https://kino.sriharan.me**:
 | `/`, `/404.html`, `/assets/`, icons, `og.png` | The landing page | built from [`../site`](../site) into `public/` (commit the build) |
 | `/servers.json` | The list of theatres clients load at startup (spec: [wiki → docs §4.2](https://github.com/Sriharan-S/kino-enhanced/wiki/docs#42-discovery-serversjson)) | `public/servers.json` |
 | `/join` | The invite page (`/join#<theatre>/<code>`) | `public/join.html` |
-| `/download` | The Windows download page | `public/download.html` |
+| `/download` | The download page: Windows and Android (`#windows`, `#android`) | `public/download.html` |
+| `/get/<app>/latest/<file>` | The newest stable release's file (302 to the versioned path). Android's names can leave the version out: `Kino-arm64-v8a.apk` | `worker.js` |
+| `/get/<app>/<tag>/<file>` | A release file, streamed from GitHub Releases (resumable); `<app>` is `windows`, `android` or `linux` | `worker.js` |
+| `/get/<app>/latest.json` | The newest release: version, date, release notes link, files with their sizes and `/get/` URLs (cached 10 min) | `worker.js` |
 | `/yt` | The page that hosts the YouTube player inside the Windows app | `public/yt.html` |
 | `/app`, `/app/…` | Forwarded to the web app, https://app.kino.sriharan.me (the old app lived there) | `public/_redirects` |
 
 The same files stay at https://kino-directory.srie.workers.dev, which released apps have built in; keep `workers_dev`
 on. The web app is a separate Worker (`kino-web`, repository kino-enhanced-web) at https://app.kino.sriharan.me.
 
-It is a static-assets-only Worker (Cloudflare Pages now deploys as Workers static assets). Static asset requests
-are free and unlimited, so this costs nothing however many clients start up. `public/_headers` adds CORS (for the
+It is a static-assets Worker (Cloudflare Pages now deploys as Workers static assets). Static asset requests
+are free and unlimited, so this costs nothing however many clients start up. Only `/get/*` runs its script
+(`worker.js`, `run_worker_first`): downloads count toward Workers' free 100,000 requests a day, and the files pass
+through without being stored. Tests: `npm test` (here), also in CI. `public/_headers` adds CORS (for the
 future web client) and a 5-minute cache.
 
 ## Format

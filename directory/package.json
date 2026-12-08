@@ -1,9 +1,11 @@
 {
   "name": "kino-directory",
   "private": true,
-  "description": "The Kino site and theatre directory (static assets), at https://kino.sriharan.me",
+  "description": "The Kino site and theatre directory (static assets, and /get/ for release downloads), at https://kino.sriharan.me",
   "license": "GPL-3.0-or-later",
+  "type": "module",
   "scripts": {
+    "test": "node --test worker.test.mjs",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

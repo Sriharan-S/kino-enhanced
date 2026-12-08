@@ -59,6 +59,16 @@ jobs:
       - uses: actions/checkout@v4
       - run: for f in protocol/examples/*/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
 
+  directory:
+    name: Downloads Worker (directory/worker.js) tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test directory/worker.test.mjs
+
   roadmap:
     name: Roadmap status counts are up to date
     runs-on: ubuntu-24.04

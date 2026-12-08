@@ -119,6 +119,8 @@ a{color:var(--accent);text-underline-offset:.2em}
 @media (min-width:768px){.extra{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .extra .card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border-radius:28px;background:var(--surface-low);box-shadow:inset 0 0 0 1px var(--surface-high)}
 .extra p{color:var(--ink-dim)}
+.card-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.card-links .btn-text{margin-inline:-12px 0}
 kbd{font:inherit;font-weight:600;color:var(--ink)}
 
 /* Footer (as on the home page) */
@@ -175,8 +177,8 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
         <span id="version">The latest version</span>
       </div>
       <div class="ctas">
-        <a class="btn btn-primary" id="primary" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Setup-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the installer <span class="size" id="primary-size"></span></a>
-        <a class="btn btn-tonal" id="portable" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/Kino-Portable-x64.zip">Portable zip <span class="size" id="portable-size"></span></a>
+        <a class="btn btn-primary" id="primary" href="/get/windows/latest/Kino-Setup-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the installer <span class="size" id="primary-size"></span></a>
+        <a class="btn btn-tonal" id="portable" href="/get/windows/latest/Kino-Portable-x64.zip">Portable zip <span class="size" id="portable-size"></span></a>
       </div>
       <p class="fine">Windows 10 (version 2004) or Windows 11. Free, and no admin rights needed.</p>
     </div>
@@ -205,7 +207,7 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
     </ol>
     <div class="extra">
       <div class="card"><h3>Portable edition</h3><p>Unzip it anywhere, a USB drive too, and run <kbd>Kino.exe</kbd>. Your settings stay in its <kbd>Data</kbd> folder, and nothing is installed.</p></div>
-      <div class="card"><h3>Check the files</h3><p>Every release lists the SHA-256 of each file, with its release notes.</p><a class="btn-text" id="all" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest">All files and release notes</a></div>
+      <div class="card"><h3>Check the files</h3><p>Every release lists the SHA-256 of each file in <kbd>SHA256SUMS.txt</kbd>.</p><div class="card-links"><a class="btn-text" href="/get/windows/latest/SHA256SUMS.txt">SHA256SUMS.txt</a><a class="btn-text" id="notes" href="https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest">Release notes</a></div></div>
     </div>
   </div>
 </section>
@@ -223,7 +225,7 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
         <span id="and-version">The latest version</span>
       </div>
       <div class="ctas">
-        <a class="btn btn-primary" id="and-primary" data-abi="arm64-v8a" href="https://github.com/Sriharan-S/kino-enhanced-android/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the app <span class="size" id="and-primary-size"></span></a>
+        <a class="btn btn-primary" id="and-primary" data-abi="arm64-v8a" href="/get/android/latest/Kino-arm64-v8a.apk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the app <span class="size" id="and-primary-size"></span></a>
       </div>
       <p class="fine">Android 8 or later. Free. YouTube doesn't play in Kino for Android yet: for YouTube, use Kino in the browser.</p>
     </div>
@@ -235,9 +237,9 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
     <h2 id="abi-h">Pick your phone.</h2>
     <p class="lead">Not sure which you have? Choose the first: it's right for almost every phone.</p>
     <ul class="arch-grid">
-      <li class="arch" data-abi="arm64-v8a"><span class="chip tag" hidden>Recommended</span><h3>Almost every phone</h3><p>64-bit ARM (arm64-v8a).</p><div class="arch-files"><a class="btn btn-tonal" data-apk="arm64-v8a" href="https://github.com/Sriharan-S/kino-enhanced-android/releases/latest">Download</a></div></li>
-      <li class="arch" data-abi="armeabi-v7a"><span class="chip tag" hidden>Recommended</span><h3>Older 32-bit phones</h3><p>32-bit ARM (armeabi-v7a).</p><div class="arch-files"><a class="btn btn-tonal" data-apk="armeabi-v7a" href="https://github.com/Sriharan-S/kino-enhanced-android/releases/latest">Download</a></div></li>
-      <li class="arch" data-abi="x86_64"><span class="chip tag" hidden>Recommended</span><h3>Intel and AMD tablets</h3><p>And Android emulators: x86_64, or x86 for 32-bit ones.</p><div class="arch-files"><a class="btn btn-tonal" data-apk="x86_64" href="https://github.com/Sriharan-S/kino-enhanced-android/releases/latest">x86_64</a><a class="btn btn-tonal" data-apk="x86" href="https://github.com/Sriharan-S/kino-enhanced-android/releases/latest">x86</a></div></li>
+      <li class="arch" data-abi="arm64-v8a"><span class="chip tag" hidden>Recommended</span><h3>Almost every phone</h3><p>64-bit ARM (arm64-v8a).</p><div class="arch-files"><a class="btn btn-tonal" data-apk="arm64-v8a" href="/get/android/latest/Kino-arm64-v8a.apk">Download</a></div></li>
+      <li class="arch" data-abi="armeabi-v7a"><span class="chip tag" hidden>Recommended</span><h3>Older 32-bit phones</h3><p>32-bit ARM (armeabi-v7a).</p><div class="arch-files"><a class="btn btn-tonal" data-apk="armeabi-v7a" href="/get/android/latest/Kino-armeabi-v7a.apk">Download</a></div></li>
+      <li class="arch" data-abi="x86_64"><span class="chip tag" hidden>Recommended</span><h3>Intel and AMD tablets</h3><p>And Android emulators: x86_64, or x86 for 32-bit ones.</p><div class="arch-files"><a class="btn btn-tonal" data-apk="x86_64" href="/get/android/latest/Kino-x86_64.apk">x86_64</a><a class="btn btn-tonal" data-apk="x86" href="/get/android/latest/Kino-x86.apk">x86</a></div></li>
     </ul>
   </div>
 </section>
@@ -252,7 +254,7 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
     </ol>
     <div class="extra">
       <div class="card"><h3>Invite links</h3><p>With Kino installed, invite links open in the app and join the screen.</p></div>
-      <div class="card"><h3>Check the files</h3><p>Every release lists the SHA-256 of each file, with its release notes. Kino checks each update against them before installing it.</p><a class="btn-text" id="and-all" href="https://github.com/Sriharan-S/kino-enhanced-android/releases/latest">All files and release notes</a></div>
+      <div class="card"><h3>Check the files</h3><p>Every release lists the SHA-256 of each file in <kbd>SHA256SUMS.txt</kbd>. Kino checks each update against it before installing it.</p><div class="card-links"><a class="btn-text" href="/get/android/latest/SHA256SUMS.txt">SHA256SUMS.txt</a><a class="btn-text" id="and-notes" href="https://github.com/Sriharan-S/kino-enhanced-android/releases/latest">Release notes</a></div></div>
     </div>
   </div>
 </section>
@@ -276,7 +278,9 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
 <script>
 (function () {
   "use strict";
-  var repo = "https://github.com/Sriharan-S/kino-enhanced-windows/releases/latest/download/";
+  // Downloads come from this site (/get/, the directory Worker streams them from GitHub Releases); so does the
+  // release info (/get/<app>/latest.json: version, date, sizes).
+  var repo = "/get/windows/latest/";
   var labels = { x64: "For most PCs (x64)", arm64: "For ARM PCs (ARM64)", x86: "For 32-bit PCs (x86)" };
   var sizes = {};
   var arch = "x64";
@@ -286,7 +290,13 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
   var windows = !android && (/Windows NT/.test(ua) || uaPlatform === "Windows");
   var $ = function (id) { return document.getElementById(id); };
   var mb = function (n) { return n ? Math.round(n / 1048576) + " MB" : ""; };
-  var when = function (rel) { return rel.published_at ? new Date(rel.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""; };
+  var when = function (rel) { return rel.published ? new Date(rel.published).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""; };
+  var latest = function (app) {
+    return fetch("/get/" + app + "/latest.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) { return rel && typeof rel.version === "string" && Array.isArray(rel.assets) ? rel : null; });
+  };
+  var said = function (id, rel) { var on = when(rel); $(id).textContent = "Version " + rel.version + (on ? ", released " + on : ""); };
   var titles = { windows: "Download Kino for Windows", android: "Download Kino for Android" };
 
   // One platform at a time: the one in the address (#windows, #android), else this device's. The panels' ids
@@ -344,19 +354,18 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
     }).catch(function () {});
   }
 
-  fetch("https://api.github.com/repos/Sriharan-S/kino-enhanced-windows/releases/latest")
-    .then(function (r) { return r.ok ? r.json() : null; })
+  latest("windows")
     .then(function (rel) {
-      if (!rel || typeof rel.tag_name !== "string") return;
-      var on = when(rel);
-      $("version").textContent = "Version " + rel.tag_name.replace(/^v/, "") + (on ? ", released " + on : "");
-      (rel.assets || []).forEach(function (a) { sizes[a.name] = a.size; });
+      if (!rel) return;
+      said("version", rel);
+      rel.assets.forEach(function (a) { sizes[a.name] = a.size; });
+      if (typeof rel.notes === "string") $("notes").href = rel.notes;
       paintSizes();
     })
     .catch(function () { /* the links work without it */ });
 
-  // Android: the file names carry the version (Kino-0.1.0-arm64-v8a.apk), so the links come from the latest
-  // release; until it answers they open the release page.
+  // Android: the files' names carry the version (Kino-0.1.0-arm64-v8a.apk); /get/android/latest/Kino-<abi>.apk
+  // finds the latest one, so the links work before (and without) the release info.
   var abiLabels = { "arm64-v8a": "For almost every phone (arm64-v8a)", "armeabi-v7a": "For 32-bit phones (armeabi-v7a)", "x86_64": "For Intel and AMD tablets (x86_64)", "x86": "For 32-bit Intel tablets (x86)" };
   var apks = {};
   var abi = "arm64-v8a";
@@ -373,11 +382,10 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
   }
 
   function paintApks() {
-    var p = apks[abi];
-    if (p) { $("and-primary").href = p.url; $("and-primary-size").textContent = mb(p.size); }
+    $("and-primary").href = "/get/android/latest/Kino-" + abi + ".apk";
+    $("and-primary-size").textContent = apks[abi] ? mb(apks[abi].size) : "";
     document.querySelectorAll("a[data-apk]").forEach(function (a) {
       var f = apks[a.dataset.apk];
-      if (f) a.href = f.url;
       a.setAttribute("aria-label", (a.dataset.apk === a.textContent ? "Download " + a.textContent : a.textContent + " " + a.dataset.apk) + (f ? ", " + mb(f.size) : ""));
     });
   }
@@ -390,19 +398,18 @@ kbd{font:inherit;font-weight:600;color:var(--ink)}
     }).catch(function () {});
   }
 
-  fetch("https://api.github.com/repos/Sriharan-S/kino-enhanced-android/releases/latest")
-    .then(function (r) { return r.ok ? r.json() : null; })
+  latest("android")
     .then(function (rel) {
-      if (!rel || typeof rel.tag_name !== "string") return;
-      var on = when(rel);
-      $("and-version").textContent = "Version " + rel.tag_name.replace(/^v/, "") + (on ? ", released " + on : "");
-      (rel.assets || []).forEach(function (a) {
+      if (!rel) return;
+      said("and-version", rel);
+      rel.assets.forEach(function (a) {
         var m = /^Kino-.+-(arm64-v8a|armeabi-v7a|x86_64|x86)\.apk$/.exec(a.name);
-        if (m && /^https:\/\/github\.com\//.test(a.browser_download_url)) apks[m[1]] = { url: a.browser_download_url, size: a.size };
+        if (m) apks[m[1]] = { size: a.size };
       });
+      if (typeof rel.notes === "string") $("and-notes").href = rel.notes;
       paintApks();
     })
-    .catch(function () { /* the links open the release page without it */ });
+    .catch(function () { /* the links work without it */ });
 })();
 </script>
 </body>
