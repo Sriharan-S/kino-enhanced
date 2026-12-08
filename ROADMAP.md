@@ -1873,7 +1873,7 @@ recorded so it can be saved.
 | C-21.2 | Client core unit tests in CI | — | — | ✅ | ✅ | ✅ | ⏸ | Win: about 140 test cases; Web: Vitest |
 | C-21.3 | Live tests against a real theatre in CI | — | — | ✅ | ✅ | ✅ | ⏸ | Win: CI's `live` job runs them against `wrangler dev`; without a theatre they are skipped, not passed. Web: CI starts `wrangler dev` |
 | C-21.4 | Browser end-to-end test in CI | — | — | — | ✅ | — | — | Chrome only |
-| C-21.5 | UI test suite per client | — | — | ⬜ | 🟨 | 🟨 | ⏸ | Web e2e covers create, open, join, play, seek, pause and leave only |
+| C-21.5 | UI test suite per client | — | — | ⬜ | 🟨 | 🟨 | ⏸ | Web e2e covers create, open, join, play, seek, pause and leave only. And: Robolectric screenshot and input tests on every build; on the CI emulator `StartTest` (the lobby) and, since 2026-12-08, `ScreenDeviceTest` against a local theatre: the app creates a screen, a second viewer joins, then the viewer count, chat, Add a link… and Play reaching the other viewer |
 | C-21.6 | Release test checklist per platform | — | ⬜ | 🟨 | 🟨 | ⬜ | ⏸ | The manual part of the definition of done, written down. Win and Web: `RELEASE-CHECKLIST.md`, not yet run for a release |
 | C-21.7 | Cross-platform sync test | §21, R17.6 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Sub-tasks below |
 | C-21.7.1 | Test plan and matrix | §21 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | |
