@@ -131,7 +131,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | 🟨 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | 🟨 10 · ⬜ 1 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 27 · ⬜ 1 | ⏸ 28 |
-| 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | 🟨 11 · ⬜ 3 | ⏸ 13 |
+| 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | 🟨 13 · ⬜ 1 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | 🟨 21 · ⬜ 1 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | 🟨 9 · ⬜ 1 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⬜ 2 | ⏸ 2 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 196 · ⬜ 61** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 198 · ⬜ 59** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1230,14 +1230,14 @@ Acceptance criteria:
 | C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: label above the bar with the time and chapter; unit-tested mapping; by-hand check pending. Web: unit and e2e; checked by code review and tests on 2026-12-01, not by hand |
 | C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | 🟨 | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
 | C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
-| C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | ✅ | ⬜ | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home); checked by code review and tests on 2026-12-01, not by hand. Win: by-hand check pending |
+| C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | ✅ | 🟨 | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home); checked by code review and tests on 2026-12-01, not by hand. Win: by-hand check pending. And: Windows' `Shortcuts` ported (unit) on a hardware keyboard; the focused control keeps its keys by itself; relative seeks build for 2 s, held arrows every 250 ms (`RelativeSeek` unit); Compose input tests; not by hand |
 | C-12.8 | Touch gestures | §15.4 | — | — | ⬜ | ⬜ | — | Web: phones and tablets |
 | C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: only `paused-for-cache` (spec also lists `core-idle` and `seeking`) |
 | C-12.10 | System media controls go through the screen | — | — | ✅ | ✅ | 🟨 | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand. Win: System Media Transport Controls; checked through Windows' media session API, hardware keys not by hand |
 | C-12.11 | Keep the display awake while playing | — | — | 🟨 | ✅ | 🟨 | ⏸ | Win: relies on libmpv's default `stop-screensaver`; not verified. Web: Screen Wake Lock, by code review |
 | C-12.12 | Player layout | §15.4 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; no chapter marks (browsers don't expose a file's chapters); e2e, not checked by hand |
 | C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move); fixed in the review: notices and toasts move clear of the bars; a pause by anyone brings them back; a tap that wakes the bars doesn't also play or pause; not covered by a test |
-| C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); checked by code review and tests on 2026-12-01, not by hand |
+| C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); checked by code review and tests on 2026-12-01, not by hand. And: a tap plays or pauses, a double tap toggles fullscreen (in fullscreen a tap first brings the bars back); Compose input tests, not by hand |
 
 #### C-12.1 Playback engine integration
 Acceptance criteria (§15.2): position readable every 250 ms or faster; playback rate settable in 0.001 steps with pitch
