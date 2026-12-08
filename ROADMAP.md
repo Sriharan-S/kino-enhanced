@@ -132,7 +132,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | 🟨 10 · ⬜ 1 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 27 · ⬜ 1 | ⏸ 28 |
 | 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | 🟨 11 · ⬜ 3 | ⏸ 13 |
-| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | 🟨 19 · ⬜ 3 | ⏸ 22 |
+| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | 🟨 21 · ⬜ 1 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | 🟨 9 · ⬜ 1 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⬜ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | 🟨 7 | ⏸ 7 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 192 · ⬜ 65** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 194 · ⬜ 63** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1344,8 +1344,8 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | C-13.18 | Mismatch indicator and "different name" note | §13.5, R12.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit; UI: manual |
 | C-13.19 | Only name and duration leave the device | §13.2, R12.10 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
 | C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke. Web: YouTube items can't play. And: YouTube items play since 2026-12-08 |
-| C-13.21 | Resume position | §13.7, R12.16 | — | 🟨 | ✅ | ⬜ | ⏸ | Win unit: saved every 5 s, used only outside a screen. Web: saved, and offered in a screen to someone who may seek (unit, e2e); also applied when watching alone, with "Resumed at m:ss · Home restarts" (unit, e2e; checked by code review and tests on 2026-12-04, not by hand) |
-| C-13.22 | Watch alone, outside a screen | §13.7 | — | ✅ | ✅ | ⬜ | ⏸ | Web: from the lobby ("Watch alone: Open a file · Play a link", or a drop), with the local options and resume; a file open alone goes into a new screen as its first item, a link stays behind (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). No YouTube alone (Windows neither) |
+| C-13.21 | Resume position | §13.7, R12.16 | — | 🟨 | ✅ | 🟨 | ⏸ | Win unit: saved every 5 s, used only outside a screen. Web: saved, and offered in a screen to someone who may seek (unit, e2e); also applied when watching alone, with "Resumed at m:ss · Home restarts" (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). And: the web's rules (`ResumePositions` unit): saved every 5 s alone and in a screen, applied alone ("Resumed at m:ss" with Start over, Android has no Home key) and offered in a screen (Resume from); screenshots, not by hand |
+| C-13.22 | Watch alone, outside a screen | §13.7 | — | ✅ | ✅ | 🟨 | ⏸ | Web: from the lobby ("Watch alone: Open a file · Play a link", or a drop), with the local options and resume; a file open alone goes into a new screen as its first item, a link stays behind (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). No YouTube alone (Windows neither). And: the lobby's Watch alone row (Open a file, Play a link, YouTube refused), the player alone, Lobby pauses and Back to video plays on; a file open alone goes into a new screen as Open now (unit, screenshots; not by hand). No picture, subtitle or sound sheets alone yet |
 
 #### C-13.1 Pick a single file
 Acceptance criteria: a file picker accepts the media types of C-13.5; with `playlist.add` the file is added (or opened,
