@@ -1682,7 +1682,7 @@ videos" (§17.1).
 | C-18.3 | Emoji reactions | §18, R16.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
 | C-18.3.1 | Send a reaction | §18 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: browser test; checked by hand |
 | C-18.3.2 | Reactions float over the video for 3 s | §18 | — | ✅ | ✅ | 🟨 | ⏸ | Web: browser test; checked by hand |
-| C-18.4 | GIF search (GIPHY, key kept on the device) | §18, R16.4, R16.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: unit (parse), browser test with `KINO_GIPHY_KEY` (not in CI); checked by hand |
+| C-18.4 | GIF search (GIPHY, Kino's own key) | §18, R16.4, R16.5 | — | ✅ | ✅ | 🟨 | ⏸ | Owner decision 2026-12-08: no key setting anywhere. Win: built in from the secret `GIPHY_API_KEY` (0.2.1; checked in the published zip), unit (`SettingsTests`). Web: the Worker secret behind `/api/gifs` (unit `gifs.test.ts`; the browser test searches when CI has the secret; live search checked 2026-12-08). And: `BuildConfig.GIPHY_API_KEY` from the secret (0.2.0 on), unit and screenshots, not on a phone |
 | C-18.5 | Pasted GIF links | §18, R16.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit (allow list); Win unit. Web: unit and browser test; checked by hand |
 | C-18.6 | System messages | §18, R16.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
 | C-18.7 | Chat permissions and muted state | §18, R16.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: permissions, mute ("You are muted in this screen.") and "Slow down a little" (browser test); mute checked by hand |
@@ -1706,9 +1706,11 @@ client shows them on join and de-duplicates by id.
   6); reactions are never stored or shown to late joiners.
 
 #### C-18.4 GIF search
-Acceptance criteria: the GIF picker searches GIPHY directly from the client (trending when empty; 24 results; rating
-pg-13); each user enters their own free GIPHY API key once; it is stored only on their device; only the chosen GIF's
-URL, size and title are sent (`chat.gif`); needs `chat.gif`.
+Acceptance criteria: the GIF picker searches GIPHY (trending when empty; 24 results; rating pg-13) with Kino's own key:
+built into the Windows and Android apps from the repository secret `GIPHY_API_KEY`, and on the web kept as the
+`kino-web` Worker secret behind the same-origin `/api/gifs`, so the browser never sees it. Nobody enters a key; a key
+saved before is deleted. Without a key the GIF button is hidden (apps) or the picker says search isn't available
+(web). Only the chosen GIF's URL, size and title are sent (`chat.gif`); needs `chat.gif`.
 
 #### C-18.5 Pasted GIF links
 Acceptance criteria: an https link to an allowed GIF host (`media[0-9].giphy.com`, `i.giphy.com`, `media.tenor.com`,
