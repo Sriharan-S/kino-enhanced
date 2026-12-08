@@ -132,7 +132,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | 🟨 10 · ⬜ 1 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 27 · ⬜ 1 | ⏸ 28 |
 | 12 | — | ✅ 3 · 🟨 10 | ✅ 10 · 🟨 2 · ⬜ 2 | 🟨 11 · ⬜ 3 | ⏸ 13 |
-| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | 🟨 14 · ⬜ 8 | ⏸ 22 |
+| 13 | ✅ 7 | ✅ 19 · 🟨 3 | ✅ 18 · 🟨 4 | 🟨 19 · ⬜ 3 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 8 · 🟨 1 · ⬜ 1 | ✅ 10 | 🟨 9 · ⬜ 1 | ⏸ 10 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | ⬜ 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | 🟨 7 | ⏸ 7 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 187 · ⬜ 70** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 7 · 🟨 192 · ⬜ 65** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -1325,19 +1325,19 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-13.1 | Pick a single local file | §13.3, R12.1 | — | ✅ | ✅ | 🟨 | ⏸ | Web e2e |
-| C-13.2 | Add a folder | §13.3, R12.2 | — | ✅ | 🟨 | ⬜ | ⏸ | Win: top level only. Web: picker and dropped folders, top level, natural order (unit); not in the browser test |
+| C-13.2 | Add a folder | §13.3, R12.2 | — | ✅ | 🟨 | 🟨 | ⏸ | Win: top level only. Web: picker and dropped folders, top level, natural order (unit); not in the browser test. And: Add folder… (the system folder picker), top level, natural order (`FolderMedia` unit); checked by tests, not by hand |
 | C-13.3 | Multi-select files | §13.3, R12.3 | — | ✅ | ✅ | 🟨 | ⏸ | |
 | C-13.4 | Natural A–Z order, ignoring case | §13.3, R12.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
-| C-13.5 | The same media file types on every platform | §13.3 | — | ✅ | ✅ | ⬜ | ⏸ | Identical 26-extension lists |
+| C-13.5 | The same media file types on every platform | §13.3 | — | ✅ | ✅ | 🟨 | ⏸ | Identical 26-extension lists. And: the same list (`MediaMatch.mediaExtensions`), plus video/ and audio/ MIME types in folders, as the web |
 | C-13.6 | Drag files in from the system | §21.1 | — | 🟨 | ✅ | ⬜ | ⏸ | Win: drop on the video (hint) or anywhere else (caption); rules unit-tested, not dropped by hand |
 | C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke. Web: Move up, Move down (e2e) and drag (not in the browser test) |
 | C-13.8 | Remove an item | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
 | C-13.9 | Play an item now | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
-| C-13.10 | "Open now" for a file or a link | §13 | ✅ | 🟨 | 🟨 | ⬜ | ⏸ | Win: links are only appended. Web: "Open now…" for one file and in the link dialog; not in the browser test |
-| C-13.11 | Playlist limits and chunked adds | §13 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th unit |
+| C-13.10 | "Open now" for a file or a link | §13 | ✅ | 🟨 | 🟨 | 🟨 | ⏸ | Win: links are only appended. Web: "Open now…" for one file and in the link dialog; not in the browser test. And: Open now in the link dialog |
+| C-13.11 | Playlist limits and chunked adds | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit. And: adds in chunks of 100 |
 | C-13.12 | Automatic matching: duration first, then name | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.13 | "Choose my file…" per item | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Web e2e |
-| C-13.14 | "Match my files…" (folder or several files) | §13.4, R12.6 | — | ✅ | ✅ | ⬜ | ⏸ | Web: files or a folder, "Matched n of m items" (e2e); checked by code review and tests on 2026-12-01, not by hand |
+| C-13.14 | "Match my files…" (folder or several files) | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Web: files or a folder, "Matched n of m items" (e2e); checked by code review and tests on 2026-12-01, not by hand. And: Match my files… and Match a folder… for everyone, "Matched n of m items." (clears after 6 s); unit and screenshots, not by hand |
 | C-13.15 | "Pick your file" when an unmapped item comes up | §13.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit + e2e |
 | C-13.16 | Duration tolerance max(2 s, 0.5%) | §13.5, R12.7 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.17 | Name comparison | §13.5, R12.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
