@@ -119,31 +119,31 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 
 | Phase | Th | Win | Web | And | Lin |
 |---|---|---|---|---|---|
-| 0 | ✅ 10 | ✅ 7 | ✅ 6 · 🟨 1 | ✅ 5 · 🟨 2 | ⏸ 7 |
+| 0 | ✅ 10 | ✅ 7 | ✅ 7 | ✅ 5 · 🟨 2 | ⏸ 7 |
 | 1 | ✅ 12 · 🟨 2 | — | — | — | — |
 | 2 | ✅ 5 | ✅ 3 | ✅ 3 | 🟨 3 | ⏸ 3 |
 | 3 | ✅ 7 | ✅ 8 · 🟨 1 | ✅ 9 | 🟨 8 · ⬜ 1 | ⏸ 9 |
-| 4 | ✅ 5 | ✅ 12 · 🟨 1 | ✅ 9 · 🟨 4 | 🟨 12 · ⬜ 1 | ⏸ 13 |
+| 4 | ✅ 5 | ✅ 12 · 🟨 1 | ✅ 11 · 🟨 2 | 🟨 12 · ⬜ 1 | ⏸ 13 |
 | 5 | ✅ 25 | ✅ 19 · 🟨 3 | ✅ 22 | 🟨 22 | ⏸ 22 |
 | 6 | ✅ 8 | ✅ 8 · 🟨 1 | ✅ 9 | 🟨 8 · ⬜ 1 | ⏸ 9 |
 | 7 | ✅ 8 | ✅ 6 | ✅ 6 | 🟨 6 | ⏸ 6 |
-| 8 | ✅ 12 | ✅ 12 · 🟨 1 | ✅ 11 · 🟨 2 | 🟨 13 | ⏸ 13 |
+| 8 | ✅ 12 | ✅ 12 · 🟨 1 | ✅ 12 · 🟨 1 | 🟨 13 | ⏸ 13 |
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | 🟨 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | 🟨 11 | ⏸ 11 |
 | 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 27 · ⬜ 1 | ⏸ 28 |
-| 12 | — | ✅ 5 · 🟨 8 | ✅ 10 · 🟨 2 · ⬜ 2 | 🟨 14 | ⏸ 13 |
-| 13 | ✅ 7 | ✅ 21 · 🟨 1 | ✅ 18 · 🟨 4 | 🟨 22 | ⏸ 22 |
+| 12 | — | ✅ 5 · 🟨 8 | ✅ 13 · ⬜ 1 | 🟨 14 | ⏸ 13 |
+| 13 | ✅ 7 | ✅ 21 · 🟨 1 | ✅ 22 | 🟨 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 9 · 🟨 1 | ✅ 10 | 🟨 10 | ⏸ 10 |
-| 15 | — | ✅ 1 · 🟨 1 | ✅ 2 · ⬜ 2 | 🟨 2 | ⏸ 2 |
-| 16 | ✅ 1 | ✅ 7 | ✅ 5 · 🟨 1 | 🟨 7 | ⏸ 7 |
-| 17 | ✅ 6 | ✅ 10 · 🟨 2 | ✅ 4 · 🟨 6 · ⬜ 1 | 🟨 12 | ⏸ 12 |
+| 15 | — | ✅ 1 · 🟨 1 | ✅ 3 · ⬜ 1 | 🟨 2 | ⏸ 2 |
+| 16 | ✅ 1 | ✅ 7 | ✅ 6 | 🟨 7 | ⏸ 7 |
+| 17 | ✅ 6 | ✅ 10 · 🟨 2 | ✅ 8 · 🟨 3 | 🟨 12 | ⏸ 12 |
 | 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | 🟨 12 | ⏸ 12 |
 | 19 | ✅ 1 | ✅ 4 · 🟨 4 | ✅ 8 | 🟨 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 6 | ✅ 2 · 🟨 5 | ⏸ 7 |
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 148 · 🟨 3 · ⬜ 35 · ⏸ 4** | **✅ 191 · 🟨 38 · ⬜ 32 · ⏸ 3** | **✅ 197 · 🟨 34 · ⬜ 33 · ⏸ 3** | **✅ 9 · 🟨 210 · ⬜ 45** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 148 · 🟨 3 · ⬜ 35 · ⏸ 4** | **✅ 191 · 🟨 38 · ⬜ 32 · ⏸ 3** | **✅ 214 · 🟨 20 · ⬜ 30 · ⏸ 3** | **✅ 9 · 🟨 210 · ⬜ 45** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -159,7 +159,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | C-0.4 | One repo per client; this repo holds theatre, protocol and docs | §3.1, R0.4 | ✅ | — | — | — | — | |
 | C-0.5 | Native stack chosen per platform | §15.1, R0.5 | ✅ | — | — | — | — | Windows C#/WinUI 3 + libmpv; Web TS/React; Android Kotlin/Compose + libmpv; Linux C++/Qt 6 + libmpv |
 | C-0.6 | Licence: GPL-3.0-or-later in every repo | — | ✅ | ✅ | ✅ | ✅ | ⏸ | `LICENSE` in each repo; web `package.json` says `GPL-3.0-or-later` |
-| C-0.7 | Lint, format and test tooling | R0.9 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Web: typecheck, Prettier and Vitest, but no linter (old 18.1 said "lint"): WEB-0.P1. And: Android Lint (`:app:lintDebug`, fails the build on errors) and JUnit / Robolectric / Roborazzi tests run in CI; no format check (no ktlint or Spotless) |
+| C-0.7 | Lint, format and test tooling | R0.9 | ✅ | ✅ | ✅ | 🟨 | ⏸ | And: Android Lint (`:app:lintDebug`, fails the build on errors) and JUnit / Robolectric / Roborazzi tests run in CI; no format check (no ktlint or Spotless). Web: typecheck, ESLint (TypeScript and React-hooks rules), Prettier and Vitest in `npm run check` and CI |
 | C-0.8 | CI on every push and pull request | R0.10 | ✅ | ✅ | ✅ | ✅ | ⏸ | Th: unit, smoke, protocol JSON; Win: format, build, tests (x64 only); Web: typecheck, format, unit, live, e2e. And: `.github/workflows/ci.yml` on every push to main and feat-* and every pull request: core unit and contract tests, the app's JVM and screenshot tests, lint, debug and device-test APKs; device tests on an Android 15 emulator against a local theatre; live theatre tests |
 | C-0.9 | Roadmaps: this file and one per platform repo | — | ✅ | ✅ | ✅ | 🟨 | ⏸ | |. And: no `ROADMAP.md` of its own; its column lives in this file, by choice (see the intro) |
 | C-0.10 | Spec kept in step with the code | — | ✅ | — | — | — | — | Appendix B resolved 2026-12-09: spec edited to match the code; code changed for B 1; B 17 (C-12.9) and Windows' part of B 22 (C-13.21) stay open |
@@ -506,7 +506,7 @@ can join the same screen as different viewers (for testing).
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-4.1 | Theatre list: live, then cached, then bundled | §4.2, R1.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit (5 tests); Web unit (directory parsing) |
-| C-4.2 | Parallel `/info` probes and theatre latency | §10.4, R7.4 | — | ✅ | 🟨 | 🟨 | ⏸ | Win unit. Web: no automated test of probing or of choosing the fastest |
+| C-4.2 | Parallel `/info` probes and theatre latency | §10.4, R7.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web unit (`probe.test.ts`: parallel probes, only the second `/info` timed, 3 s timeout, the fastest usable theatre chosen), not by hand |
 | C-4.3 | Incompatible theatres are unusable, and say why | §19.2 | — | ✅ | 🟨 | 🟨 | ⏸ | Win (0.4.0): Create's theatre list and the lobby strip say "needs a newer version of Kino (check for updates)" (`TheatreProbe.Problem`, unit), not by hand. Web: lobby strip and Create say "needs a newer version of Kino (reload the page)" (unit-tested `probeProblem`); UI not yet checked by hand |
 | C-4.4 | Unavailable theatres greyed out and not usable for create | §4.4, R1.10 | — | ✅ | 🟨 | 🟨 | ⏸ | Win (0.4.0): the lobby strip follows `/info` health (down, not ok, protocol) as well as `/lobby` (`LobbyView.Statuses`, unit); unavailable theatres greyed out with the reason in Create; not by hand. Web: unusable theatres are disabled in Create with the reason, and Create is blocked with "No theatre is available right now" when none is usable; UI not yet checked by hand |
 | C-4.5 | Create suggests the fastest usable theatre | §4.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web: UI manual |
@@ -514,7 +514,7 @@ can join the same screen as different viewers (for testing).
 | C-4.7 | Listing fields | §10.2, R7.3, R7.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
 | C-4.8 | "Now playing" in the listing (host setting) | §10.2 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Win (0.4.0): the setting's checkbox where `showNowPlaying` is present, sent only when changed; "Now playing: <title>" on lobby rows (one line, ellipsis, tooltip), search matches it (unit, live test), not by hand. Owner 2026-12-09: off by default. Th: `showNowPlaying` in `settings.update` and `ScreenInfo` (feature `lobby.nowPlaying`); `/lobby` rows carry `nowPlaying`, the current title while it's on and the screen is public (always null for private), updated on item, setting and visibility changes (unit, smoke). Web: the setting's checkbox, "Now playing: <title>" on the lobby card, and search matches it (live tests, e2e), not by hand |
 | C-4.9 | Visibility matrix | §10.3, R7.5–R7.7 | ✅ | — | — | — | — | Th smoke (hidden screens not listed) |
-| C-4.10 | Refresh and ping cadence | §10.4, R7.8 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win (0.4.0): pings each theatre when the lobby opens, then lobby only every 15 s; Refresh pings; code review, no automated test; not by hand. Web: manual refresh doesn't re-ping |
+| C-4.10 | Refresh and ping cadence | §10.4, R7.8 | — | 🟨 | ✅ | 🟨 | ⏸ | Win (0.4.0): pings each theatre when the lobby opens, then lobby only every 15 s; Refresh pings; code review, no automated test; not by hand. Web: Refresh pings and refetches, guarded against a second press; pings again before creating if the last ping is over 60 s old (`core/lobbyRefresh.ts`, unit with fake timers), not by hand |
 | C-4.11 | Partial results with a 3 s per-theatre timeout | §10.4, R7.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: 3 s for `/info`, `/lobby` and `/resolve` (`THEATRE_TIMEOUT_MS`) |
 | C-4.12 | Sort, filter and search | §10.4, R7.10 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit (4 tests); Web unit |
 | C-4.13 | Loading and empty states | §10 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
@@ -883,7 +883,7 @@ host name updates.
 | C-8.2 | Role model and limits | §8.2, R5.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): New role disabled at 20 custom roles with the reason, checked before sending (unit), not by hand. Th unit. Web: name 1–32, colour or none, rank 1 to your rank − 1; "New role" disabled at 20 with the reason; checked by code review and tests on 2026-12-01, not by hand |
 | C-8.3 | Default roles | §8.3, R5.3 | ✅ | — | — | — | — | Th unit |
 | C-8.4 | Resolution order; effective permissions from the theatre | §8.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit; Win unit (parse); clients never compute permissions |
-| C-8.5 | Roles page | §8.2, R5.4 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke; Win UI: manual. Web: roles page from the Viewers tab; theatre rejections shown on the page; fixed in the review: a refused create or edit now shows on the roles page (it closed first); not covered by a test |
+| C-8.5 | Roles page | §8.2, R5.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win UI: manual. Web: roles page from the Viewers tab; theatre rejections shown on the page, a refused create shows its reason and isn't listed (e2e); not by hand |
 | C-8.5.1 | List roles by rank, with colour | §8.2 | — | ✅ | ✅ | 🟨 | ⏸ | Web: by rank, with colour dot and rank; locked roles marked; checked by code review and tests on 2026-12-01, not by hand |
 | C-8.5.2 | Create a role | §8.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: browser test creates a role; permissions you don't hold are disabled with "You don't have this permission"; checked by code review and tests on 2026-12-01, not by hand |
 | C-8.5.3 | Edit a role | §8.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: only roles below you (unit); checked by code review and tests on 2026-12-01, not by hand |
@@ -1231,12 +1231,12 @@ Acceptance criteria:
 | C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | 🟨 | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
 | C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
 | C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | ✅ | 🟨 | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home); checked by code review and tests on 2026-12-01, not by hand. Win: by-hand check pending. And: Windows' `Shortcuts` ported (unit) on a hardware keyboard; the focused control keeps its keys by itself; relative seeks build for 2 s, held arrows every 250 ms (`RelativeSeek` unit); Compose input tests; not by hand |
-| C-12.8 | Touch gestures | §15.4 | — | — | ⬜ | 🟨 | — | Web: phones and tablets. And: a tap plays or pauses for everyone (with `playback.toggle`), a double tap toggles fullscreen, and in fullscreen a tap while the bars are hidden only brings them back (`ScreenUi.kt` `videoTaps`, `PlayerInputTest`); double tap on the left or right third to seek 10 s isn't built; not by hand |
+| C-12.8 | Touch gestures | §15.4 | — | — | ✅ | 🟨 | — | And: a tap plays or pauses for everyone (with `playback.toggle`), a double tap toggles fullscreen, and in fullscreen a tap while the bars are hidden only brings them back (`ScreenUi.kt` `videoTaps`, `PlayerInputTest`); double tap on the left or right third to seek 10 s isn't built; not by hand. Web: Android's rules for touch and pen only (`core/taps.ts`): a tap plays or pauses for everyone once no second tap follows (300 ms), a double tap toggles fullscreen, in fullscreen a tap while the bars are hidden only brings them back; drags, long presses and pinches aren't taps (unit, e2e with Chrome touch input), not by hand; iPhone Safari has no element fullscreen |
 | C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): `paused-for-cache`, `seeking`, or `core-idle` while not paused and not at the end (`PlayerState`; unit and engine sims), not by hand |
 | C-12.10 | System media controls go through the screen | — | — | ✅ | ✅ | 🟨 | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand. Win: System Media Transport Controls; checked through Windows' media session API, hardware keys not by hand |
 | C-12.11 | Keep the display awake while playing | — | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): `SetThreadExecutionState` while playing (YouTube too), released on pause, end and close; libmpv's `stop-screensaver` off (`KeepAwake` unit), not by hand. Web: Screen Wake Lock, by code review |
-| C-12.12 | Player layout | §15.4 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; no chapter marks (browsers don't expose a file's chapters); e2e, not checked by hand |
-| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move); fixed in the review: notices and toasts move clear of the bars; a pause by anyone brings them back; a tap that wakes the bars doesn't also play or pause; not covered by a test |
+| C-12.12 | Player layout | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; chapter marks and names for MKV and MP4 (`chpl`) on the seek bar and in the hover preview (unit, e2e); not checked by hand |
+| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move; a click or tap on hidden bars only brings them back; a pause from elsewhere brings them back and they stay); not by hand |
 | C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); checked by code review and tests on 2026-12-01, not by hand. And: a tap plays or pauses, a double tap toggles fullscreen (in fullscreen a tap first brings the bars back); Compose input tests, not by hand |
 
 #### C-12.1 Playback engine integration
@@ -1325,15 +1325,15 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-13.1 | Pick a single local file | §13.3, R12.1 | — | ✅ | ✅ | 🟨 | ⏸ | Web e2e |
-| C-13.2 | Add a folder | §13.3, R12.2 | — | ✅ | 🟨 | 🟨 | ⏸ | Win: top level only. Web: picker and dropped folders, top level, natural order (unit); not in the browser test. And: Add folder… (the system folder picker), top level, natural order (`FolderMedia` unit); checked by tests, not by hand |
+| C-13.2 | Add a folder | §13.3, R12.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win: top level only. And: Add folder… (the system folder picker), top level, natural order (`FolderMedia` unit); checked by tests, not by hand. Web: picker and dropped folders, top level, natural order, other files left out (unit, e2e) |
 | C-13.3 | Multi-select files | §13.3, R12.3 | — | ✅ | ✅ | 🟨 | ⏸ | |
 | C-13.4 | Natural A–Z order, ignoring case | §13.3, R12.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.5 | The same media file types on every platform | §13.3 | — | ✅ | ✅ | 🟨 | ⏸ | Identical 26-extension lists. And: the same list (`MediaMatch.mediaExtensions`), plus video/ and audio/ MIME types in folders, as the web |
 | C-13.6 | Drag files in from the system | §21.1 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: drop on the video (hint) or anywhere else (caption); rules unit-tested, not dropped by hand. And (0.4.0): Open with Kino and Share to Kino (one or several files, or text) follow Windows' drop rules and texts: play alone, use as your copy, add, or match; a shared link is added or played; shared text with an invite in it joins; no drop highlight (a share has none, the result shows in a notice); unit tests (`IncomingTest`, `ReceivedTest`), not by hand |
-| C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke. Web: Move up, Move down (e2e) and drag (not in the browser test) |
+| C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: Move up, Move down and drag (e2e) |
 | C-13.8 | Remove an item | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
 | C-13.9 | Play an item now | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
-| C-13.10 | "Open now" for a file or a link | §13 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Win (0.4.0): Open now for a link (load), Enter adds (live test), not by hand. Web: "Open now…" for one file and in the link dialog; not in the browser test. And: Open now in the link dialog |
+| C-13.10 | "Open now" for a file or a link | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): Open now for a link (load), Enter adds (live test), not by hand. And: Open now in the link dialog. Web: "Open now…" for one file and in the link dialog (e2e) |
 | C-13.11 | Playlist limits and chunked adds | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit. And: adds in chunks of 100 |
 | C-13.12 | Automatic matching: duration first, then name | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.13 | "Choose my file…" per item | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Web e2e |
@@ -1343,7 +1343,7 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | C-13.17 | Name comparison | §13.5, R12.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.18 | Mismatch indicator and "different name" note | §13.5, R12.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit; UI: manual |
 | C-13.19 | Only name and duration leave the device | §13.2, R12.10 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
-| C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Th smoke. Web: YouTube items can't play. And: YouTube items play since 2026-12-08 |
+| C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. And: YouTube items play since 2026-12-08. Web: mixed playlists play, YouTube included, and Next moves on (e2e) |
 | C-13.21 | Resume position | §13.7, R12.16 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): in a screen, "Resume from m:ss" for someone with `playback.seek` while under 10 s, never applied by itself (`LocalPrefs.ResumeOffer` unit), not by hand. Web: saved, and offered in a screen to someone who may seek (unit, e2e); also applied when watching alone, with "Resumed at m:ss · Home restarts" (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). And: the web's rules (`ResumePositions` unit): saved every 5 s alone and in a screen, applied alone ("Resumed at m:ss" with Start over, Android has no Home key) and offered in a screen (Resume from); screenshots, not by hand |
 | C-13.22 | Watch alone, outside a screen | §13.7 | — | ✅ | ✅ | 🟨 | ⏸ | Web: from the lobby ("Watch alone: Open a file · Play a link", or a drop), with the local options and resume; a file open alone goes into a new screen as its first item, a link stays behind (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). No YouTube alone (Windows neither). And: the lobby's Watch alone row (Open a file, Play a link, YouTube refused), the player alone, Lobby pauses and Back to video plays on; a file open alone goes into a new screen as Open now (unit, screenshots; not by hand). No picture, subtitle or sound sheets alone yet |
 
@@ -1527,8 +1527,8 @@ reports `nofile` and the screen isn't blocked (C-14.8).
 | C-15.1 | Full codec support through libmpv / FFmpeg | §15.5, R13.1, R13.3, R13.4 | — | ✅ | — | 🟨 | ⏸ | Win: `hwdec=auto-safe`. And: libmpv 1.1.0's FFmpeg has every listed decoder and demuxer (checked in the library's `libavcodec`/`libavformat`); MediaCodec hardware decoding falls back to software; the device test plays only an H.264 MP4, the other codecs aren't played by any test; not by hand |
 | C-15.2 | Unsupported formats: a message that names the codec | §15.5, R13.2 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: names the codec in a notice that stays; `nofile` not verified. Web: names the container or codec, unit and e2e. And (0.4.0): libmpv's log names the codec that failed (picture or sound) in a notice that stays; an end-of-file error says what went wrong and what to do; the item isn't loaded, so the viewer reports `nofile`; unit and screenshot tests (`PlaybackProblemsTest`), not by hand; libmpv's log lines not yet seen on a phone |
 | C-15.3 | Web: know what this browser can play | §15.5, §21.1 | — | — | ✅ | — | — | Web: own header reader (MP4, Matroska) and `isTypeSupported`; warns when a file is offered. Unit, e2e |
-| C-15.4 | Web: remux unsupported containers (MKV → fragmented MP4) | §15.5, R13.5, R18.13 | — | — | ⬜ | — | — | |
-| C-15.5 | Web: decode unsupported audio (AC-3, E-AC-3, DTS) | §15.5, R18.13 | — | — | ⬜ | — | — | |
+| C-15.4 | Web: remux unsupported containers (MKV → fragmented MP4) | §15.5, R13.5, R18.13 | — | — | ✅ | — | — | Web (2026-12-09): MKV rewrapped as fragmented MP4 through MSE when the browser can't open it (H.264, HEVC or AV1 with AAC, Opus or MP3; seeks outside the buffer read from the nearest cue; also when the first audio track can't play but another can); unit + e2e (Chromium, forced); Firefox and Safari not tested, not by hand |
+| C-15.5 | Web: decode unsupported audio (AC-3, E-AC-3, DTS) | §15.5, R18.13 | — | — | ⬜ | — | — | Web: needs a small LGPL FFmpeg (AC-3, E-AC-3, DTS decoders) built to WebAssembly, decoded in a Worker and re-encoded to Opus into the fMP4 path (C-15.4), and `wasm-unsafe-eval` in the CSP; not built (no Emscripten toolchain here, 2026-12-09). Today such a file plays without sound and names the codec |
 
 #### C-15.1 Full codec support
 Acceptance criteria: every common container and codec plays (MKV, MP4, AVI, MOV, WebM, TS; H.264, HEVC, VP9, AV1,
@@ -1566,7 +1566,7 @@ the decoder, else with a WebAssembly decoder, and played in step with the video;
 | C-16.3 | Fit modes | §16, R14.3 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit (all five); Web unit (all five), e2e |
 | C-16.4 | Volume 0–100% and mute | §16, R14.4 | — | ✅ | ✅ | 🟨 | ⏸ | Web: the volume is remembered, mute is not |
 | C-16.5 | Volume boost to 200% with a one-time disclaimer | §16, R14.5 | — | ✅ | — | 🟨 | ⏸ | Web: none, by owner decision (2026-12-04) |
-| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | 🟨 | 🟨 | ⏸ | Win unit (`prefs.json`); Web e2e (no boost on the web, C-16.5) |
+| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit (`prefs.json`). Web: picture defaults, the per-file override, Reset and volume (unit, e2e); no boost on the web (C-16.5); not by hand |
 | C-16.7 | Local-only guarantee | §16, R14.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | No protocol message carries them |
 
 #### C-16.1 Zoom and pan
@@ -1605,15 +1605,15 @@ the protocol types confirms it.
 |---|---|---|---|---|---|---|---|---|
 | C-17.1 | Load an external subtitle file | §17.1, R15.1 | — | ✅ | ✅ | 🟨 | ⏸ | |
 | C-17.2 | A same-named file next to the video | §17.1, R15.1 | — | ✅ | 🟨 | 🟨 | ⏸ | Win (0.4.0): "Next to the video: {name}" from the video's folder (the web's rule, exact name first), never on by itself (`sub-auto=no`) (`SubtitleFiles` unit), not by hand. Web: needs folder access. And (0.4.0): "Next to the video: {name}" (the web's rule), only for subtitle files that come with the video: picked together, in the added or matched folder, or shared with it; never turned on by itself; unit and screenshot tests (`SubtitleTests`), not by hand |
-| C-17.3 | Formats: SRT, WebVTT, ASS/SSA | §17.1, R15.2 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Win unit |
-| C-17.4 | Embedded tracks ("In the file") | §17.1, R15.2 | — | ✅ | ⬜ | 🟨 | ⏸ | |
+| C-17.3 | Formats: SRT, WebVTT, ASS/SSA | §17.1, R15.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web unit: one test per format (SRT, WebVTT, ASS, SSA), plus encodings (UTF-16 with BOM, Windows-1252); ASS drawings are dropped |
+| C-17.4 | Embedded tracks ("In the file") | §17.1, R15.2 | — | ✅ | 🟨 | 🟨 | ⏸ | Web: "In the file: <language>" lists an MKV's text subtitle tracks, read in the background with progress (unit, e2e); picture subtitles and MP4 text tracks aren't read |
 | C-17.5 | Subtitles belong to one playlist item | §17.1, R15.3 | ✅ | — | — | — | — | Th smoke (deleted with the item) |
 | C-17.6 | "Also share with viewers" (upload) | §17.2, R15.4, R15.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live. Web: `uploadSubtitle` exists, no UI |
 | C-17.7 | Stop sharing (unshare) | §17.2 | ✅ | 🟨 | 🟨 | 🟨 | ⏸ | Th smoke. Win: "Stop sharing this file" in Subtitles; by-hand check pending. |
 | C-17.8 | Download shared subtitles | §17.2, R15.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win live. Web: `downloadSubtitle` exists, no UI |
-| C-17.9 | Viewer's choice per item | §17.3, R15.5 | — | ✅ | 🟨 | 🟨 | ⏸ | |
-| C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | 🟨 | 🟨 | ⏸ | Win unit |
-| C-17.11 | Style | §17.4, R15.8 | — | ✅ | 🟨 | 🟨 | ⏸ | Win (0.4.0): Outline colour (Black, Dark grey, Navy, White), off with the background box (unit), not by hand |
+| C-17.9 | Viewer's choice per item | §17.3, R15.5 | — | ✅ | ✅ | 🟨 | ⏸ | Web: per item; a file's forced or default track shows until the viewer picks another, as Windows (`subChoice.test.ts`, e2e) |
+| C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: per subtitle file, ±10 s in 0.1 s steps, − and + buttons, off without subtitles (unit) |
+| C-17.11 | Style | §17.4, R15.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): Outline colour (Black, Dark grey, Navy, White), off with the background box (unit), not by hand. Web: Windows' settings (font, five colours, outline width and colour, box opacity, position), older settings carried over (unit), not by hand |
 | C-17.12 | "{name} shared subtitles" announcement | §17.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: no chat to show it in |
 | C-17.13 | No subtitles for YouTube items | §17.1 | — | 🟨 | — | 🟨 | ⏸ | Win (0.4.0): the Subtitles button is disabled during YouTube items; code review, no UI test; not by hand. And: the Subtitles button is off for YouTube items; the Audio track sheet has only the YouTube controls switch |
 
