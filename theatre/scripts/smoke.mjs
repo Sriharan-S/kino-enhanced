@@ -307,10 +307,12 @@ await eve.next("screen", (sc) => sc.visibility === "public");
 step("settings: viewers can't change them; host renames, goes private (password required), hides devices, goes public");
 
 host2.send("code.regenerate");
-const recoded = await eve.next("screen", (sc) => sc.code !== code);
+const recoded = await host2.next("screen", (sc) => sc.code !== code);
+// Eve has no screen.invite: her screen info keeps the code she joined with, never the new one (C-6.11).
+assert.equal((await eve.next("screen")).code, code, "a viewer without screen.invite doesn't get the new code");
 assert.equal((await http("GET", `/resolve/${code}`)).status, 404, "old code stops working");
 assert.equal((await http("GET", `/resolve/${recoded.code}`)).body.screenId, screenId);
-step(`code regenerated ${code} → ${recoded.code}; old code no longer resolves`);
+step(`code regenerated ${code} → ${recoded.code}; old code no longer resolves; only screen.invite holders get the new one`);
 void eveWelcome;
 
 // --- playlist (§13) and auto-advance (§14.12)
@@ -508,6 +510,104 @@ assert.equal((await http("GET", `/resolve/${recoded.code}`)).status, 404, "close
 step("transfer makes Carol host (old host → co-host #1); she closes the screen");
 
 for (const c of [host, viewer, viewer2, banned, carol, host2, dave, dave2, eve]) c.close();
+
+/** Polls `fn` until it returns something truthy (the lobby is updated just after the screen's own messages). */
+async function until(fn, what, timeoutMs = 3000) {
+  const end = Date.now() + timeoutMs;
+  for (;;) {
+    const v = await fn();
+    if (v) return v;
+    if (Date.now() > end) throw new Error(`timeout waiting for ${what}`);
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
+const listing = async (c) => (await http("GET", "/lobby")).body.screens.find((s) => s.code === c);
+
+// ================================ Invite code, now playing, names =================================
+
+if (!(info.body.features ?? []).includes("invite.permission")) {
+  console.log("\n(theatre without invite.permission / lobby.nowPlaying / name.set: skipping those checks)");
+} else {
+  // --- C-6.11: only screen.invite holders get the code; a retired code still routes members, not newcomers
+  const inv = await http("POST", "/screens", { name: "Invite test", visibility: "public" });
+  const c1 = inv.body.code;
+  const invHostSecret = randomBytes(32);
+  const [ih, ihw] = await join(c1, inv.body.screenId, invHostSecret, "Host", { claim: inv.body.claim });
+  assert.deepEqual(ihw.features, info.body.features, "welcome lists the features /info does");
+  assert.equal(ihw.screen.code, c1);
+  const ivSecret = randomBytes(32);
+  const [iv, ivw] = await join(c1, inv.body.screenId, ivSecret, "Vic");
+  assert.equal(ivw.screen.code, c1, "a viewer has the code they joined with");
+  ih.send("code.regenerate");
+  const c2 = (await ih.next("screen", (sc) => sc.code !== c1)).code;
+  assert.equal((await iv.next("screen")).code, c1, "the new code isn't sent to a viewer without screen.invite");
+  iv.send("code.regenerate");
+  assert.equal((await iv.next("error")).code, "forbidden");
+  iv.close();
+  const [iv2, iv2w] = await join(c1, inv.body.screenId, ivSecret, "Vic"); // reconnect through the retired code
+  assert.equal(iv2w.screen.code, c1, "a member reconnects through the code they have");
+  assert.equal((await http("GET", `/resolve/${c1}`)).status, 404, "the retired code doesn't resolve");
+  const viaOld = (secret) =>
+    fetch(`${BASE}/screens/${c1}/subs/s1`, { headers: { Authorization: `Bearer ${token(secret, inv.body.screenId)}` } });
+  assert.equal((await viaOld(ivSecret)).status, 404, "a member's subtitle request reaches the screen (no such file)");
+  assert.equal((await viaOld(randomBytes(32))).status, 403, "the screen, not the router, refuses a stranger");
+  const stranger = connect(c1);
+  await stranger.opened;
+  stranger.send("hello", { protocol: 1, token: token(randomBytes(32), inv.body.screenId), name: "Mallory", device: "web" });
+  assert.equal((await stranger.next("error")).code, "not_found", "newcomers can't join with a retired code");
+  stranger.close();
+  ih.send("viewer.overrides", { viewer: ivw.self.id, allow: ["screen.invite"], deny: [] });
+  assert.equal((await iv2.next("screen")).code, c2, "gaining screen.invite sends the current code");
+  ih.send("viewer.overrides", { viewer: ivw.self.id, allow: [], deny: [] });
+  await iv2.next("screen", (sc) => sc.code === c2); // losing it sends screen info again (the code they already have)
+  ih.send("code.regenerate");
+  const c3 = (await ih.next("screen", (sc) => sc.code !== c2)).code;
+  assert.equal((await iv2.next("screen")).code, c2, "after losing it, newer codes aren't sent");
+  ih.send("cohosts.set", { viewers: [ivw.self.id] });
+  assert.equal((await iv2.next("screen", (sc) => sc.code === c3)).code, c3, "becoming a co-host sends the current code");
+  step("invite code: only screen.invite holders get it (and new ones); others keep theirs, which still reconnects them");
+
+  // --- C-4.8: now playing in the lobby (host setting, off by default, public screens only)
+  ih.send("load", { kind: "local", name: "Trailer.mkv", duration: 60 });
+  await ih.next("item", (it) => it?.name === "Trailer.mkv");
+  await until(async () => (await listing(c3))?.viewers === 2, "listing");
+  assert.equal((await listing(c3)).nowPlaying, null, "off by default");
+  ih.send("settings.update", { showNowPlaying: true });
+  assert.equal((await ih.next("screen", (sc) => sc.showNowPlaying === true)).showNowPlaying, true);
+  await until(async () => (await listing(c3))?.nowPlaying === "Trailer.mkv", "now playing in the listing");
+  ih.send("load", { kind: "local", name: "Feature.mkv", duration: 600 });
+  await until(async () => (await listing(c3))?.nowPlaying === "Feature.mkv", "the listing follows the item");
+  ih.send("settings.update", { visibility: "private", password: "popcorn" });
+  await until(async () => (await listing(c3))?.visibility === "private", "private listing");
+  assert.equal((await listing(c3)).nowPlaying, null, "a private screen never shows it");
+  ih.send("settings.update", { visibility: "public" });
+  await until(async () => (await listing(c3))?.nowPlaying === "Feature.mkv", "public again");
+  ih.send("settings.update", { showNowPlaying: false });
+  await until(async () => (await listing(c3))?.nowPlaying === null, "turned off");
+  step("now playing: off by default; the host turns it on; it follows the item; never on a private screen");
+
+  // --- C-3.2: change the display name at any time
+  iv2.send("name.set", { name: "  Victoria " });
+  await ih.next("viewers", (l) => me(l, ivw.self.id)?.name === "Victoria");
+  await ih.next("chat", (m) => m.kind === "system" && m.text === "Vic is now called Victoria");
+  await ih.next("cohosts", (l) => l.some((c) => c.id === ivw.self.id && c.name === "Victoria")); // she's a co-host
+  ih.send("name.set", { name: "Hostess" });
+  await until(async () => (await listing(c3))?.host === "Hostess", "the host's new name in the lobby");
+  iv2.send("name.set", { name: "" });
+  assert.equal((await iv2.next("error")).code, "bad_request");
+  for (const n of ["V1", "V2", "V3", "V4", "V5"]) iv2.send("name.set", { name: n });
+  assert.equal((await iv2.next("error", (e) => e.code === "rate_limited")).code, "rate_limited");
+  const [late, lateWelcome] = await join(c3, inv.body.screenId, randomBytes(32), "Late");
+  assert.ok(lateWelcome.chat.some((m) => m.text === "Vic is now called Victoria"));
+  assert.ok(
+    lateWelcome.viewers.some((v) => v.id === ivw.self.id && v.name === "V4"),
+    "the 5th change in a minute is refused",
+  );
+  step("display name: name.set renames at once for everyone (chat notice, lobby host name); limited to 5 a minute");
+
+  ih.send("screen.close");
+  for (const c of [ih, iv2, late]) c.close();
+}
 
 // --- (optional, ~65 s) reconnect grace expires on the alarm
 if (process.argv.includes("--slow")) {

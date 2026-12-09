@@ -2,10 +2,12 @@
 // WebSockets use the Hibernation API: idle screens sleep without dropping connections.
 import { DurableObject } from "cloudflare:workers";
 import * as A from "./anchor";
-import { hashPassword, screenCode, sha256Hex, verifyPassword } from "./crypto";
+import { hashPassword, normaliseCode, screenCode, sha256Hex, verifyPassword } from "./crypto";
+import * as D from "./disclose";
 import type { Listing } from "./lobby";
 import {
   encode,
+  FEATURES,
   MIN_CLIENT_PROTOCOL,
   parseClientMessage,
   ProtocolError,
@@ -17,7 +19,6 @@ import {
   type Item,
   type NewItem,
   type ReadyCheck,
-  type ScreenInfo,
   type ServerMessage,
   type ViewerStatus,
   type ViewerInfo,
@@ -107,6 +108,8 @@ interface ScreenState {
   readySeq: number;
   /** Viewers (keys) whose player reached the end of the current YouTube item. */
   ended: string[];
+  /** Show the current item's title in the lobby (public screens only, C-4.8). Off by default. */
+  showNowPlaying: boolean;
 }
 
 /** Per-connection data, kept on the socket so it survives hibernation. */
@@ -121,7 +124,15 @@ interface Attachment {
   /** Recent chat / reaction times, for rate limiting. */
   chatTimes?: number[];
   reactTimes?: number[];
+  nameTimes?: number[];
+  /** The code this viewer has: the one they connected with, or the current one while they have screen.invite (C-6.11). */
+  code?: string;
+  /** Whether the last screen info they got was for screen.invite (so a change of permission sends a new one). */
+  invite?: boolean;
 }
+
+/** Sockets are tagged with the code they connected with (it may be a retired one). */
+const CODE_TAG = "code:";
 
 /** Chat lives under its own storage key, so messages don't rewrite the whole screen state. */
 interface ChatState {
@@ -183,6 +194,7 @@ export class ScreenDO extends DurableObject<Env> {
       ready: null,
       readySeq: 0,
       ended: [],
+      showNowPlaying: false,
     };
     await this.save();
     await this.scheduleAlarm();
@@ -205,7 +217,7 @@ export class ScreenDO extends DurableObject<Env> {
     if (request.headers.get("Upgrade") !== "websocket") return new Response("expected websocket", { status: 426 });
 
     const pair = new WebSocketPair();
-    this.ctx.acceptWebSocket(pair[1]);
+    this.ctx.acceptWebSocket(pair[1], [CODE_TAG + normaliseCode(parts[1] ?? "")]);
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
 
@@ -318,6 +330,12 @@ export class ScreenDO extends DurableObject<Env> {
     }
     const isOwner = key === s.ownerKey;
 
+    // A regenerated code's old one still reaches the screen, but only for those who were already in (C-6.11).
+    const via = this.connectedWith(ws);
+    if (via !== s.code && !isOwner && !s.members[key]) {
+      return this.reject(ws, "not_found", "no screen with that code on this theatre", true);
+    }
+
     if (!isOwner && !s.members[key] && s.passwordHash) {
       const now = Date.now();
       if (this.passwordLimited(key, now)) {
@@ -348,7 +366,7 @@ export class ScreenDO extends DurableObject<Env> {
     const reserved = Object.keys(s.away).filter((k) => k !== key).length; // seats held for reconnecting viewers
     if (!isOwner && others.length + reserved >= s.maxViewers) return this.reject(ws, "full", "screen is full", true);
 
-    const me: Attachment = { key, id: key.slice(0, 12), name: h.name, device: h.device, rtt: null, buffering: false };
+    const me: Attachment = { key, id: key.slice(0, 12), name: h.name, device: h.device, rtt: null, buffering: false, code: via };
     ws.serializeAttachment(me);
     const member = (s.members[key] ??= R.newMember(h.name, h.device));
     member.name = h.name;
@@ -357,12 +375,15 @@ export class ScreenDO extends DurableObject<Env> {
     delete s.away[key];
     if (!returning) await this.system(`${h.name} joined`);
     await this.updatePresence();
+    me.invite = this.canInvite(me.key);
+    if (me.invite) me.code = s.code;
+    ws.serializeAttachment(me);
 
     this.send(ws, {
       type: "welcome",
       data: {
         self: this.viewerInfo(me),
-        screen: this.screenInfo(),
+        screen: this.screenInfoFor(me),
         viewers: this.viewerList(),
         roles: s.roles,
         coHosts: this.coHostList(),
@@ -374,6 +395,7 @@ export class ScreenDO extends DurableObject<Env> {
         item: s.item,
         anchor: s.anchor,
         serverTime: Date.now(),
+        features: FEATURES,
       },
     });
     this.broadcastViewers();
@@ -406,6 +428,26 @@ export class ScreenDO extends DurableObject<Env> {
         // Theatre time is stamped as the message is handled (Workers' clock advances between I/O events).
         this.send(ws, { type: "pong", data: { t0: msg.data.t0, ts: now } });
         return;
+
+      case "name.set": {
+        // A new display name at any time (C-3.2). Chat keeps the names messages were sent with.
+        const name = msg.data.name;
+        if (name === me.name) return;
+        this.rateLimit(ws, me, "nameTimes", RL.NAME_RATE, now);
+        const old = me.name;
+        me.name = name;
+        ws.serializeAttachment(me);
+        const member = s.members[me.key];
+        if (member) member.name = name;
+        await this.save();
+        this.broadcastViewers();
+        if (s.coHosts.includes(me.key)) this.broadcast({ type: "cohosts", data: this.coHostList() });
+        if (s.hold) await this.checkHold(); // the names the screen waits for
+        const notice = D.renameNotice(old, name, !!member?.muted);
+        if (notice) await this.system(notice);
+        await this.updateLobby(); // the host's name in the listing
+        return;
+      }
 
       case "rtt":
         me.rtt = Math.round(msg.data.value);
@@ -786,6 +828,7 @@ export class ScreenDO extends DurableObject<Env> {
         if (d.showDevices !== undefined) s.showDevices = d.showDevices;
         if (d.autoAdvance !== undefined) s.autoAdvance = d.autoAdvance;
         if (d.bufferingPolicy !== undefined) s.bufferingPolicy = d.bufferingPolicy;
+        if (d.showNowPlaying !== undefined) s.showNowPlaying = d.showNowPlaying;
         if (d.visibility !== undefined || d.password !== undefined || d.hidden !== undefined) {
           const visibility = d.visibility ?? s.visibility;
           if (visibility === "private") {
@@ -799,9 +842,15 @@ export class ScreenDO extends DurableObject<Env> {
           s.visibility = visibility;
         }
         await this.save();
-        this.broadcast({ type: "screen", data: this.screenInfo() });
+        this.broadcastScreen();
         if (d.showDevices !== undefined) this.broadcastViewers();
-        await this.lobby().update(s.code, { name: s.name, visibility: s.visibility, hidden: s.hidden, maxViewers: s.maxViewers });
+        await this.lobby().update(s.code, {
+          name: s.name,
+          visibility: s.visibility,
+          hidden: s.hidden,
+          maxViewers: s.maxViewers,
+          nowPlaying: D.nowPlayingTitle(s, s.item),
+        });
         if (d.bufferingPolicy === "keep" && s.hold) await this.releaseHold(null);
         else await this.checkHold();
         return;
@@ -815,9 +864,9 @@ export class ScreenDO extends DurableObject<Env> {
           if (await this.lobby().recode(s.code, candidate)) next = candidate;
         }
         if (!next) throw new ProtocolError("bad_request", "couldn't allocate a new code; try again");
-        s.code = next; // the old code stops working at once: it no longer resolves
+        s.code = next; // the old code no longer resolves; it still routes members' reconnects (C-6.11)
         await this.save();
-        this.broadcast({ type: "screen", data: this.screenInfo() });
+        this.broadcastScreen(); // the new code goes only to those with screen.invite
         return;
       }
     }
@@ -833,6 +882,16 @@ export class ScreenDO extends DurableObject<Env> {
       isActingHost: key === this.actingHostKey(online),
       member: s.members[key] ?? R.newMember("", ""),
     };
+  }
+
+  private canInvite(key: string, online = this.online()): boolean {
+    return R.can(this.subject(key, online), "screen.invite", this.state!.roles);
+  }
+
+  /** The (normalised) code a socket connected with; the current code if it has no tag. */
+  private connectedWith(ws: WebSocket): string {
+    const tag = this.ctx.getTags(ws).find((t) => t.startsWith(CODE_TAG));
+    return tag ? tag.slice(CODE_TAG.length) : this.state!.code;
   }
 
   private require(me: Attachment, p: R.Permission): void {
@@ -1019,7 +1078,7 @@ export class ScreenDO extends DurableObject<Env> {
   private rateLimit(
     ws: WebSocket,
     me: Attachment,
-    field: "chatTimes" | "reactTimes",
+    field: "chatTimes" | "reactTimes" | "nameTimes",
     rate: { count: number; windowMs: number },
     now: number,
   ): void {
@@ -1152,6 +1211,7 @@ export class ScreenDO extends DurableObject<Env> {
     if (item) await this.system(`Now playing: ${item.name}`);
     this.broadcast({ type: "anchor", data: a });
     await this.scheduleAlarm();
+    if (s.showNowPlaying) await this.updateLobby(); // the listing's "now playing" (C-4.8)
   }
 
   /** The current item ended: auto-advance, or stop exactly at the end. */
@@ -1244,22 +1304,45 @@ export class ScreenDO extends DurableObject<Env> {
     return list;
   }
 
-  private screenInfo(): ScreenInfo {
+  /** Screen info as this viewer may see it (their attachment's `invite` and `code` must be current). */
+  private screenInfoFor(a: Attachment): ReturnType<typeof D.screenInfoFor> {
     const s = this.state!;
-    return {
-      code: s.code,
-      name: s.name,
-      visibility: s.visibility,
-      hidden: s.hidden,
-      maxViewers: s.maxViewers,
-      showDevices: s.showDevices,
-      autoAdvance: s.autoAdvance,
-      bufferingPolicy: s.bufferingPolicy,
-    };
+    return D.screenInfoFor(s, !!a.invite, a.code ?? s.code);
   }
 
+  /** Everyone gets the screen info they may see: the current code only with screen.invite (C-6.11). */
+  private broadcastScreen(): void {
+    const s = this.state!;
+    const online = this.online();
+    for (const [ws, a] of online) {
+      const invite = this.canInvite(a.key, online);
+      if (invite !== !!a.invite || (invite && a.code !== s.code)) {
+        a.invite = invite;
+        if (invite) a.code = s.code;
+        ws.serializeAttachment(a);
+      }
+      this.send(ws, { type: "screen", data: this.screenInfoFor(a) });
+    }
+  }
+
+  /** After a permission change: whoever gained or lost screen.invite gets screen info again (with or without the code). */
+  private syncInvite(except?: WebSocket): void {
+    const s = this.state!;
+    const online = this.online(except);
+    for (const [ws, a] of online) {
+      const invite = this.canInvite(a.key, online);
+      if (invite === !!a.invite) continue;
+      a.invite = invite;
+      if (invite) a.code = s.code;
+      ws.serializeAttachment(a);
+      this.send(ws, { type: "screen", data: this.screenInfoFor(a) });
+    }
+  }
+
+  /** Viewer lists follow every permission change, so this is also where screen.invite changes are noticed. */
   private broadcastViewers(except?: WebSocket): void {
     this.broadcast({ type: "viewers", data: this.viewerList(except) }, except);
+    this.syncInvite(except);
   }
 
   private broadcast(msg: ServerMessage, except?: WebSocket): void {
@@ -1298,7 +1381,7 @@ export class ScreenDO extends DurableObject<Env> {
     const online = this.online(except);
     const hostKey = s.ownerKey && online.some(([, a]) => a.key === s.ownerKey) ? s.ownerKey : this.actingHostKey(online);
     const host = online.find(([, a]) => a.key === hostKey)?.[1].name ?? null;
-    const patch: Partial<Listing> = { viewers: online.length, host };
+    const patch: Partial<Listing> = { viewers: online.length, host, nowPlaying: D.nowPlayingTitle(s, s.item) };
     await this.lobby().update(s.code, patch);
   }
 
@@ -1337,5 +1420,6 @@ function normalise(s: ScreenState & { known?: Record<string, { name: string; dev
   s.readySeq ??= 0;
   s.ended ??= [];
   s.failedPasswords ??= {};
+  s.showNowPlaying ??= false;
   return s;
 }

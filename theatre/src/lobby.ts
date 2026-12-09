@@ -10,6 +10,8 @@ export interface Listing {
   viewers: number;
   maxViewers: number;
   host: string | null;
+  /** The current item's title, when the host shows it and the screen is public (C-4.8); else null. */
+  nowPlaying: string | null;
 }
 
 export interface ResolvedScreen {
@@ -35,6 +37,21 @@ export class LobbyDO extends DurableObject<Env> {
       updated INTEGER NOT NULL
     )`);
     this.sql.exec("CREATE TABLE IF NOT EXISTS creations (who TEXT NOT NULL, at INTEGER NOT NULL)");
+    // Codes a screen had before it was regenerated. They no longer resolve (old links stop working), but they still route
+    // a member's reconnect and subtitle requests, because viewers without screen.invite never get the new code (C-6.11).
+    this.sql.exec("CREATE TABLE IF NOT EXISTS retired (code TEXT PRIMARY KEY, screen_id TEXT NOT NULL)");
+    try {
+      this.sql.exec("ALTER TABLE screens ADD COLUMN now_playing TEXT"); // added for C-4.8
+    } catch {
+      /* the column exists */
+    }
+  }
+
+  private taken(code: string): boolean {
+    return (
+      this.sql.exec("SELECT 1 FROM screens WHERE code = ?", code).toArray().length > 0 ||
+      this.sql.exec("SELECT 1 FROM retired WHERE code = ?", code).toArray().length > 0
+    );
   }
 
   /**
@@ -50,10 +67,9 @@ export class LobbyDO extends DurableObject<Env> {
 
   /** Registers a new screen. Returns false if the code is already taken (caller retries with a new code). */
   register(screenId: string, listing: Listing): boolean {
-    const taken = this.sql.exec("SELECT 1 FROM screens WHERE code = ?", listing.code).toArray().length > 0;
-    if (taken) return false;
+    if (this.taken(listing.code)) return false;
     this.sql.exec(
-      "INSERT INTO screens VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO screens (code, screen_id, name, visibility, hidden, viewers, max_viewers, host, updated, now_playing) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
       listing.code,
       screenId,
       listing.name,
@@ -63,6 +79,7 @@ export class LobbyDO extends DurableObject<Env> {
       listing.maxViewers,
       listing.host,
       Date.now(),
+      listing.nowPlaying,
     );
     return true;
   }
@@ -72,18 +89,27 @@ export class LobbyDO extends DurableObject<Env> {
     return row ? { screenId: String(row.screen_id), listing: toListing(row) } : null;
   }
 
+  /** The screen a WebSocket or subtitle request goes to: its current code, or one it had (members only; the screen checks). */
+  route(code: string): string | null {
+    const found = this.resolve(code);
+    if (found) return found.screenId;
+    const row = this.sql.exec("SELECT screen_id FROM retired WHERE code = ?", code).toArray()[0];
+    return row ? String(row.screen_id) : null;
+  }
+
   update(code: string, patch: Partial<Omit<Listing, "code">>): void {
     const cur = this.resolve(code);
     if (!cur) return;
     const l = { ...cur.listing, ...patch };
     this.sql.exec(
-      "UPDATE screens SET name = ?, visibility = ?, hidden = ?, viewers = ?, max_viewers = ?, host = ?, updated = ? WHERE code = ?",
+      "UPDATE screens SET name = ?, visibility = ?, hidden = ?, viewers = ?, max_viewers = ?, host = ?, now_playing = ?, updated = ? WHERE code = ?",
       l.name,
       l.visibility,
       l.hidden ? 1 : 0,
       l.viewers,
       l.maxViewers,
       l.host,
+      l.nowPlaying,
       Date.now(),
       code,
     );
@@ -91,13 +117,16 @@ export class LobbyDO extends DurableObject<Env> {
 
   /** Moves a screen to a new code (regenerate). Returns false if the new code is taken. */
   recode(oldCode: string, newCode: string): boolean {
-    const taken = this.sql.exec("SELECT 1 FROM screens WHERE code = ?", newCode).toArray().length > 0;
-    if (taken) return false;
+    if (this.taken(newCode)) return false;
+    const cur = this.resolve(oldCode);
+    if (!cur) return false;
     this.sql.exec("UPDATE screens SET code = ?, updated = ? WHERE code = ?", newCode, Date.now(), oldCode);
+    this.sql.exec("INSERT OR REPLACE INTO retired VALUES (?, ?)", oldCode, cur.screenId);
     return true;
   }
 
   remove(code: string): void {
+    this.sql.exec("DELETE FROM retired WHERE screen_id IN (SELECT screen_id FROM screens WHERE code = ?)", code);
     this.sql.exec("DELETE FROM screens WHERE code = ?", code);
   }
 
@@ -119,5 +148,6 @@ function toListing(row: Record<string, SqlStorageValue>): Listing {
     viewers: Number(row.viewers),
     maxViewers: Number(row.max_viewers),
     host: row.host === null ? null : String(row.host),
+    nowPlaying: row.now_playing === null || row.now_playing === undefined ? null : String(row.now_playing),
   };
 }

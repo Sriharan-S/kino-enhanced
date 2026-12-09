@@ -29,3 +29,5 @@ export function take(b: Bucket, now: number, rate: { capacity: number; perSecond
   b.strikes += 1;
   return b.strikes >= MAX_STRIKES ? "close" : "limited";
 }
+/** Display-name changes (name.set) per viewer: each one is shown in chat, so they are limited like chat. */
+export const NAME_RATE = { count: 5, windowMs: 60_000 } as const;

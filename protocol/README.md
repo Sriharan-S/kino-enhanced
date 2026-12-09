@@ -4,6 +4,19 @@ The contract between Kino clients (Windows, Linux, Android, Web) and theatres (C
 Product behaviour is described in the [wiki](https://github.com/Sriharan-S/kino-enhanced/wiki/docs). This document covers the wire format only.
 
 - **Version:** `1` (theatre reports `protocol` and `minProtocol` in `/info`).
+- **Features:** additive features are listed as `features: string[]` in `/info` and in `welcome`. A client uses a
+  feature only when the theatre lists it, and otherwise behaves as before. That way new clients keep working with older
+  theatres and the version stays the same. (Released clients count a theatre as usable when
+  `minProtocol <= their version <= protocol`. A version bump would only make sense for a breaking change, so
+  additive changes are flagged instead.)
+
+  | Feature | Since | Means |
+  |---|---|---|
+  | `name.set` | 2026-12-09 | The `name.set` message: change your display name while in a screen. |
+  | `lobby.nowPlaying` | 2026-12-09 | The `showNowPlaying` screen setting, and `nowPlaying` in `/lobby`. |
+  | `invite.permission` | 2026-12-09 | Screen info is per viewer: only `screen.invite` holders get the current code (§4.5). |
+
+  A theatre that doesn't send `features` (before 2026-12-09) has none of them.
 - **Compatibility:**
   - A client whose version is below `minProtocol` is rejected with `update_required`.
   - Additive changes (new optional fields or message types) don't bump the version, and clients **must ignore unknown fields and message types**.
@@ -26,13 +39,20 @@ All responses are JSON with CORS `*`. Errors look like `{ "error": { "code": "..
 
 | Method & path | Purpose | Response |
 |---|---|---|
-| `GET /info` | Health, identity, version, latency probe | `{ id, name, protocol, minProtocol, status, time }` |
-| `GET /lobby` | Discoverable screens (excludes hidden private ones) | `{ theatre: {id, name}, screens: [{ code, name, visibility, viewers, maxViewers, host }] }` |
+| `GET /info` | Health, identity, version, latency probe | `{ id, name, protocol, minProtocol, status, time, deployedAt, features }` |
+| `GET /lobby` | Discoverable screens (excludes hidden private ones) | `{ theatre: {id, name}, screens: [{ code, name, visibility, viewers, maxViewers, host, nowPlaying }] }` |
 | `POST /screens` | Create a screen | `201 { theatre, code, screenId, claim }` |
 | `GET /resolve/<code>` | Look up a code (join by code or link) | `{ code, screenId, name, visibility, requiresPassword }`, or `404` |
-| `GET /screens/<code>/ws` | WebSocket upgrade into the screen | `101` |
+| `GET /screens/<code>/ws` | WebSocket upgrade into the screen. `<code>` may also be a code the screen had before a regeneration; then only its members and the host get in, and others get `not_found` on `hello` | `101` |
 | `POST /screens/<code>/subs?item=&format=&name=` | Share a subtitle file for an item. Body: the file, **gzip-compressed**, at most 1 MB. `Authorization: Bearer <perScreenToken>`; needs `subtitles.share`. | `201 SubMeta` |
 | `GET /screens/<code>/subs/<id>` | Download a shared subtitle file (gzip). Members only (`Authorization: Bearer <perScreenToken>`). | `200` gzip body |
+
+`nowPlaying` is the current item's title when the host turned on `showNowPlaying` and the screen is public. Otherwise
+it is `null`, and it is always `null` for private screens. Older theatres leave it out.
+
+The WebSocket and subtitle routes accept a screen's **retired codes** (the ones it had before `code.regenerate`) as well
+as its current one, for its members only. That way viewers who never get the new code (§4.5) can still reconnect and
+fetch subtitles. `GET /resolve` never accepts a retired code, so old links stop working for anyone new.
 
 Subtitles go over HTTP because WebSocket messages on Workers are capped at 1 MiB. `format` is `srt`, `vtt`, `ass` or `ssa`.
 There are at most 20 files per item and 100 per screen. Files are deleted with their item.
@@ -63,6 +83,7 @@ Envelope: `{ "type": "<type>", "data": { ... } }`. Messages are limited to 16 Ki
 |---|---|---|---|
 | `hello` | `{ protocol, token, name, device, password?, claim? }` | anyone | **Must be the first message.** `device`: `windows`/`linux`/`android`/`web`. |
 | `ping` | `{ t0 }` | joined | `t0` is in the **client's** monotonic ms clock; it is echoed back. |
+| `name.set` | `{ name }` | joined | Feature `name.set`. Your new display name, cleaned like `hello`'s name (1–32 characters, trimmed, control characters dropped, runs of spaces collapsed). Everyone gets `viewers` (and `cohosts` if you are a co-host), and chat says "*old* is now called *new*" (not for muted viewers). An unchanged name is ignored. At most 5 changes a minute (`rate_limited`). Send the new name in later `hello`s too, or a reconnect sets the old one again. |
 | `rtt` | `{ value }` | joined | Your measured round-trip time in ms, so others can see it. |
 | `buffering` | `{ value }` | joined | Older form of `status` (`true` = `buffering`, `false` = `sync`). |
 | `status` | `{ value: "sync"\|"catching"\|"buffering"\|"mismatch"\|"waiting"\|"nofile" }` | joined | Your sync status (§12), sent only when it changes. Report `buffering` once it has lasted 2 s. |
@@ -92,8 +113,8 @@ Envelope: `{ "type": "<type>", "data": { ... } }`. Messages are limited to 16 Ki
 | `cohosts.set` | `{ viewers }` | host only | Co-hosts in priority order (first = takes over first). |
 | `host.transfer` | `{ viewer }` | host only | New host must be present. The old host becomes co-host #1. |
 | `screen.close` | `{}` | host only | Everyone gets `closed`; the screen is deleted. |
-| `settings.update` | `{ name?, visibility?, password?, hidden?, maxViewers?, showDevices?, autoAdvance?, bufferingPolicy? }` | `screen.settings` | Going private needs a password (new, or the existing one). Going public clears password and hidden. Viewers already in keep their place. |
-| `code.regenerate` | `{}` | `screen.invite` | New code; the old code and links stop working at once. Connected viewers aren't affected. |
+| `settings.update` | `{ name?, visibility?, password?, hidden?, maxViewers?, showDevices?, autoAdvance?, bufferingPolicy?, showNowPlaying? }` | `screen.settings` | Going private needs a password (new, or the existing one). Going public clears password and hidden. Viewers already in keep their place. `showNowPlaying` (feature `lobby.nowPlaying`, default `false`) shows the current item's title in the lobby while the screen is public. |
+| `code.regenerate` | `{}` | `screen.invite` | New code. The old code and links stop working at once for anyone new. Connected viewers aren't affected, and members can still reconnect with the old one. Only `screen.invite` holders get the new code (§4.5). |
 | `leave` | `{}` | joined | Explicit leave: no reconnect grace. |
 | `chat.send` | `{ text }` | `chat.send`, not muted | 1–500 characters (newlines kept, control characters dropped). 5 messages per 5 s, shared with GIFs. |
 | `chat.gif` | `{ url, width?, height?, title? }` | `chat.gif`, not muted | `https` URL from an allow-listed GIF service (GIPHY, Tenor, KLIPY media hosts). The client searches the provider itself. |
@@ -108,7 +129,7 @@ and you can only act on roles and viewers ranked strictly **below** you: host 10
 
 | Type | Data | When |
 |---|---|---|
-| `welcome` | `{ self, screen, viewers, roles, coHosts, playlist, chat, subs, ready, hold, item, anchor, serverTime }` | Reply to a successful `hello` |
+| `welcome` | `{ self, screen, viewers, roles, coHosts, playlist, chat, subs, ready, hold, item, anchor, serverTime, features }` | Reply to a successful `hello`. `features` is the same list as in `/info`. |
 | `pong` | `{ t0, ts }` | Reply to `ping`. `ts` is theatre time when it was handled. |
 | `anchor` | `Anchor` | Any timeline change |
 | `item` | `Item \| null` | Current item changed |
@@ -120,7 +141,7 @@ and you can only act on roles and viewers ranked strictly **below** you: host 10
 | `ready` | `ReadyCheck \| null` | A ready check started, got an answer, or finished (`done`) |
 | `viewers` | `ViewerInfo[]` | Anyone joins or leaves, or their RTT, buffering, roles, co-host status or permissions change |
 | `roles` | `Role[]` | Roles were created, edited or deleted |
-| `screen` | `ScreenInfo` | Settings or code changed |
+| `screen` | `ScreenInfo` | Settings or code changed, or you gained or lost `screen.invite`. Per viewer (§4.5). |
 | `cohosts` | `{ id, name }[]` | The co-host list changed. Priority order, **including co-hosts who aren't present** (viewer lists only show who is online). |
 | `error` | `{ code, message }` | Rejected message. Fatal errors are followed by a close with code `4001`. |
 
@@ -141,13 +162,17 @@ ViewerInfo = { id: string, name: string, device: Device|null, isHost: boolean, r
                status: "sync"|"catching"|"buffering"|"mismatch"|"waiting"|"nofile"
              }
 ReadyCheck = { id: number, by: string, deadline: number, answers: { [viewerId]: boolean }, done: boolean }
-ScreenInfo = { code: string, name: string, visibility: "public"|"private", hidden: boolean, maxViewers: number, showDevices: boolean,
-               autoAdvance: boolean, bufferingPolicy: "keep"|"wait" }
+ScreenInfo = { code: string,             // per viewer, never empty: see §4.5
+               name: string, visibility: "public"|"private", hidden: boolean, maxViewers: number, showDevices: boolean,
+               autoAdvance: boolean, bufferingPolicy: "keep"|"wait",
+               showNowPlaying: boolean }  // the lobby shows the current item's title (public screens). Absent on older theatres: false
 NewItem    = { kind: "local"|"url"|"youtube", name: string, duration: number|null, url?: string }   // local: file name only, never a path
 // youtube: any YouTube video link or id; stored as https://www.youtube.com/watch?v=<id>. Needs playlist.add_external.
 SubMeta    = { id: string, itemId: string, name: string, format: "srt"|"vtt"|"ass"|"ssa", size: number, from: string, fromName: string }
 ChatMessage = { id: number, at: number, kind: "text"|"gif"|"system", from: string|null, name: string|null,
                 text: string|null, gif: { url, width, height, title }|null }
+// `name` is the sender's name when they sent it: a later name.set doesn't change past messages, so group by `from`.
+// SubMeta.fromName, ReadyCheck.by and react's `name` are also as they were at the time; `hold` and co-host names are current.
 // System messages: joins, leaves, kicks, bans, co-host and role changes, host transfer, acting host, now playing.
 Role       = { id: string, name: string, colour: string|null, position: number, permissions: Permission[], builtin: boolean }
 Permission = "playback.toggle" | "playback.seek" | "playback.skip" | "playlist.add" | "playlist.add_external"
@@ -173,8 +198,30 @@ Clients ignore an anchor whose `seq` is lower than the last one they applied.
 `bad_request` · `update_required` · `not_found` · `forbidden` · `wrong_password` · `full` · `banned` · `kicked` · `rate_limited` · `closed`
 
 `rate_limited` on `hello` means too many wrong passwords: 5 per token per minute, 30 per screen per minute.
+`not_found` on `hello` means the connection used a retired code and you aren't a member of that screen.
 
 Other limits: each connection may send bursts of 40 messages, refilling at 8 per second. Excess messages get `rate_limited` and are dropped, and a connection that keeps flooding is closed. `POST /screens` allows 30 screens per address per 10 minutes (`429 rate_limited`); only a salted hash of the address is kept. `GET /info` also returns `deployedAt`, the deployment's timestamp.
+
+### 4.5 Who gets the invite code (feature `invite.permission`)
+
+`screen.invite` lets a viewer see, share and regenerate the code and link (wiki docs §8.1). The theatre sends
+`screen` (and `welcome.screen`) **per viewer**:
+
+- With `screen.invite` (the host, the acting host, co-hosts, or a role or override granting it), `code` is the screen's current code.
+- Without it, `code` is the code you already have: the one you connected with, or the last one you were given while
+  you had the permission. It is **never a newer one**, so after `code.regenerate` only `screen.invite` holders learn
+  the new code.
+- Gaining or losing the permission (roles, overrides, co-hosts, a host transfer, the acting host changing) sends you
+  `screen` again at once, after the `viewers` message that shows the change.
+
+`code` is never empty, absent or `null`. Every client uses it to reconnect (`/screens/<code>/ws`) and for subtitles
+(`/screens/<code>/subs`), and the released clients (Windows 0.3.0, Android 0.3.3) would fail on anything else: C#'s
+`Uri.EscapeDataString(null)` throws, Kotlin's `code: String` has no default, and `""` routes to nothing. A retired
+code keeps routing for members (§2), so keep using `screen.code` for those requests as before.
+
+**Clients:** show the code, the invite link, its copy buttons and **New code** only when `self.permissions` includes
+`screen.invite`, and don't show the code anywhere else for anyone without it. The check is the same with older
+theatres, which sent everyone the current code.
 
 ## 5. Typical flows
 

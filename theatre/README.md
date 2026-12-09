@@ -10,6 +10,7 @@ The wire format is in [`../protocol`](../protocol/README.md), and behaviour is d
 | `LobbyDO` | `src/lobby.ts` | One per theatre: code → screen mapping plus the lobby listing (SQLite) |
 | Anchor logic | `src/anchor.ts` | Pure play/pause/seek/re-anchor maths (unit tested) |
 | Protocol | `src/protocol.ts` | Message types and validation |
+| Disclosure | `src/disclose.ts` | Who gets the invite code, the lobby's "now playing", rename notices (unit tested) |
 
 Everything runs on the Workers **free plan** (SQLite-backed Durable Objects).
 

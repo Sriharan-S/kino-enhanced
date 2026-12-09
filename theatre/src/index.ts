@@ -1,7 +1,7 @@
 // Kino theatre Worker: HTTP routing and WebSocket hand-off to the screen's Durable Object.
 import { normaliseCode, randomToken, screenCode, sha256Hex } from "./crypto";
 import { CREATE_LIMIT } from "./ratelimit";
-import { cleanName, LIMITS, MIN_CLIENT_PROTOCOL, PROTOCOL_VERSION, ProtocolError, type Visibility } from "./protocol";
+import { cleanName, FEATURES, LIMITS, MIN_CLIENT_PROTOCOL, PROTOCOL_VERSION, ProtocolError, type Visibility } from "./protocol";
 
 export { LobbyDO } from "./lobby";
 export { ScreenDO } from "./screen";
@@ -35,6 +35,7 @@ export default {
           status: "ok",
           time: Date.now(),
           deployedAt: env.DEPLOYED_AT ?? null,
+          features: FEATURES,
         });
       }
 
@@ -43,7 +44,8 @@ export default {
         const screens = await lobby(env).list();
         return json({
           theatre: { id: env.THEATRE_ID, name: env.THEATRE_NAME },
-          screens: screens.map(({ hidden: _hidden, ...l }) => l),
+          // A private screen never shows what it is playing, whatever was stored (C-4.8).
+          screens: screens.map(({ hidden: _hidden, ...l }) => ({ ...l, nowPlaying: l.visibility === "public" ? l.nowPlaying : null })),
         });
       }
 
@@ -67,9 +69,10 @@ export default {
 
       // POST /screens/<code>/subs, GET /screens/<code>/subs/<id>  (shared subtitles; token in Authorization)
       if (parts[0] === "screens" && parts[1] && parts[2] === "subs" && parts.length <= 4) {
-        const found = await lobby(env).resolve(normaliseCode(parts[1]));
-        if (!found) return error(404, "not_found", "no screen with that code on this theatre");
-        const res = await env.SCREEN.get(env.SCREEN.idFromString(found.screenId)).fetch(request);
+        // A retired code still routes here: the screen lets only its members in (C-6.11).
+        const screenId = await lobby(env).route(normaliseCode(parts[1]));
+        if (!screenId) return error(404, "not_found", "no screen with that code on this theatre");
+        const res = await env.SCREEN.get(env.SCREEN.idFromString(screenId)).fetch(request);
         const headers = new Headers(res.headers);
         for (const [k, v] of Object.entries(CORS)) headers.set(k, v);
         return new Response(res.body, { status: res.status, headers });
@@ -78,9 +81,9 @@ export default {
       // GET /screens/<code>/ws  (WebSocket upgrade)
       if (request.method === "GET" && parts[0] === "screens" && parts[1] && parts[2] === "ws") {
         if (request.headers.get("Upgrade") !== "websocket") return error(426, "bad_request", "expected a WebSocket upgrade");
-        const found = await lobby(env).resolve(normaliseCode(parts[1]));
-        if (!found) return error(404, "not_found", "no screen with that code on this theatre");
-        const stub = env.SCREEN.get(env.SCREEN.idFromString(found.screenId));
+        const screenId = await lobby(env).route(normaliseCode(parts[1]));
+        if (!screenId) return error(404, "not_found", "no screen with that code on this theatre");
+        const stub = env.SCREEN.get(env.SCREEN.idFromString(screenId));
         return stub.fetch(request);
       }
 
@@ -137,6 +140,7 @@ async function createScreen(request: Request, env: Env): Promise<Response> {
       viewers: 0,
       maxViewers,
       host: null,
+      nowPlaying: null,
     });
     if (ok) code = candidate;
   }

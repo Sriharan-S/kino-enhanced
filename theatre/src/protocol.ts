@@ -7,6 +7,11 @@ import type { SubMeta } from "./subs";
 
 export const PROTOCOL_VERSION = 1;
 export const MIN_CLIENT_PROTOCOL = 1;
+/**
+ * Additive features this theatre supports, in `/info` and `welcome`. A client uses a feature only when it is listed, so
+ * new clients still work with older theatres and the protocol version (and old clients) stay as they are.
+ */
+export const FEATURES = ["name.set", "lobby.nowPlaying", "invite.permission"] as const;
 
 export const LIMITS = {
   displayName: 32,
@@ -94,6 +99,8 @@ export interface ScreenInfo {
   autoAdvance: boolean;
   /** "keep" playing while someone buffers, or "wait" for everyone (§14.10). */
   bufferingPolicy: BufferingPolicy;
+  /** Show the current item's title in the lobby listing (public screens only). Off by default. */
+  showNowPlaying: boolean;
 }
 
 /** A playlist item before the theatre assigns its id. Local files share only name and duration (§13.2). */
@@ -115,6 +122,7 @@ export interface CoHostInfo {
 export type ClientMessage =
   | { type: "hello"; data: { protocol: number; token: string; name: string; device: Device; password?: string; claim?: string } }
   | { type: "ping"; data: { t0: number } }
+  | { type: "name.set"; data: { name: string } }
   | { type: "play"; data: Record<string, never> }
   | { type: "pause"; data: Record<string, never> }
   | { type: "seek"; data: { to: number } }
@@ -150,6 +158,7 @@ export type ClientMessage =
         showDevices?: boolean;
         autoAdvance?: boolean;
         bufferingPolicy?: BufferingPolicy;
+        showNowPlaying?: boolean;
       };
     }
   | { type: "code.regenerate"; data: Record<string, never> }
@@ -195,6 +204,7 @@ export type ServerMessage =
         item: Item | null;
         anchor: Anchor;
         serverTime: number;
+        features: readonly string[];
       };
     }
   | { type: "pong"; data: { t0: number; ts: number } }
@@ -343,6 +353,8 @@ export function parseClientMessage(raw: string | ArrayBuffer): ClientMessage {
     }
     case "ping":
       return { type: "ping", data: { t0: num(d.t0, "t0") } };
+    case "name.set":
+      return { type: "name.set", data: { name: cleanName(d.name, "name", LIMITS.displayName) } };
     case "play":
     case "pause":
       return { type: msg.type, data: {} };
@@ -465,6 +477,7 @@ export function parseClientMessage(raw: string | ArrayBuffer): ClientMessage {
       if (d.maxViewers !== undefined) out.maxViewers = Math.round(num(d.maxViewers, "maxViewers", 2, LIMITS.maxViewersCap));
       if (d.showDevices !== undefined) out.showDevices = bool(d.showDevices, "showDevices");
       if (d.autoAdvance !== undefined) out.autoAdvance = bool(d.autoAdvance, "autoAdvance");
+      if (d.showNowPlaying !== undefined) out.showNowPlaying = bool(d.showNowPlaying, "showNowPlaying");
       if (d.bufferingPolicy !== undefined) {
         if (d.bufferingPolicy !== "keep" && d.bufferingPolicy !== "wait")
           throw new ProtocolError("bad_request", "bufferingPolicy must be keep or wait");
