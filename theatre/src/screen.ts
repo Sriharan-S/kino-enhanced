@@ -4,6 +4,7 @@ import { DurableObject } from "cloudflare:workers";
 import * as A from "./anchor";
 import { hashPassword, normaliseCode, screenCode, sha256Hex, verifyPassword } from "./crypto";
 import * as D from "./disclose";
+import { errorFields, logEvent } from "./log";
 import type { Listing } from "./lobby";
 import {
   encode,
@@ -251,6 +252,7 @@ export class ScreenDO extends DurableObject<Env> {
       await this.onMessage(ws, me, msg);
     } catch (e) {
       if (e instanceof ProtocolError) return this.reject(ws, e.code, e.message);
+      logEvent("error", "screen.error", { during: msg.type, ...errorFields(e) });
       throw e;
     }
   }
@@ -269,6 +271,15 @@ export class ScreenDO extends DurableObject<Env> {
   }
 
   override async alarm(): Promise<void> {
+    try {
+      await this.onAlarm();
+    } catch (e) {
+      logEvent("error", "screen.error", { during: "alarm", ...errorFields(e) });
+      throw e; // the runtime retries a failed alarm
+    }
+  }
+
+  private async onAlarm(): Promise<void> {
     const s = this.state;
     if (!s) return;
     const now = Date.now();
@@ -291,10 +302,10 @@ export class ScreenDO extends DurableObject<Env> {
     if (end !== null && now >= end - 50) await this.itemEnded();
 
     if (this.online().length === 0 && s.emptySince !== null && now >= s.emptySince + EMPTY_SCREEN_TTL_MS) {
-      return this.closeScreen("screen closed");
+      return this.closeScreen("screen closed", "empty");
     }
     if (s.controllersAbsentSince !== null && now >= s.controllersAbsentSince + HOST_ABSENT_TTL_MS) {
-      return this.closeScreen("the host has left, so the screen closed");
+      return this.closeScreen("the host has left, so the screen closed", "host_absent");
     }
     await this.save();
     await this.scheduleAlarm();
@@ -802,7 +813,7 @@ export class ScreenDO extends DurableObject<Env> {
 
       case "screen.close":
         this.requireOwner(me);
-        return this.closeScreen("the host closed the screen");
+        return this.closeScreen("the host closed the screen", "host_closed");
 
       case "leave":
         // Explicit leave: no reconnect grace.
@@ -1156,10 +1167,12 @@ export class ScreenDO extends DurableObject<Env> {
     await this.scheduleAlarm();
   }
 
-  private async closeScreen(reason: string): Promise<void> {
+  private async closeScreen(reason: string, why: "empty" | "host_absent" | "host_closed"): Promise<void> {
     const s = this.state;
     if (!s) return;
-    for (const [ws] of this.online()) {
+    const online = this.online();
+    logEvent("info", "screen.closed", { why, viewers: online.length, minutes: Math.round((Date.now() - s.createdAt) / 60_000) });
+    for (const [ws] of online) {
       ws.serializeAttachment(null);
       this.reject(ws, "closed", reason, true);
     }
@@ -1366,6 +1379,8 @@ export class ScreenDO extends DurableObject<Env> {
 
   private reject(ws: WebSocket, code: ErrorCode, message: string, close = false): void {
     this.send(ws, { type: "error", data: { code, message } });
+    // One line per refused join, kick, ban or flood close (a screen closing is logged once, in closeScreen).
+    if (close && code !== "closed") logEvent("warn", "screen.rejected", { code });
     if (close) {
       try {
         ws.close(4001, code); // 4001 = rejected; the reason carries the error code

@@ -55,7 +55,10 @@ const step = (name) => console.log(`✓ ${name}`);
 const info = await http("GET", "/info");
 assert.equal(info.status, 200);
 assert.equal(info.body.protocol, 1);
-step(`info: theatre "${info.body.name}" (${info.body.id})`);
+// §4.3: ok, degraded (Durable Object calls failing, or drained with THEATRE_STATUS) or quota_exhausted (C-1.4).
+assert.ok(["ok", "degraded", "quota_exhausted"].includes(info.body.status), `unknown status ${info.body.status}`);
+if (info.body.status !== "ok") console.warn(`! status is ${info.body.status}: clients won't create screens here`);
+step(`info: theatre "${info.body.name}" (${info.body.id}), status ${info.body.status}`);
 
 // --- create public screen
 const created = await http("POST", "/screens", { name: "Smoke test", visibility: "public" });
