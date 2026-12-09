@@ -130,7 +130,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 8 | ✅ 12 | ✅ 12 · 🟨 1 | ✅ 12 · 🟨 1 | 🟨 13 | ⏸ 13 |
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | 🟨 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | 🟨 11 | ⏸ 11 |
-| 11 | ✅ 14 · ⬜ 1 | ✅ 27 · ⬜ 1 | ✅ 27 · ⬜ 1 | 🟨 27 · ⬜ 1 | ⏸ 28 |
+| 11 | ✅ 15 | ✅ 28 | ✅ 28 | ✅ 1 · 🟨 27 | ⏸ 28 |
 | 12 | — | ✅ 5 · 🟨 8 | ✅ 13 · ⬜ 1 | 🟨 14 | ⏸ 13 |
 | 13 | ✅ 7 | ✅ 21 · 🟨 1 | ✅ 22 | 🟨 22 | ⏸ 22 |
 | 14 | ✅ 5 | ✅ 9 · 🟨 1 | ✅ 10 | 🟨 10 | ⏸ 10 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 3 · 🟨 2 · ⬜ 10 | ✅ 4 · 🟨 2 · ⬜ 11 | ✅ 5 · 🟨 3 · ⬜ 10 | ✅ 3 · 🟨 2 · ⬜ 10 | ⏸ 15 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 149 · 🟨 4 · ⬜ 34 · ⏸ 4** | **✅ 192 · 🟨 38 · ⬜ 32 · ⏸ 3** | **✅ 215 · 🟨 20 · ⬜ 30 · ⏸ 3** | **✅ 11 · 🟨 213 · ⬜ 41** | **⬜ 26 · ⏸ 237** |
+| **All** | **✅ 150 · 🟨 4 · ⬜ 33 · ⏸ 4** | **✅ 193 · 🟨 38 · ⬜ 31 · ⏸ 3** | **✅ 216 · 🟨 20 · ⬜ 29 · ⏸ 3** | **✅ 12 · 🟨 213 · ⬜ 40** | **⬜ 26 · ⏸ 237** |
 
 ---
 
@@ -1086,7 +1086,7 @@ same tests.
 | C-11.19.5 | Result shown | §14.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Everyone is ready" or "Ready check: n of m ready" for 5 s, and in chat (browser test); checked by code review and tests on 2026-12-01, not by hand |
 | C-11.20 | Personal sync offset | §14.15, R11.15 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: ⏱ control in the player bar, −2000 to +2000 ms, local only, remembered (browser test) |
 | C-11.21 | Sync readout for the viewer | §14 | — | ✅ | ✅ | 🟨 | ⏸ | Zone, drift, rate. UI: manual |
-| C-11.22 | Shared sync test vectors across engines | §14 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Today the tests are ported by hand. Format proposed in `testing/CROSS-PLATFORM.md` §7; before adding `protocol/sync-vectors/`, exclude it from `ci.yml`'s deploy filter |
+| C-11.22 | Shared sync test vectors across engines | §14 | ✅ | ✅ | ✅ | ✅ | ⏸ | 47 vectors in `protocol/sync-vectors` (33 engine, 7 clock, 5 status, 2 anchor; README; `generate.mjs` records the web engine; each read by hand against §14). Run by web `test/syncVectors.test.ts`, Windows `SyncVectorTests`, Android `SyncVectorTest`, and the theatre's anchor maths via `theatre.mjs` in the kino protocol job; required in CI; vector changes don't deploy theatres. Rules settled 2026-12-09: a NaN position counts as none, the engine clamps dt to 0–1 s (fixed in all three) |
 | C-11.23 | Sleep, lock and background behaviour | §14.11 | — | ✅ | ✅ | 🟨 | ⏸ | Win: a tick gap over 3 s runs a full clock burst (live test), as on the web; a dropped socket also reconnects. Web: the engine ticks from a dedicated worker (not throttled in background tabs); a tick gap over 3 s runs a full clock burst (live test); 30 minutes hidden checked by hand |
 
 #### C-11.1 Sync only
