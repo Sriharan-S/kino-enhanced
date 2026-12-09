@@ -70,7 +70,7 @@ export default {
       // POST /screens/<code>/subs, GET /screens/<code>/subs/<id>  (shared subtitles; token in Authorization)
       if (parts[0] === "screens" && parts[1] && parts[2] === "subs" && parts.length <= 4) {
         // A retired code still routes here: the screen lets only its members in (C-6.11).
-        const screenId = await lobby(env).route(normaliseCode(parts[1]));
+        const screenId = await route(env, normaliseCode(parts[1]));
         if (!screenId) return error(404, "not_found", "no screen with that code on this theatre");
         const res = await env.SCREEN.get(env.SCREEN.idFromString(screenId)).fetch(request);
         const headers = new Headers(res.headers);
@@ -81,7 +81,7 @@ export default {
       // GET /screens/<code>/ws  (WebSocket upgrade)
       if (request.method === "GET" && parts[0] === "screens" && parts[1] && parts[2] === "ws") {
         if (request.headers.get("Upgrade") !== "websocket") return error(426, "bad_request", "expected a WebSocket upgrade");
-        const screenId = await lobby(env).route(normaliseCode(parts[1]));
+        const screenId = await route(env, normaliseCode(parts[1]));
         if (!screenId) return error(404, "not_found", "no screen with that code on this theatre");
         const stub = env.SCREEN.get(env.SCREEN.idFromString(screenId));
         return stub.fetch(request);
@@ -150,6 +150,18 @@ async function createScreen(request: Request, env: Env): Promise<Response> {
 
   // screenId is internal (never shown in UI); clients use it only to derive their per-screen token.
   return json({ theatre: env.THEATRE_ID, code, screenId, claim }, 201);
+}
+
+/**
+ * The screen a WebSocket or subtitle request goes to: its current code or a retired one (C-6.11). Just after a deploy
+ * the Lobby object can still run the previous version, which has no route(); then only current codes route, as before.
+ */
+async function route(env: Env, code: string): Promise<string | null> {
+  try {
+    return await lobby(env).route(code);
+  } catch {
+    return (await lobby(env).resolve(code))?.screenId ?? null;
+  }
 }
 
 function lobby(env: Env) {

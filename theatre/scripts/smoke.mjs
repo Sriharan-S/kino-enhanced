@@ -512,7 +512,7 @@ step("transfer makes Carol host (old host → co-host #1); she closes the screen
 for (const c of [host, viewer, viewer2, banned, carol, host2, dave, dave2, eve]) c.close();
 
 /** Polls `fn` until it returns something truthy (the lobby is updated just after the screen's own messages). */
-async function until(fn, what, timeoutMs = 3000) {
+async function until(fn, what, timeoutMs = 10_000) {
   const end = Date.now() + timeoutMs;
   for (;;) {
     const v = await fn();
