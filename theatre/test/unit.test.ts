@@ -1,5 +1,3 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as A from "../src/anchor";
 import { hashPassword, normaliseCode, screenCode, verifyPassword } from "../src/crypto";
@@ -75,17 +73,8 @@ describe("crypto", () => {
   });
 });
 
+// The protocol examples are checked in contract.test.ts (C-2.3).
 describe("protocol", () => {
-  const dir = join(__dirname, "..", "..", "protocol", "examples", "client");
-
-  for (const file of readdirSync(dir)) {
-    it(`parses example ${file}`, () => {
-      const raw = readFileSync(join(dir, file), "utf8");
-      const msg = parseClientMessage(raw);
-      expect(msg.type).toBe(JSON.parse(raw).type);
-    });
-  }
-
   it("rejects unknown types and bad fields", () => {
     expect(() => parseClientMessage('{"type":"nope","data":{}}')).toThrow(ProtocolError);
     expect(() => parseClientMessage('{"type":"seek","data":{"to":-1}}')).toThrow(ProtocolError);

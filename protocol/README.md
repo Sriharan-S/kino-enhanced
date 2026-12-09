@@ -21,7 +21,11 @@ Product behaviour is described in the [wiki](https://github.com/Sriharan-S/kino-
   - A client whose version is below `minProtocol` is rejected with `update_required`.
   - Additive changes (new optional fields or message types) don't bump the version, and clients **must ignore unknown fields and message types**.
   - Breaking changes bump the version.
-- **Examples:** every message below has a canonical example in [`examples/`](examples). Server and client test suites both parse these files, so they act as contract tests.
+- **Examples:** every message below has a canonical example in [`examples/`](examples), named after its type. They are
+  contract tests: the theatre's `theatre/test/contract.test.ts` (run by CI) feeds every client example to the theatre's
+  validator and checks that it understands every field, checks every server example against the theatre's message types
+  (exactly those fields, no others), checks every message the theatre really sends in a test session the same way, and
+  fails if an example is missing or the folder can't be found. Clients parse the server examples with their own parsers.
 
 ## 1. Conventions
 
@@ -46,6 +50,14 @@ All responses are JSON with CORS `*`. Errors look like `{ "error": { "code": "..
 | `GET /screens/<code>/ws` | WebSocket upgrade into the screen. `<code>` may also be a code the screen had before a regeneration; then only its members and the host get in, and others get `not_found` on `hello` | `101` |
 | `POST /screens/<code>/subs?item=&format=&name=` | Share a subtitle file for an item. Body: the file, **gzip-compressed**, at most 1 MB. `Authorization: Bearer <perScreenToken>`; needs `subtitles.share`. | `201 SubMeta` |
 | `GET /screens/<code>/subs/<id>` | Download a shared subtitle file (gzip). Members only (`Authorization: Bearer <perScreenToken>`). | `200` gzip body |
+
+`/info.status` (wiki docs §4.3) is `ok`, `degraded` or `quota_exhausted`, and clients use a theatre for new screens only
+when it is `ok`. `/info` never calls a Durable Object (it stays cheap enough to be the ping), so the status is what that
+Worker instance has seen of its own Durable Object calls: `quota_exhausted` after a call failed with Cloudflare's
+free-plan limit error (or a full database) in the last 5 minutes, with no call succeeding since; `degraded` after 3
+failed calls within a minute with none succeeding since, or while the operator drains the theatre (the `THEATRE_STATUS`
+secret, `theatre/RUNBOOK.md`). Requests that fail on a free-plan limit get `503 quota_exhausted`. Once the Worker's own
+daily requests run out, Cloudflare answers instead of the theatre, and clients count the theatre as unreachable.
 
 `nowPlaying` is the current item's title when the host turned on `showNowPlaying` and the screen is public. Otherwise
 it is `null`, and it is always `null` for private screens. Older theatres leave it out.
@@ -149,7 +161,7 @@ and you can only act on roles and viewers ranked strictly **below** you: host 10
 
 ```ts
 Anchor     = { itemId: string|null, state: "playing"|"paused", position: number, rate: number, at: number, seq: number }
-Item       = { id: string, kind: "local"|"url", name: string, duration: number|null, url?: string }
+Item       = { id: string, kind: "local"|"url"|"youtube", name: string, duration: number|null, url?: string }
 ViewerInfo = { id: string, name: string, device: Device|null, isHost: boolean, rtt: number|null, buffering: boolean,
                roles: string[],          // custom role ids
                coHost: number|null,      // 1-based co-host priority
@@ -196,6 +208,12 @@ Clients ignore an anchor whose `seq` is lower than the last one they applied.
 ### 4.4 Error codes
 
 `bad_request` · `update_required` · `not_found` · `forbidden` · `wrong_password` · `full` · `banned` · `kicked` · `rate_limited` · `closed`
+
+`hello` is checked in this order (wiki docs §6.4), and the first failure is the answer: `protocol` below `minProtocol`
+(`update_required`), banned (`banned`), a retired code and not a member (`not_found`), then, for a private screen and
+someone who is neither the host nor a member, too many wrong passwords (`rate_limited`) and the password
+(`wrong_password`), then capacity (`full`: connected viewers plus seats held for reconnecting ones reach `maxViewers`;
+never for the host). So only someone with the password learns that a private screen is full.
 
 `rate_limited` on `hello` means too many wrong passwords: 5 per token per minute, 30 per screen per minute.
 `not_found` on `hello` means the connection used a retired code and you aren't a member of that screen.
