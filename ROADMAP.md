@@ -119,12 +119,12 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 
 | Phase | Th | Win | Web | And | Lin |
 |---|---|---|---|---|---|
-| 0 | ✅ 9 · ⬜ 1 | ✅ 7 | ✅ 6 · 🟨 1 | ✅ 5 · 🟨 2 | ⏸ 7 |
-| 1 | ✅ 11 · 🟨 1 · ⬜ 2 | — | — | — | — |
-| 2 | ✅ 4 · ⬜ 1 | ✅ 2 · 🟨 1 | ✅ 3 | 🟨 3 | ⏸ 3 |
+| 0 | ✅ 10 | ✅ 7 | ✅ 6 · 🟨 1 | ✅ 5 · 🟨 2 | ⏸ 7 |
+| 1 | ✅ 12 · 🟨 2 | — | — | — | — |
+| 2 | ✅ 5 | ✅ 2 · 🟨 1 | ✅ 3 | 🟨 3 | ⏸ 3 |
 | 3 | ✅ 7 | ✅ 7 · 🟨 2 | ✅ 9 | 🟨 8 · ⬜ 1 | ⏸ 9 |
 | 4 | ✅ 5 | ✅ 9 · 🟨 3 · ⬜ 1 | ✅ 9 · 🟨 4 | 🟨 12 · ⬜ 1 | ⏸ 13 |
-| 5 | ✅ 22 · 🟨 3 | ✅ 19 · 🟨 3 | ✅ 22 | 🟨 22 | ⏸ 22 |
+| 5 | ✅ 25 | ✅ 19 · 🟨 3 | ✅ 22 | 🟨 22 | ⏸ 22 |
 | 6 | ✅ 8 | ✅ 6 · 🟨 2 · ⬜ 1 | ✅ 9 | 🟨 8 · ⬜ 1 | ⏸ 9 |
 | 7 | ✅ 8 | ✅ 6 | ✅ 6 | 🟨 6 | ⏸ 6 |
 | 8 | ✅ 12 | ✅ 11 · 🟨 2 | ✅ 11 · 🟨 2 | 🟨 13 | ⏸ 13 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 142 · 🟨 5 · ⬜ 39 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 197 · 🟨 34 · ⬜ 33 · ⏸ 3** | **✅ 9 · 🟨 210 · ⬜ 45** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 148 · 🟨 3 · ⬜ 35 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 197 · 🟨 34 · ⬜ 33 · ⏸ 3** | **✅ 9 · 🟨 210 · ⬜ 45** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -162,7 +162,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | C-0.7 | Lint, format and test tooling | R0.9 | ✅ | ✅ | 🟨 | 🟨 | ⏸ | Web: typecheck, Prettier and Vitest, but no linter (old 18.1 said "lint"): WEB-0.P1. And: Android Lint (`:app:lintDebug`, fails the build on errors) and JUnit / Robolectric / Roborazzi tests run in CI; no format check (no ktlint or Spotless) |
 | C-0.8 | CI on every push and pull request | R0.10 | ✅ | ✅ | ✅ | ✅ | ⏸ | Th: unit, smoke, protocol JSON; Win: format, build, tests (x64 only); Web: typecheck, format, unit, live, e2e. And: `.github/workflows/ci.yml` on every push to main and feat-* and every pull request: core unit and contract tests, the app's JVM and screenshot tests, lint, debug and device-test APKs; device tests on an Android 15 emulator against a local theatre; live theatre tests |
 | C-0.9 | Roadmaps: this file and one per platform repo | — | ✅ | ✅ | ✅ | 🟨 | ⏸ | |. And: no `ROADMAP.md` of its own; its column lives in this file, by choice (see the intro) |
-| C-0.10 | Spec kept in step with the code | — | ⬜ | — | — | — | — | Fix every item in Appendix B |
+| C-0.10 | Spec kept in step with the code | — | ✅ | — | — | — | — | Appendix B resolved 2026-12-09: spec edited to match the code; code changed for B 1; B 17 (C-12.9) and Windows' part of B 22 (C-13.21) stay open |
 | C-0.11 | Changelog per released client | — | — | ✅ | ✅ | ✅ | ⏸ | Win: `CHANGELOG.md` feeds the release notes. Web: an entry per deployment. And: `CHANGELOG.md`; the release workflow (`release.yml`) uses the version's section as the release notes |
 
 #### C-0.1 Repositories set up
@@ -260,17 +260,17 @@ Acceptance criteria:
 | C-1.1 | Worker project scaffold | §3.2, R1.1 | ✅ | — | — | — | — | Th unit, Th smoke |
 | C-1.2 | Multi-account deployment | §4.1, R1.2 | ✅ | — | — | — | — | Aurora and Nova live; `scripts/deploy.mjs`, `accounts/*.env` |
 | C-1.3 | Unique theatre naming | §4.1, R1.3 | ✅ | — | — | — | — | |
-| C-1.4 | `GET /info` | §4.3, R1.5 | 🟨 | — | — | — | — | Th smoke. `status` is always `"ok"`; `degraded` and `quota_exhausted` are never sent (Appendix B 1) |
+| C-1.4 | `GET /info` | §4.3, R1.5 | ✅ | — | — | — | — | Th unit (`health.test.ts`), Th smoke. `degraded` / `quota_exhausted` from the Worker's own Durable Object calls, or `THEATRE_STATUS` to drain; `/info` calls no Durable Object; `503 quota_exhausted` on free-plan limit errors |
 | C-1.5 | WebSocket layer with the Hibernation API | §3.2, R1.6 | ✅ | — | — | — | — | Th smoke |
 | C-1.6 | Screen state in Durable Object storage | §3.2, R1.7 | ✅ | — | — | — | — | `normalise()` upgrades state written by older deploys |
 | C-1.7 | Lobby Durable Object | §3.2, R1.8 | ✅ | — | — | — | — | Th smoke |
 | C-1.8 | Free-tier budget design | §20, R1.9 | ✅ | — | — | — | — | |
-| C-1.9 | Free-tier budget measured | §20 | ⬜ | — | — | — | — | The 30–100 screen-hours estimate has never been measured |
+| C-1.9 | Free-tier budget measured | §20 | 🟨 | — | — | — | — | Measured locally 2026-12-09 (`test/budget.test.ts`, `scripts/budget.mjs`; RUNBOOK §7): about 600 screen-hours a day per theatre with 10 viewers (rows written bind; Durable Object requests about 860); each open lobby costs about two screen-hours of requests per person-hour. Dashboard check on a deployed theatre pending |
 | C-1.10 | Quota behaviour | §4.4, R1.10 | ✅ | — | — | — | — | A theatre over quota fails its requests; clients' side is C-4.4 |
 | C-1.11 | Abuse protection | R1.11 | ✅ | — | — | — | — | Th unit `ratelimit.test.ts`, Th smoke (flood, wrong passwords) |
 | C-1.12 | Deploy tooling and `deployedAt` | — | ✅ | — | — | — | — | `npm run deploy`; `/info.deployedAt` |
 | C-1.13 | Directory site (`servers.json`, join, download, YouTube page) | §4.2, R17.2 | ✅ | — | — | — | — | UI: manual. Static-assets Worker `kino-directory` |
-| C-1.14 | Operations: monitoring and runbook | §20 | ⬜ | — | — | — | — | |
+| C-1.14 | Operations: monitoring and runbook | §20 | 🟨 | — | — | — | — | `theatre/RUNBOOK.md` (health, logs, deploys, rollback, token rotation, draining, quota, adding and retiring a theatre, budget); JSON log events (`src/log.ts`) in Workers Logs, invocation logs off. Logs not yet seen on the live dashboard |
 
 #### C-1.1 Worker project scaffold
 A TypeScript Worker in `theatre/` with routes `/info`, `/lobby`, `POST /screens`, `/resolve/<code>`,
@@ -384,7 +384,7 @@ Acceptance criteria:
 |---|---|---|---|---|---|---|---|---|
 | C-2.1 | Versioned protocol spec with canonical examples | §19, R0.7 | ✅ | — | — | — | — | `protocol/README.md`, `protocol/examples/` (small drift: Appendix B 9) |
 | C-2.2 | Compatibility policy | §19.2, R0.8 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke (`update_required`); Win unit (old theatre, unknown types); Web unit (unknown types ignored) |
-| C-2.3 | Contract tests against `protocol/examples` | §19 | ⬜ | 🟨 | ✅ | 🟨 | ⏸ | Th: CI only checks the files are valid JSON. Win: parses the server examples, and is skipped (not passed) if the protocol folder is missing. Web: server examples parse; every client message is sent or listed as not sent with a reason; runs in CI's live job |
+| C-2.3 | Contract tests against `protocol/examples` | §19 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th unit `contract.test.ts` (CI): client examples through `parseClientMessage` with every field understood; server examples and every message sent in a scripted session checked field by field; one example per type; a missing folder fails. Win: parses the server examples, and is skipped (not passed) if the protocol folder is missing. Web: server examples parse; every client message is sent or listed as not sent with a reason; runs in CI's live job |
 | C-2.4 | Theatre validates every message | §8.5, R1.11 | ✅ | — | — | — | — | Th smoke (forbidden, bad requests) |
 | C-2.5 | Error envelope and fatal closes | §19.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Close 4001 carries the error code as the reason; 4000 = replaced |
 
@@ -617,11 +617,11 @@ enforces capacity (`full`) for joins by code; the owner is never refused for cap
 | C-5.3 | Internal screen ID never shown | §6.2, R2.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
 | C-5.4 | Names don't have to be unique | §6.2, R2.4 | ✅ | — | — | — | — | |
 | C-5.5 | Join from the lobby | §6.4, R2.5 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
-| C-5.6 | Join checks and their order | §6.4 | 🟨 | — | — | — | — | The theatre checks the password before capacity; §6.4 says capacity first (Appendix B 4) |
+| C-5.6 | Join checks and their order | §6.4 | ✅ | — | — | — | — | Th unit `join.test.ts`: protocol → ban → retired code → password → capacity; §6.4 follows the theatre (Appendix B 4) |
 | C-5.7 | Snapshot on join | §6.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit (welcome round-trip); Web live |
 | C-5.8 | Leave frees the seat at once | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web e2e |
 | C-5.9 | 60 s reconnect grace, shown to others | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke (optional 65 s step); clients UI: manual |
-| C-5.10 | Capacity, with seats held for reconnecting viewers | §6.4, R2.9 | 🟨 | — | — | — | — | Implemented; no automated test of `full` or of held seats |
+| C-5.10 | Capacity, with seats held for reconnecting viewers | §6.4, R2.9 | ✅ | — | — | — | — | Th unit `join.test.ts` (full, held seat for 60 s, host when full, replaced connection), Th smoke |
 | C-5.11 | Screen settings | §6.3, R2.10 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th smoke. Web: Settings dialog sends only changed fields, follows `screen`, read-only without permission (unit + browser test) |
 | C-5.11.1 | Rename the screen | §6.3 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: the "needs a name" error shows on the settings page; by-hand check pending. Web: browser test (rename reaches the viewer) |
 | C-5.11.2 | Visibility and password | §6.3 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: the "Set a password" error shows on the settings page; by-hand check pending. Web: unit (password rules) |
@@ -630,7 +630,7 @@ enforces capacity (`full`) for joins by code; the owner is never refused for cap
 | C-5.11.5 | Show devices | §6.3, R9.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: unit |
 | C-5.11.6 | Auto-advance | §6.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
 | C-5.11.7 | Buffering policy | §6.3, §14.10 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: Keep playing / Wait for everyone (unit) |
-| C-5.12 | Lifecycle timers | §6.5, R2.11, R4.5 | 🟨 | — | — | — | — | Implemented; the 5 and 15 minute closes have no automated test |
+| C-5.12 | Lifecycle timers | §6.5, R2.11, R4.5 | ✅ | — | — | — | — | Th unit `lifecycle.test.ts` (fake clock through the real alarm: 5 and 15 minute closes, co-host keeps it open, one alarm, storage and listing removed) |
 | C-5.13 | Close the screen | §6.5, R2.11 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: see sub-tasks; checked by code review and tests on 2026-12-01, not by hand |
 | C-5.13.1 | Host closes, with confirmation | §6.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Close screen…" in Settings for the host only (not the acting host), asks "Close the screen for everyone?" (browser test); checked by code review and tests on 2026-12-01, not by hand |
 | C-5.13.2 | Everyone else returns to the lobby with the reason | §6.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web live; the theatre's own reason is shown ("The host closed the screen."), browser test |
@@ -2576,28 +2576,28 @@ Found while auditing for this roadmap. C-0.10 resolves each one; record the deci
 
 | # | Where | What | Task |
 |---|---|---|---|
-| 1 | §4.3 vs `theatre/src/index.ts` | The spec names the `/info` fields `protocolVersion` and `minClientProtocol`; the code (and the protocol README) uses `protocol`, `minProtocol` and adds `time` and `deployedAt`. The spec's `degraded` and `quota_exhausted` statuses are never sent: `status` is always `"ok"`. | C-1.4 |
-| 2 | §3.1, §15.1 | Still list the web client as "On hold"; §21 says it is live. | C-0.10 |
-| 3 | §11 vs §21.1 and the code | §11 gives the web link as `https://<pages>/join/<theatreId>/<code>`; the real form (and §21.1) is `/join#<theatreId>/<code>`. | C-0.10 |
-| 4 | §6.4 vs `screen.ts onHello` | The spec checks capacity before the password; the theatre checks the password first. The theatre also lets the owner in when full, which the spec doesn't mention. | C-5.6 |
-| 5 | §19.3 | Lists many messages as "Planned (additive)" that are implemented, lists `subs.share` as a WebSocket message (it is HTTP `POST /screens/<code>/subs`), and omits `status`, `hold.release`, `code.regenerate`, `chat.gif`, `screen` and `hold`. The protocol README is the accurate list. | C-0.10 |
-| 6 | §3.2 vs §19.1 | §3.2 names the route `/resolve-code`; §19.1 and the code use `/resolve/<code>`. | C-0.10 |
-| 7 | §12 | The sync status list lacks "no file" (`nofile`), which the protocol and both clients have. | C-0.10 |
+| 1 | §4.3 vs `theatre/src/index.ts` | The spec names the `/info` fields `protocolVersion` and `minClientProtocol`; the code (and the protocol README) uses `protocol`, `minProtocol` and adds `time` and `deployedAt`. The spec's `degraded` and `quota_exhausted` statuses are never sent: `status` is always `"ok"`. Resolved 2026-12-09: the spec lists the real `/info` fields; the theatre now reports `degraded` and `quota_exhausted` from its own Durable Object calls, or `degraded` when drained with `THEATRE_STATUS`; `/info` still calls no Durable Object (C-1.4). | C-1.4 |
+| 2 | §3.1, §15.1 | Still list the web client as "On hold"; §21 says it is live. Already resolved: §3.1, §15.1 and §21 say the web is live. | C-0.10 |
+| 3 | §11 vs §21.1 and the code | §11 gives the web link as `https://<pages>/join/<theatreId>/<code>`; the real form (and §21.1) is `/join#<theatreId>/<code>`. Resolved 2026-12-09: §11 gives `https://kino.sriharan.me/join#<theatreId>/<code>`. | C-0.10 |
+| 4 | §6.4 vs `screen.ts onHello` | The spec checks capacity before the password; the theatre checks the password first. The theatre also lets the owner in when full, which the spec doesn't mention. Resolved 2026-12-09, spec follows the theatre: protocol → ban → retired code → password → capacity (held seats count; the host is never refused). Password stays first so only those with the password learn a private screen is full; `test/join.test.ts` (C-5.6). | C-5.6 |
+| 5 | §19.3 | Lists many messages as "Planned (additive)" that are implemented, lists `subs.share` as a WebSocket message (it is HTTP `POST /screens/<code>/subs`), and omits `status`, `hold.release`, `code.regenerate`, `chat.gif`, `screen` and `hold`. The protocol README is the accurate list. Resolved 2026-12-09: §19.3 lists every implemented message, says `subs` sharing is HTTP and system messages are `chat`, and points to the protocol README as authoritative. | C-0.10 |
+| 6 | §3.2 vs §19.1 | §3.2 names the route `/resolve-code`; §19.1 and the code use `/resolve/<code>`. Resolved 2026-12-09: §3.2 gives `GET /resolve/<code>` and the subtitle routes. | C-0.10 |
+| 7 | §12 | The sync status list lacks "no file" (`nofile`), which the protocol and both clients have. Resolved 2026-12-09: §12 has "no file" (`nofile`) and the wire values. | C-0.10 |
 | 8 | §8.1 vs the theatre and both clients | `screen.invite` is described as "view and regenerate the code/link", but the code is sent to, and shown to, everyone. Resolved 2026-12-09, following the spec (owner): only `screen.invite` holders are sent the current code and see the invite UI; others keep the code they connected with and never get a regenerated one; retired codes route members only (theatre and web; Windows and Android to follow). | C-6.11 |
-| 9 | `protocol/README.md` | `Item.kind` is given as only `"local"` or `"url"` (the code also has `"youtube"`); the README says server and client test suites both parse the examples, but the theatre's don't and Windows parses only the server examples. | C-2.1, C-2.3 |
-| 10 | §14.10 vs protocol and code | The spec says the host or acting host can "resume anyway"; the protocol and theatre allow anyone with `playback.toggle`, and both clients offer it to them. | C-11.17 |
+| 9 | `protocol/README.md` | `Item.kind` is given as only `"local"` or `"url"` (the code also has `"youtube"`); the README says server and client test suites both parse the examples, but the theatre's don't and Windows parses only the server examples. Resolved 2026-12-09: README `Item.kind` includes `youtube`; its contract-test sentence is now true (`theatre/test/contract.test.ts`, C-2.3). | C-2.1, C-2.3 |
+| 10 | §14.10 vs protocol and code | The spec says the host or acting host can "resume anyway"; the protocol and theatre allow anyone with `playback.toggle`, and both clients offer it to them. Resolved 2026-12-09, spec follows protocol and code: anyone with `playback.toggle` can resume anyway. | C-11.17 |
 | 11 | §5 | "Can be changed at any time": there is no rename message; a new name applies only on the next join. Resolved 2026-12-09: `name.set` (theatre and web; Windows and Android to follow). | C-3.2 |
 | 12 | §14.3 | "Right away if a message's RTT jumps by more than 50%": only pings measure RTT. Resolved 2026-12-03: the spec now defines the trigger on the re-sync round's own samples (no extra messages); built in both clients. | C-11.4 ✅ |
-| 13 | §14.3, §14.11 vs both clients | After a reconnect, both clients run 3 clock samples, not the 8-sample burst. | C-3.7 |
-| 14 | §17.4 vs README 15.7 and Windows | The spec says "timing offset (±ms)" with no limit; Windows (and the old README) use ±10 s. | C-17.10 |
-| 15 | §22 vs both engines | Constants in the code but not in §22: host re-anchor at most every 2 s; minimum rate step 0.0005; status debounce 1 s; paused seeks at most every 500 ms; YouTube paused tolerance 0.25 s, initial seek latency 0.5 s and host re-anchor 0.75 s; reconnect delays 300 ms, 1 s, 2 s, 3 s, then 5 s. | C-0.10 |
-| 16 | §14.6 vs both engines | The drift formula includes the personal offset, but while paused both engines hold at the anchor position without it (the scheduled-start wait does include it). | C-11.11 |
-| 17 | §15.3 vs Windows | Buffering should come from `paused-for-cache`, `core-idle` and `seeking`; Windows uses only `paused-for-cache`. | C-12.9 |
-| 18 | §14.12 vs both clients | The theatre ends items from their duration, but both clients add URL items with `duration: null`, so a playlist never auto-advances past a URL item. | C-14.3 |
-| 19 | §1 | "The web client and config are on Cloudflare Pages": both are static-assets Workers now (as §4.2 and §21.1 say). | C-0.10 |
-| 20 | docs.md header, §3.1 | Point to the README checklist ("master TODO") for progress; progress now lives in this file (the README's `#todo` anchor still works and links here; the wiki's Home and Roadmap pages were updated with this roadmap). | C-0.10 |
-| 21 | §6.1, §22 vs code | Max viewers is clamped to 2–25 by the theatre (and the old README said so); the spec gives only the default 10. | C-0.10 |
-| 22 | §13.7 vs Windows | Resume positions are "used when the host restarts an item", but no rule says how inside a screen; Windows uses them only when watching alone. | C-13.21 |
+| 13 | §14.3, §14.11 vs both clients | After a reconnect, both clients run 3 clock samples, not the 8-sample burst. Resolved: Windows runs the 8-sample burst since 2026-12-03; the spec says it runs after every reconnect (2026-12-09). | C-3.7 |
+| 14 | §17.4 vs README 15.7 and Windows | The spec says "timing offset (±ms)" with no limit; Windows (and the old README) use ±10 s. Resolved 2026-12-09: §17.4 and §22 give ±10 s in 100 ms steps, per file. | C-17.10 |
+| 15 | §22 vs both engines | Constants in the code but not in §22: host re-anchor at most every 2 s; minimum rate step 0.0005; status debounce 1 s; paused seeks at most every 500 ms; YouTube paused tolerance 0.25 s, initial seek latency 0.5 s and host re-anchor 0.75 s; reconnect delays 300 ms, 1 s, 2 s, 3 s, then 5 s. Resolved 2026-12-09: §22 has the minimum rate step, status debounce, 500 ms paused seeks, the YouTube paused tolerance and initial seek latency, and the reconnect delays; the re-anchor limits are noted as obsolete (`reanchor` is ignored). | C-0.10 |
+| 16 | §14.6 vs both engines | The drift formula includes the personal offset, but while paused both engines hold at the anchor position without it (the scheduled-start wait does include it). Resolved 2026-12-09: §14.6 and §14.7 say a paused player holds at the anchor without the personal offset; the scheduled-start wait includes it. | C-11.11 |
+| 17 | §15.3 vs Windows | Buffering should come from `paused-for-cache`, `core-idle` and `seeking`; Windows uses only `paused-for-cache`. The spec now states the code (2026-12-09); `core-idle` and `seeking` on Windows stay open in C-12.9. | C-12.9 |
+| 18 | §14.12 vs both clients | The theatre ends items from their duration, but both clients add URL items with `duration: null`, so a playlist never auto-advances past a URL item. Resolved (C-14.3): the theatre accepts `item.duration` and Windows, web and Android send it; §14.12 says so (2026-12-09). | C-14.3 |
+| 19 | §1 | "The web client and config are on Cloudflare Pages": both are static-assets Workers now (as §4.2 and §21.1 say). Resolved 2026-12-09: §1 and the §3 diagram say static-assets Workers. | C-0.10 |
+| 20 | docs.md header, §3.1 | Point to the README checklist ("master TODO") for progress; progress now lives in this file (the README's `#todo` anchor still works and links here; the wiki's Home and Roadmap pages were updated with this roadmap). Resolved 2026-12-09: the docs header and §3.1 point to `ROADMAP.md`. | C-0.10 |
+| 21 | §6.1, §22 vs code | Max viewers is clamped to 2–25 by the theatre (and the old README said so); the spec gives only the default 10. Resolved 2026-12-09: §6.1 and §22 give max viewers 2–25 (clamped) and password 1–128. | C-0.10 |
+| 22 | §13.7 vs Windows | Resume positions are "used when the host restarts an item", but no rule says how inside a screen; Windows uses them only when watching alone. Resolved in the spec 2026-12-09: inside a screen a resume position is only an offer to someone who may seek; Windows still to follow (C-13.21). | C-13.21 |
 
 ## Appendix C. Audit record
 
