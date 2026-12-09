@@ -122,10 +122,10 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 0 | ✅ 9 · ⬜ 1 | ✅ 7 | ✅ 6 · 🟨 1 | ✅ 5 · 🟨 2 | ⏸ 7 |
 | 1 | ✅ 11 · 🟨 1 · ⬜ 2 | — | — | — | — |
 | 2 | ✅ 4 · ⬜ 1 | ✅ 2 · 🟨 1 | ✅ 3 | 🟨 3 | ⏸ 3 |
-| 3 | ✅ 6 · ⬜ 1 | ✅ 7 · 🟨 2 | ✅ 8 · 🟨 1 | 🟨 8 · ⬜ 1 | ⏸ 9 |
-| 4 | ✅ 4 · ⬜ 1 | ✅ 9 · 🟨 3 · ⬜ 1 | ✅ 8 · 🟨 4 · ⬜ 1 | 🟨 12 · ⬜ 1 | ⏸ 13 |
+| 3 | ✅ 7 | ✅ 7 · 🟨 2 | ✅ 9 | 🟨 8 · ⬜ 1 | ⏸ 9 |
+| 4 | ✅ 5 | ✅ 9 · 🟨 3 · ⬜ 1 | ✅ 9 · 🟨 4 | 🟨 12 · ⬜ 1 | ⏸ 13 |
 | 5 | ✅ 22 · 🟨 3 | ✅ 19 · 🟨 3 | ✅ 22 | 🟨 22 | ⏸ 22 |
-| 6 | ✅ 7 · ⬜ 1 | ✅ 6 · 🟨 2 · ⬜ 1 | ✅ 8 · ⬜ 1 | 🟨 8 · ⬜ 1 | ⏸ 9 |
+| 6 | ✅ 8 | ✅ 6 · 🟨 2 · ⬜ 1 | ✅ 9 | 🟨 8 · ⬜ 1 | ⏸ 9 |
 | 7 | ✅ 8 | ✅ 6 | ✅ 6 | 🟨 6 | ⏸ 6 |
 | 8 | ✅ 12 | ✅ 11 · 🟨 2 | ✅ 11 · 🟨 2 | 🟨 13 | ⏸ 13 |
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | 🟨 5 | ⏸ 5 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 139 · 🟨 5 · ⬜ 42 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 194 · 🟨 35 · ⬜ 35 · ⏸ 3** | **✅ 9 · 🟨 210 · ⬜ 45** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 142 · 🟨 5 · ⬜ 39 · ⏸ 4** | **✅ 175 · 🟨 51 · ⬜ 35 · ⏸ 3** | **✅ 197 · 🟨 34 · ⬜ 33 · ⏸ 3** | **✅ 9 · 🟨 210 · ⬜ 45** | **⬜ 26 · ⏸ 236** |
 
 ---
 
@@ -432,7 +432,7 @@ Acceptance criteria:
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-3.1 | Display name, 1–32 characters, saved locally | §5, R3.1 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: saved per profile, trimmed to 32 (unit); by-hand check pending. |
-| C-3.2 | Change the display name at any time | §5 | ⬜ | 🟨 | 🟨 | ⬜ | ⏸ | No rename message in the protocol; both clients apply a new name only on the next join |
+| C-3.2 | Change the display name at any time | §5 | ✅ | 🟨 | ✅ | ⬜ | ⏸ | Th (2026-12-09): `name.set` (feature `name.set` in `/info` and `welcome`), cleaned as `hello`'s name, at most 5 a minute, unchanged names ignored; everyone gets `viewers` (and `cohosts` / `hold` / the lobby's host name when they change); chat says "<old> is now called <new>"; past messages keep the name they were sent with (unit, smoke). Web: "Change name…" on your own Viewers row, kept across reconnects (live tests, e2e), not by hand. Win and And: apply a new name only on the next join |
 | C-3.3 | Device secret | §5, R3.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win: `device.key` per profile; Web: `localStorage` |
 | C-3.4 | Per-screen token | §5, R3.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit (matches the theatre's HMAC); Web live (joins) |
 | C-3.5 | Reconnect restores everything | §5, R3.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web live (member rejoins without password) |
@@ -512,7 +512,7 @@ can join the same screen as different viewers (for testing).
 | C-4.5 | Create suggests the fastest usable theatre | §4.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web: UI manual |
 | C-4.6 | Unified lobby across theatres | §10.1, R7.1, R7.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit (`mergeLobbies`) |
 | C-4.7 | Listing fields | §10.2, R7.3, R7.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
-| C-4.8 | "Now playing" in the listing (host setting) | §10.2 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Not in the protocol yet |
+| C-4.8 | "Now playing" in the listing (host setting) | §10.2 | ✅ | ⬜ | ✅ | ⬜ | ⏸ | Owner 2026-12-09: off by default. Th: `showNowPlaying` in `settings.update` and `ScreenInfo` (feature `lobby.nowPlaying`); `/lobby` rows carry `nowPlaying`, the current title while it's on and the screen is public (always null for private), updated on item, setting and visibility changes (unit, smoke). Web: the setting's checkbox, "Now playing: <title>" on the lobby card, and search matches it (live tests, e2e), not by hand |
 | C-4.9 | Visibility matrix | §10.3, R7.5–R7.7 | ✅ | — | — | — | — | Th smoke (hidden screens not listed) |
 | C-4.10 | Refresh and ping cadence | §10.4, R7.8 | — | 🟨 | 🟨 | 🟨 | ⏸ | Win: no ping when the lobby opens. Web: manual refresh doesn't re-ping |
 | C-4.11 | Partial results with a 3 s per-theatre timeout | §10.4, R7.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: 3 s for `/info`, `/lobby` and `/resolve` (`THEATRE_TIMEOUT_MS`) |
@@ -739,7 +739,7 @@ Acceptance criteria: after closing, the code no longer resolves and the screen i
 | C-6.8 | Members rejoin without the password | §6.4 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Web live. Win: reconnects skip it; not checked whether a later join from the lobby still asks |
 | C-6.9 | Invite panel: code and links with copy | §11 | — | ✅ | ✅ | 🟨 | ⏸ | Web: code, Copy code, invite and browser links, sharing sentence (adds "ask me for the password" when private) (browser test); checked by code review and tests on 2026-12-01, not by hand |
 | C-6.10 | Regenerate the code | §11, R8.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: asks first; the new code reaches every client and the old one stops resolving (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the address bar follows the new code |
-| C-6.11 | `screen.invite` controls who sees the code | §8.1 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Spec and code disagree (Appendix B 8); decide first |
+| C-6.11 | `screen.invite` controls who sees the code | §8.1 | ✅ | ⬜ | ✅ | ⬜ | ⏸ | Owner 2026-12-09: follow the spec. Th: `screen` is per viewer (feature `invite.permission`): holders of `screen.invite` get the current code; others keep the code they connected with (released clients need it to reconnect and for subtitles) and never get a regenerated one; re-sent when the permission changes; a retired code still routes members but no longer resolves (unit `disclose.test.ts`, smoke). The `/lobby` listing still carries listed screens' codes (needed to join from it). Web: Invite, the code and the links only with `screen.invite` (e2e), not by hand. Win and And (released): still show their Invite UI to everyone, with the code they have |
 | C-6.12 | Opening invite links on each platform | §11 | — | ✅ | ✅ | 🟨 | ⏸ | Win: `kino://` handler + single instance; Web: `#theatre/code` in the address |
 
 #### C-6.1 Screen code
@@ -2583,10 +2583,10 @@ Found while auditing for this roadmap. C-0.10 resolves each one; record the deci
 | 5 | §19.3 | Lists many messages as "Planned (additive)" that are implemented, lists `subs.share` as a WebSocket message (it is HTTP `POST /screens/<code>/subs`), and omits `status`, `hold.release`, `code.regenerate`, `chat.gif`, `screen` and `hold`. The protocol README is the accurate list. | C-0.10 |
 | 6 | §3.2 vs §19.1 | §3.2 names the route `/resolve-code`; §19.1 and the code use `/resolve/<code>`. | C-0.10 |
 | 7 | §12 | The sync status list lacks "no file" (`nofile`), which the protocol and both clients have. | C-0.10 |
-| 8 | §8.1 vs the theatre and both clients | `screen.invite` is described as "view and regenerate the code/link", but the code is sent to, and shown to, everyone. | C-6.11 |
+| 8 | §8.1 vs the theatre and both clients | `screen.invite` is described as "view and regenerate the code/link", but the code is sent to, and shown to, everyone. Resolved 2026-12-09, following the spec (owner): only `screen.invite` holders are sent the current code and see the invite UI; others keep the code they connected with and never get a regenerated one; retired codes route members only (theatre and web; Windows and Android to follow). | C-6.11 |
 | 9 | `protocol/README.md` | `Item.kind` is given as only `"local"` or `"url"` (the code also has `"youtube"`); the README says server and client test suites both parse the examples, but the theatre's don't and Windows parses only the server examples. | C-2.1, C-2.3 |
 | 10 | §14.10 vs protocol and code | The spec says the host or acting host can "resume anyway"; the protocol and theatre allow anyone with `playback.toggle`, and both clients offer it to them. | C-11.17 |
-| 11 | §5 | "Can be changed at any time": there is no rename message; a new name applies only on the next join. | C-3.2 |
+| 11 | §5 | "Can be changed at any time": there is no rename message; a new name applies only on the next join. Resolved 2026-12-09: `name.set` (theatre and web; Windows and Android to follow). | C-3.2 |
 | 12 | §14.3 | "Right away if a message's RTT jumps by more than 50%": only pings measure RTT. Resolved 2026-12-03: the spec now defines the trigger on the re-sync round's own samples (no extra messages); built in both clients. | C-11.4 ✅ |
 | 13 | §14.3, §14.11 vs both clients | After a reconnect, both clients run 3 clock samples, not the 8-sample burst. | C-3.7 |
 | 14 | §17.4 vs README 15.7 and Windows | The spec says "timing offset (±ms)" with no limit; Windows (and the old README) use ±10 s. | C-17.10 |
