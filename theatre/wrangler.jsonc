@@ -5,7 +5,9 @@
   "name": "kino-theatre",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
-  "observability": { "enabled": true },
+  // Workers Logs keeps the theatre's JSON event lines (src/log.ts). Per-request invocation logs are off: every WebSocket
+  // message would be one, which would use up the free plan's daily log allowance, and request URLs carry screen codes.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
 
   "vars": {
     "THEATRE_ID": "local",

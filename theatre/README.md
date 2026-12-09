@@ -14,6 +14,9 @@ The wire format is in [`../protocol`](../protocol/README.md), and behaviour is d
 
 Everything runs on the Workers **free plan** (SQLite-backed Durable Objects).
 
+Operations (health, logs, deploys and rollbacks, secrets, quota, adding and retiring theatres, and what a theatre can
+carry on the free plan): [RUNBOOK.md](RUNBOOK.md).
+
 ## Develop
 
 ```bash
@@ -22,6 +25,7 @@ npm run dev        # local theatre on http://127.0.0.1:8787 (no Cloudflare accou
 npm test           # unit tests
 npm run typecheck
 npm run smoke      # end-to-end checks against the running dev server
+KINO_BUDGET=1 npx vitest run test/budget.test.ts   # free-tier cost of a scripted screen (RUNBOOK.md §7)
 ```
 
 ## Deploy a theatre
