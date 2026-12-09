@@ -140,10 +140,10 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | 🟨 12 | ⏸ 12 |
 | 19 | ✅ 1 | ✅ 4 · 🟨 4 | ✅ 8 | 🟨 8 | ⏸ 8 |
 | 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 6 | ✅ 2 · 🟨 5 | ⏸ 7 |
-| 21 | ✅ 2 · 🟨 1 · ⬜ 11 | ✅ 3 · 🟨 2 · ⬜ 11 | ✅ 4 · 🟨 3 · ⬜ 10 | ✅ 2 · 🟨 1 · ⬜ 11 | ⏸ 14 |
+| 21 | ✅ 3 · 🟨 2 · ⬜ 10 | ✅ 4 · 🟨 2 · ⬜ 11 | ✅ 5 · 🟨 3 · ⬜ 10 | ✅ 3 · 🟨 2 · ⬜ 10 | ⏸ 15 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 148 · 🟨 3 · ⬜ 35 · ⏸ 4** | **✅ 191 · 🟨 38 · ⬜ 32 · ⏸ 3** | **✅ 214 · 🟨 20 · ⬜ 30 · ⏸ 3** | **✅ 9 · 🟨 210 · ⬜ 45** | **⬜ 26 · ⏸ 236** |
+| **All** | **✅ 149 · 🟨 4 · ⬜ 34 · ⏸ 4** | **✅ 192 · 🟨 38 · ⬜ 32 · ⏸ 3** | **✅ 215 · 🟨 20 · ⬜ 30 · ⏸ 3** | **✅ 10 · 🟨 211 · ⬜ 44** | **⬜ 26 · ⏸ 237** |
 
 ---
 
@@ -1086,7 +1086,7 @@ same tests.
 | C-11.19.5 | Result shown | §14.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "Everyone is ready" or "Ready check: n of m ready" for 5 s, and in chat (browser test); checked by code review and tests on 2026-12-01, not by hand |
 | C-11.20 | Personal sync offset | §14.15, R11.15 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: ⏱ control in the player bar, −2000 to +2000 ms, local only, remembered (browser test) |
 | C-11.21 | Sync readout for the viewer | §14 | — | ✅ | ✅ | 🟨 | ⏸ | Zone, drift, rate. UI: manual |
-| C-11.22 | Shared sync test vectors across engines | §14 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Today the tests are ported by hand |
+| C-11.22 | Shared sync test vectors across engines | §14 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Today the tests are ported by hand. Format proposed in `testing/CROSS-PLATFORM.md` §7; before adding `protocol/sync-vectors/`, exclude it from `ci.yml`'s deploy filter |
 | C-11.23 | Sleep, lock and background behaviour | §14.11 | — | ✅ | ✅ | 🟨 | ⏸ | Win: a tick gap over 3 s runs a full clock burst (live test), as on the web; a dropped socket also reconnects. Web: the engine ticks from a dedicated worker (not throttled in background tabs); a tick gap over 3 s runs a full clock burst (live test); 30 minutes hidden checked by hand |
 
 #### C-11.1 Sync only
@@ -1876,9 +1876,9 @@ recorded so it can be saved.
 | C-21.3 | Live tests against a real theatre in CI | — | — | ✅ | ✅ | ✅ | ⏸ | Win: CI's `live` job runs them against `wrangler dev`; without a theatre they are skipped, not passed. Web: CI starts `wrangler dev` |
 | C-21.4 | Browser end-to-end test in CI | — | — | — | ✅ | — | — | Chrome only |
 | C-21.5 | UI test suite per client | — | — | ⬜ | 🟨 | 🟨 | ⏸ | Web e2e covers create, open, join, play, seek, pause and leave only. And: Robolectric screenshot and input tests on every build; on the CI emulator `StartTest` (the lobby) and, since 2026-12-08, `ScreenDeviceTest` against a local theatre: the app creates a screen, a second viewer joins, then the viewer count, chat, Add a link… and Play reaching the other viewer |
-| C-21.6 | Release test checklist per platform | — | ⬜ | 🟨 | 🟨 | ⬜ | ⏸ | The manual part of the definition of done, written down. Win and Web: `RELEASE-CHECKLIST.md`, not yet run for a release |
+| C-21.6 | Release test checklist per platform | — | 🟨 | 🟨 | 🟨 | 🟨 | ⏸ | `RELEASE-CHECKLIST.md` in each repo (theatre: `theatre/RELEASE-CHECKLIST.md`; Android 2026-12-09: install, in-app update, signature against `assetlinks.json`, Open with and Share, rotation, background playback, keyboard and insets, profiles). Win and Web brought up to date with 0.4.0 and current main on 2026-12-09. Not yet run for a release |
 | C-21.7 | Cross-platform sync test | §21, R17.6 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Sub-tasks below |
-| C-21.7.1 | Test plan and matrix | §21 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | |
+| C-21.7.1 | Test plan and matrix | §21 | ✅ | ✅ | ✅ | ✅ | ⏸ | `testing/CROSS-PLATFORM.md` (2026-12-09): what each repo automates; the scenario × platform matrix (automated / automatable / manual); setup, steps, pass criteria and records for C-21.7.2 to C-21.7.9; the CI design (a headless bot per platform from its own core in one job on `wrangler dev`, a fault proxy, real-UI participants, the C-21.8 soak); the C-11.22 vector format with a worked example; engine differences (§7.5) and open findings (§8) |
 | C-21.7.2 | Windows and Web in one screen: sync | §14 | 🟨 | 🟨 | 🟨 | — | — | Run on 2026-12-04 against Aurora (`scripts/cross-sync.mjs`): a web host with a Windows and a web viewer, and a Windows host with two web viewers, on one PC. After play, seek and pause every viewer was within 100 ms in under 1 s (paused: 0–1 ms); joiners within 14 s; a 1.5 s knock on the Windows viewer recovered by rate alone in 44.2 s (limit 45 s). Missing: the 30-minute run (within 80 ms), drift readouts compared across platforms, the reverse knock (a web viewer), other browsers and networks |
 | C-21.7.3 | Roles, permissions and moderation across platforms | §8, §9 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Needs Web Phase 8 and 9 |
 | C-21.7.4 | Chat, GIFs and reactions across platforms | §18 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | Needs Web Phase 18 |
@@ -1888,6 +1888,7 @@ recorded so it can be saved.
 | C-21.7.8 | Network faults across platforms | §6.4 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | |
 | C-21.7.9 | Every platform in the same screen | §21 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | The gate for Phase 23 |
 | C-21.7.10 | Automated Windows + Web live test | §21 | ✅ | ✅ | ✅ | — | — | kino-enhanced-web `scripts/cross-sync.mjs`, on a live theatre; passed on 2026-12-04 |
+| C-21.7.11 | Cross job with headless bots | §21 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | `testing/CROSS-PLATFORM.md` §6: a bot per platform from its own core (Windows `Kino.Core`, Android `core` on the JVM, web `src/core` in Node) in one screen on `wrangler dev`, with a fault proxy; quick set on pull requests, standard set nightly, soak weekly |
 | C-21.8 | Soak and scale | §20, §22 | ⬜ | ⬜ | ⬜ | ⬜ | ⏸ | 25 viewers, 3 hours |
 
 #### C-21.1 Theatre tests
