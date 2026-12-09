@@ -30,11 +30,15 @@ export interface Health {
   failures: number[];
   /** When a call last failed with a quota error, or null. */
   quotaAt: number | null;
-  /** When a call last succeeded (0 = never). */
-  lastSuccess: number;
+  /** Outcomes are numbered in order (the clock can't order two in the same millisecond). */
+  seq: number;
+  /** The numbers of the last failure, the last quota failure and the last success (0 = none). */
+  failureSeq: number;
+  quotaSeq: number;
+  successSeq: number;
 }
 
-export const newHealth = (): Health => ({ failures: [], quotaAt: null, lastSuccess: 0 });
+export const newHealth = (): Health => ({ failures: [], quotaAt: null, seq: 0, failureSeq: 0, quotaSeq: 0, successSeq: 0 });
 
 /**
  * Cloudflare's free-plan limit errors ("Exceeded allowed … in Durable Objects free tier", daily limits) and a full
@@ -47,20 +51,23 @@ export function isQuotaError(e: unknown): boolean {
 
 export function noteFailure(h: Health, e: unknown, now: number): void {
   h.failures = [...h.failures.filter((t) => now - t < HEALTH.windowMs), now];
-  if (isQuotaError(e)) h.quotaAt = now;
+  h.failureSeq = ++h.seq;
+  if (isQuotaError(e)) {
+    h.quotaAt = now;
+    h.quotaSeq = h.seq;
+  }
 }
 
-export function noteSuccess(h: Health, now: number): void {
-  h.lastSuccess = now;
+export function noteSuccess(h: Health): void {
+  h.successSeq = ++h.seq;
 }
 
 /** The status to report now. `configured` is the THEATRE_STATUS setting, if any. */
 export function status(h: Health, now: number, configured?: string): TheatreStatus {
-  if (h.quotaAt !== null && now - h.quotaAt < HEALTH.quotaMs && h.lastSuccess < h.quotaAt) return "quota_exhausted";
+  if (h.quotaAt !== null && now - h.quotaAt < HEALTH.quotaMs && h.successSeq < h.quotaSeq) return "quota_exhausted";
   if (configured === "quota_exhausted") return "quota_exhausted";
   if (configured === "degraded") return "degraded";
   const recent = h.failures.filter((t) => now - t < HEALTH.windowMs);
-  const last = recent[recent.length - 1];
-  if (recent.length >= HEALTH.failures && last !== undefined && h.lastSuccess < last) return "degraded";
+  if (recent.length >= HEALTH.failures && h.successSeq < h.failureSeq) return "degraded";
   return "ok";
 }

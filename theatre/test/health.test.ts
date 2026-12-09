@@ -10,7 +10,7 @@ describe("health rules", () => {
     expect(status(h, T)).toBe("ok");
     for (let i = 0; i < 5; i++) noteFailure(h, new Error("boom"), T + i);
     expect(status(h, T + 10)).toBe("degraded");
-    noteSuccess(h, T + 11);
+    noteSuccess(h);
     expect(status(h, T + 12)).toBe("ok");
   });
 
@@ -33,7 +33,7 @@ describe("health rules", () => {
 
     noteFailure(h, new Error("SQLITE_FULL: database or disk is full"), T + 10 * 60_000);
     expect(status(h, T + 10 * 60_000 + 1)).toBe("quota_exhausted");
-    noteSuccess(h, T + 10 * 60_000 + 2);
+    noteSuccess(h);
     expect(status(h, T + 10 * 60_000 + 3)).toBe("ok");
   });
 

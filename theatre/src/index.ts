@@ -53,7 +53,7 @@ export default {
       if (request.method === "GET" && url.pathname === "/lobby") {
         route = "lobby";
         const screens = await lobby(env).list();
-        noteSuccess(health, Date.now());
+        noteSuccess(health);
         return json({
           theatre: { id: env.THEATRE_ID, name: env.THEATRE_NAME },
           // A private screen never shows what it is playing, whatever was stored (C-4.8).
@@ -65,7 +65,7 @@ export default {
       if (request.method === "POST" && url.pathname === "/screens") {
         route = "create";
         const res = await createScreen(request, env);
-        noteSuccess(health, Date.now());
+        noteSuccess(health);
         return res;
       }
 
@@ -73,7 +73,7 @@ export default {
       if (request.method === "GET" && parts[0] === "resolve" && parts[1]) {
         route = "resolve";
         const found = await lobby(env).resolve(normaliseCode(parts[1]));
-        noteSuccess(health, Date.now());
+        noteSuccess(health);
         if (!found) return error(404, "not_found", "no screen with that code on this theatre");
         const l = found.listing;
         // screenId is internal (never shown in UI); the client needs it to derive its per-screen token.
@@ -93,7 +93,7 @@ export default {
         const screenId = await routeCode(env, normaliseCode(parts[1]));
         if (!screenId) return error(404, "not_found", "no screen with that code on this theatre");
         const res = await env.SCREEN.get(env.SCREEN.idFromString(screenId)).fetch(request);
-        noteSuccess(health, Date.now());
+        noteSuccess(health);
         const headers = new Headers(res.headers);
         for (const [k, v] of Object.entries(CORS)) headers.set(k, v);
         return new Response(res.body, { status: res.status, headers });
@@ -106,7 +106,7 @@ export default {
         const screenId = await routeCode(env, normaliseCode(parts[1]));
         if (!screenId) return error(404, "not_found", "no screen with that code on this theatre");
         const res = await env.SCREEN.get(env.SCREEN.idFromString(screenId)).fetch(request);
-        noteSuccess(health, Date.now());
+        noteSuccess(health);
         return res;
       }
 

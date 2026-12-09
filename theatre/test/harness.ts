@@ -170,6 +170,8 @@ export class TestScreen {
   /** Every message type sent by the client sockets, for the budget. */
   readonly received: Record<string, number> = {};
   connections = 0;
+  /** Alarm invocations (each is a billed Durable Object request). */
+  alarms = 0;
 
   private constructor(readonly init: ScreenInit) {
     const env = { LOBBY: { idFromName: () => "lobby", get: () => this.lobby } };
@@ -258,6 +260,7 @@ export class TestScreen {
       if (at === null || at > t) break;
       vi.setSystemTime(Math.max(at, Date.now()));
       this.ctx.storage.alarm = null; // the runtime clears an alarm as it fires it
+      this.alarms++;
       await this.obj.alarm();
       await this.settle();
     }
