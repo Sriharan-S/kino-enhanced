@@ -1,0 +1,27 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/dt-range",
+  "title": "dt is clamped to 0–1 s: a negative dt changes nothing, a 2 s one moves the rate by 1 s of slew",
+  "spec": ["§14.8"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "notes": "Decided 2026-12-09 (C-11.22): the engine clamps dt itself. Before, C# and Kotlin threw on a negative dt.",
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":0},
+  "player": {"position":9,"duration":null,"paused":false,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000000,"seq":1},"expect":{"zone":"settling","drift":-1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":250,"theatre":1000250,"player":{"position":9.25},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":500,"theatre":1000500,"player":{"position":9.5},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":750,"theatre":1000750,"player":{"position":9.75},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1000,"theatre":1001000,"player":{"position":10},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1250,"theatre":1001250,"player":{"position":10.25},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1500,"theatre":1001500,"player":{"position":10.5},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-1,"rate":1.00125,"seekLatency":0.3,"commands":[{"setSpeed":1.00125}]}},
+    {"t":1750,"theatre":1001750,"player":{"position":10.75},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-1,"rate":1.0025,"seekLatency":0.3,"commands":[{"setSpeed":1.0025}]}},
+    {"t":2000,"theatre":1002000,"player":{"position":11},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-1,"rate":1.00375,"seekLatency":0.3,"commands":[{"setSpeed":1.00375}]}},
+    {"t":2250,"theatre":1002250,"player":{"position":11.25},"do":"tick","dt":-0.25,"expect":{"zone":"correcting","drift":-1,"rate":1.00375,"seekLatency":0.3,"commands":[]}},
+    {"t":2500,"theatre":1002500,"player":{"position":11.5},"do":"tick","dt":2,"expect":{"zone":"correcting","drift":-1,"rate":1.00875,"seekLatency":0.3,"commands":[{"setSpeed":1.00875}]}},
+    {"t":2750,"theatre":1002750,"player":{"position":11.75},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-1,"rate":1.01,"seekLatency":0.3,"commands":[{"setSpeed":1.01}]}}
+  ]
+}

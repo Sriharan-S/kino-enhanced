@@ -1,0 +1,19 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/not-enabled",
+  "title": "Before the clock is synced the engine stores anchors but does nothing; enabled, the next tick obeys the jump",
+  "spec": ["§14.3"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":false,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":0},
+  "player": {"position":0,"duration":null,"paused":false,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":100,"rate":1,"at":1000000,"seq":1},"expect":{"zone":"idle","drift":0,"rate":1,"seekLatency":0,"commands":[]}},
+    {"t":250,"theatre":1000250,"player":{"position":0.25},"do":"tick","dt":0.25,"expect":{"zone":"idle","drift":0,"rate":1,"seekLatency":0,"commands":[]}},
+    {"t":500,"theatre":1000500,"player":{"position":0.5},"do":"tick","dt":0.25,"expect":{"zone":"idle","drift":0,"rate":1,"seekLatency":0,"commands":[]}},
+    {"t":500,"theatre":1000500,"do":"set","set":{"enabled":true},"expect":{"zone":"idle","drift":0,"rate":1,"seekLatency":0,"commands":[]}},
+    {"t":750,"theatre":1000750,"player":{"position":0.75},"do":"tick","dt":0.25,"expect":{"zone":"seeking","drift":-100,"rate":1,"seekLatency":0.3,"commands":[{"seek":101.05}]}}
+  ]
+}

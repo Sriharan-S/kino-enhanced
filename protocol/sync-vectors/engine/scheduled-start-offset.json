@@ -1,0 +1,24 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/scheduled-start-offset",
+  "title": "With a +500 ms personal offset the wait for a start is at start + 0.5 s, and it then plays 0.5 s ahead of the timeline",
+  "spec": ["§14.6","§14.15"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":500},
+  "player": {"position":0,"duration":null,"paused":true,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000200,"seq":1},"expect":{"zone":"starting","drift":0,"rate":1,"seekLatency":0.3,"commands":[{"seek":10.5},{"schedule":200}]}},
+    {"t":200,"theatre":1000200,"do":"fire","expect":{"commands":[{"setPaused":false}]}},
+    {"t":450,"theatre":1000450,"player":{"position":10.75},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":700,"theatre":1000700,"player":{"position":11},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":950,"theatre":1000950,"player":{"position":11.25},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1200,"theatre":1001200,"player":{"position":11.5},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1450,"theatre":1001450,"player":{"position":11.75},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1700,"theatre":1001700,"player":{"position":12},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1950,"theatre":1001950,"player":{"position":12.25},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":2200,"theatre":1002200,"player":{"position":12.5},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}}
+  ]
+}

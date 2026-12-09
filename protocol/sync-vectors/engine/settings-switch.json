@@ -1,0 +1,32 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/settings-switch",
+  "title": "Switching to YouTube settings resets the rate to 1.00× and the drift window; the drift is then left alone (0.4 s)",
+  "spec": ["§14.13"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "notes": "seekLatency stays 0.3 after the switch: YouTube's initial 0.5 s is never applied (wiki Reference-Sync §20.1). This vector pins today's behaviour; fixing that changes it.",
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":0},
+  "player": {"position":9.6,"duration":null,"paused":false,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000000,"seq":1},"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":250,"theatre":1000250,"player":{"position":9.85},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":500,"theatre":1000500,"player":{"position":10.1},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":750,"theatre":1000750,"player":{"position":10.35},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1000,"theatre":1001000,"player":{"position":10.6},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1250,"theatre":1001250,"player":{"position":10.85},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1500,"theatre":1001500,"player":{"position":11.1},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-0.4,"rate":1.00125,"seekLatency":0.3,"commands":[{"setSpeed":1.00125}]}},
+    {"t":1750,"theatre":1001750,"player":{"position":11.35},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-0.4,"rate":1.0025,"seekLatency":0.3,"commands":[{"setSpeed":1.0025}]}},
+    {"t":2000,"theatre":1002000,"player":{"position":11.6},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-0.4,"rate":1.00375,"seekLatency":0.3,"commands":[{"setSpeed":1.00375}]}},
+    {"t":2250,"theatre":1002250,"player":{"position":11.85},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-0.4,"rate":1.005,"seekLatency":0.3,"commands":[{"setSpeed":1.005}]}},
+    {"t":2500,"theatre":1002500,"player":{"position":12.1},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-0.4,"rate":1.00625,"seekLatency":0.3,"commands":[{"setSpeed":1.00625}]}},
+    {"t":2500,"theatre":1002500,"do":"set","set":{"settings":"youtube"},"expect":{"zone":"correcting","drift":-0.4,"rate":1.00625,"seekLatency":0.3,"commands":[{"setSpeed":1}]}},
+    {"t":2750,"theatre":1002750,"player":{"position":12.35},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3000,"theatre":1003000,"player":{"position":12.6},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3250,"theatre":1003250,"player":{"position":12.85},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3500,"theatre":1003500,"player":{"position":13.1},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3500,"theatre":1003500,"do":"set","set":{"settings":"youtube"},"expect":{"zone":"inSync","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "clock/rejected-samples",
+  "title": "Samples with a negative RTT or one over 10 s are dropped; a commit with none fails and changes nothing",
+  "spec": ["§14.3"],
+  "kind": "clock",
+  "tolerance": 0.000001,
+  "steps": [
+    {"do":"sample","t0":100,"ts":5000,"t1":50},
+    {"do":"sample","t0":0,"ts":5000,"t1":10001},
+    {"do":"pending","expect":{"pendingRttMs":null}},
+    {"do":"commit","expect":{"ok":false,"offset":0,"rttMs":null,"isSynced":false}},
+    {"do":"sample","t0":0,"ts":5000,"t1":10000},
+    {"do":"commit","expect":{"ok":true,"offset":0,"rttMs":10000,"isSynced":true}}
+  ]
+}

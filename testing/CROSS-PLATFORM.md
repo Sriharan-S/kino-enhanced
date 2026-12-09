@@ -422,8 +422,10 @@ on its Cloudflare dashboard afterwards, is also C-1.9's pending dashboard check 
 
 ## 7. Shared sync test vectors (C-11.22)
 
-Today each engine's tests are ported by hand. Vectors are language-neutral JSON scenarios that every engine (and the
-theatre, for the anchor maths) runs in its own CI and must match exactly. They are the foundation of §6: if the engines
+Vectors are language-neutral JSON scenarios that every engine (and the theatre, for the anchor maths) runs in its own
+CI and must match exactly. **Done 2026-12-09:** 47 vectors in `protocol/sync-vectors` (its README has the format as
+built, the runner rules and how to add one), run by the web, Windows and Android test suites and, for the anchor
+files, by the kino CI's protocol job against `theatre/src/anchor.ts`. Before, each engine's tests were ported by hand. They are the foundation of §6: if the engines
 agree on the vectors, the bots measure the network and the session, not the maths.
 
 ### 7.1 Where
@@ -482,7 +484,7 @@ nothing to send).
 - Every engine runs every file: Windows as an xUnit theory over the folder, web as a Vitest `describe.each`, Android as
   a parameterised JUnit test, the theatre over the `anchor` files. A missing folder fails, as the contract tests do.
 - A vector is written by recording a closed-loop run of one engine (the tests' `SimHarness`) into this open-loop form
-  (a `tools/sync-vectors.mjs` using the web engine), then read and checked by hand. Changing a vector changes
+  (`protocol/sync-vectors/generate.mjs`, using the web engine), then read and checked by hand. Changing a vector changes
   behaviour: wiki Reference-Sync changes in the same commit.
 - First set: one vector for each case in today's hand-ported tests (green zone, hysteresis, convergence from 0.3, −1,
   3 and −3 s without overshoot, 1.5 s by rate only, far off then seek-latency learning, YouTube's band and stuck seek,
@@ -564,9 +566,11 @@ the clock commit and the status reporter.
    differently: first in C# (`OrderBy`), last in Kotlin (`sorted`), unspecified in JavaScript (`sort` with a `NaN`
    comparison). No adapter is known to report `NaN` (libmpv reports "unavailable", HTML5 `currentTime` is a number),
    but the engines should agree: proposed rule, a non-finite position counts as none (`Idle`), pinned by a vector.
+   **Fixed 2026-12-09** in all three engines (`engine/nan-position`).
 3. **A negative `dt`:** C#'s `Math.Clamp` and Kotlin's `coerceIn` throw when the lower bound is above the upper one;
-   the web's `clamp` returns the upper bound. Every session clamps `dt` to 0–1 s, so it can't happen; vectors keep `dt`
-   in that range.
+   the web's `clamp` returns the upper bound. Every session clamps `dt` to 0–1 s, so it can't happen. **Fixed
+   2026-12-09:** every engine's `tick` now clamps `dt` to 0–1 s itself, a non-finite one counting as 0
+   (`engine/dt-range`).
 4. **Unknown anchor states:** clients treat anything but `"playing"` as paused; the theatre's `expectedPosition` treats
    anything but `"paused"` as playing. Only the two values exist today.
 5. **The scheduled-start timer:** Windows `Task.Delay` on the thread pool (whole milliseconds, and Windows' timer
@@ -583,7 +587,7 @@ the clock commit and the status reporter.
    built with; and the engine is enabled even when the join's clock burst committed nothing.
 9. **The tests:** the sync test files have 29 cases (Windows; its waiting and no-file cases are in
    `MediaMatchTests.cs`), 30 (web, with the status reporter and message parsing) and 35 (Android, with the web's extra
-   cases and an engine step-cap case); the sets overlap but don't match. Vectors replace this.
+   cases and an engine step-cap case); the sets overlap but don't match. The vectors now pin the shared cases; the hand-ported tests stay.
 
 ## 8. Findings and open questions
 

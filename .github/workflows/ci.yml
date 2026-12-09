@@ -53,11 +53,16 @@ jobs:
         run: cat wrangler.log
 
   protocol:
-    name: Protocol examples are valid JSON
+    name: Protocol examples and sync vectors (valid JSON; the theatre's anchor maths)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: for f in protocol/examples/*/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: for f in protocol/examples/*/*.json protocol/sync-vectors/*/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+      # The anchor vectors against theatre/src/anchor.ts (C-11.22); the clients run every vector in their own CI.
+      - run: node protocol/sync-vectors/theatre.mjs
 
   directory:
     name: Downloads Worker (directory/worker.js) tests
@@ -78,8 +83,8 @@ jobs:
 
   # ---- Theatre deploys -----------------------------------------------------------------------------------------------
   # Each theatre is its own Cloudflare account, so Cloudflare's GitHub builds (one account) can't deploy them. This
-  # job does, after every check above passes, on a push to main that changes theatre/ or protocol/ (Markdown aside),
-  # or on a manual run.
+  # job does, after every check above passes, on a push to main that changes theatre/ or protocol/ (Markdown and the
+  # sync test vectors in protocol/sync-vectors/ aside: the theatre doesn't read them), or on a manual run.
   # The theatres are the ones in directory/public/servers.json, in its order, one at a time: the first is the canary,
   # and a failed deploy or smoke test stops the rest. Each theatre's account is in a GitHub environment named
   # theatre-<id> with two secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (theatre/README.md).
@@ -100,7 +105,7 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             echo "theatre=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -vE '\.md$' | grep -qE '^(theatre|protocol)/'; then
+          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -vE '\.md$' | grep -v '^protocol/sync-vectors/' | grep -qE '^(theatre|protocol)/'; then
             echo "theatre=true" >> "$GITHUB_OUTPUT"
           else
             echo "theatre=false" >> "$GITHUB_OUTPUT"

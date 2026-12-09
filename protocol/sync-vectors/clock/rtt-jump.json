@@ -1,0 +1,20 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "clock/rtt-jump",
+  "title": "An RTT jump is a round over 1.5 × the committed RTT and at least 20 ms more (C-11.4)",
+  "spec": ["§14.3"],
+  "kind": "clock",
+  "tolerance": 0.000001,
+  "notes": "committed null is a clock that never committed (NaN).",
+  "steps": [
+    {"do":"rttJumped","round":80,"committed":50,"expect":true},
+    {"do":"rttJumped","round":75,"committed":50,"expect":false},
+    {"do":"rttJumped","round":74,"committed":50,"expect":false},
+    {"do":"rttJumped","round":19,"committed":10,"expect":false},
+    {"do":"rttJumped","round":31,"committed":10,"expect":true},
+    {"do":"rttJumped","round":30,"committed":10,"expect":true},
+    {"do":"rttJumped","round":80,"committed":0,"expect":false},
+    {"do":"rttJumped","round":80,"committed":null,"expect":false}
+  ]
+}

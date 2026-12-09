@@ -1,0 +1,32 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/paused-player",
+  "title": "The timeline plays but the player is paused: start it (no seek within 0.25 s); after a local pause 1 s back, seek and start",
+  "spec": ["§14.11"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":0},
+  "player": {"position":10.1,"duration":null,"paused":true,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000000,"seq":1},"expect":{"zone":"starting","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[{"setPaused":false}]}},
+    {"t":250,"theatre":1000250,"player":{"position":10.35},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":500,"theatre":1000500,"player":{"position":10.6},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":750,"theatre":1000750,"player":{"position":10.85},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1000,"theatre":1001000,"player":{"position":11.1},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1250,"theatre":1001250,"player":{"position":11.35},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1500,"theatre":1001500,"player":{"position":11.6},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1750,"theatre":1001750,"player":{"position":11.85},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":2000,"theatre":1002000,"player":{"position":12.1},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":2250,"theatre":1002250,"player":{"position":11.35,"paused":true},"do":"tick","dt":0.25,"expect":{"zone":"starting","drift":-0.9,"rate":1,"seekLatency":0.3,"commands":[{"seek":12.55},{"setPaused":false}]}},
+    {"t":2500,"theatre":1002500,"player":{"position":12.6},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":2750,"theatre":1002750,"player":{"position":12.85},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3000,"theatre":1003000,"player":{"position":13.1},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3250,"theatre":1003250,"player":{"position":13.35},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3500,"theatre":1003500,"player":{"position":13.6},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3750,"theatre":1003750,"player":{"position":13.85},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0.1,"rate":1,"seekLatency":0.2,"commands":[]}},
+    {"t":4000,"theatre":1004000,"player":{"position":14.1},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0.1,"rate":1,"seekLatency":0.2,"commands":[]}},
+    {"t":4250,"theatre":1004250,"player":{"position":14.35},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0.1,"rate":1,"seekLatency":0.2,"commands":[]}}
+  ]
+}

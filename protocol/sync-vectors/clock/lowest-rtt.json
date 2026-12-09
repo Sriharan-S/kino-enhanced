@@ -1,0 +1,22 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "clock/lowest-rtt",
+  "title": "A burst of 8: the offset is the median of the 3 lowest-RTT samples, the RTT their median",
+  "spec": ["§14.3"],
+  "kind": "clock",
+  "tolerance": 0.000001,
+  "steps": [
+    {"do":"sample","t0":0,"ts":5171,"t1":193},
+    {"do":"sample","t0":100,"ts":5122,"t1":143},
+    {"do":"sample","t0":200,"ts":5221,"t1":244},
+    {"do":"sample","t0":300,"ts":5473,"t1":493},
+    {"do":"sample","t0":400,"ts":5424,"t1":446},
+    {"do":"sample","t0":500,"ts":5520,"t1":544},
+    {"do":"sample","t0":600,"ts":5770,"t1":791},
+    {"do":"sample","t0":700,"ts":5723,"t1":743},
+    {"do":"pending","expect":{"pendingRttMs":43}},
+    {"do":"commit","expect":{"ok":true,"offset":5000.5,"rttMs":43,"isSynced":true}},
+    {"do":"pending","expect":{"pendingRttMs":null}}
+  ]
+}

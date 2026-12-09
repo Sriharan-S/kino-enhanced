@@ -1,0 +1,29 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/median-outlier",
+  "title": "One reading 5 s off is outvoted by the median of 5: nothing moves",
+  "spec": ["§14.6"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":0},
+  "player": {"position":10,"duration":null,"paused":false,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000000,"seq":1},"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":250,"theatre":1000250,"player":{"position":10.25},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":500,"theatre":1000500,"player":{"position":10.5},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":750,"theatre":1000750,"player":{"position":10.75},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1000,"theatre":1001000,"player":{"position":11},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1250,"theatre":1001250,"player":{"position":11.25},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1500,"theatre":1001500,"player":{"position":11.5},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1750,"theatre":1001750,"player":{"position":11.75},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":2000,"theatre":1002000,"player":{"position":12},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":2250,"theatre":1002250,"player":{"position":17.25},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":2500,"theatre":1002500,"player":{"position":12.5},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":2750,"theatre":1002750,"player":{"position":12.75},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3000,"theatre":1003000,"player":{"position":13},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3250,"theatre":1003250,"player":{"position":13.25},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":3500,"theatre":1003500,"player":{"position":13.5},"do":"tick","dt":0.25,"expect":{"zone":"inSync","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}}
+  ]
+}

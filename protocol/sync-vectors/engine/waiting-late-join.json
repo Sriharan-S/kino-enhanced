@@ -1,0 +1,17 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/waiting-late-join",
+  "title": "Joining a timeline past the end of this 20 s copy: seek to 0.25 s before its end, pause and wait",
+  "spec": ["§14.12"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":0},
+  "player": {"position":5,"duration":20,"paused":false,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":30,"rate":1,"at":1000000,"seq":1},"expect":{"zone":"waiting","drift":-25,"rate":1,"seekLatency":0.3,"commands":[{"seek":19.75},{"setPaused":true}]}},
+    {"t":250,"theatre":1000250,"do":"tick","dt":0.25,"expect":{"zone":"waiting","drift":-10.5,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":500,"theatre":1000500,"do":"tick","dt":0.25,"expect":{"zone":"waiting","drift":-10.75,"rate":1,"seekLatency":0.3,"commands":[]}}
+  ]
+}

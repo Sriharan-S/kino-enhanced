@@ -1,0 +1,20 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/scheduled-start-superseded",
+  "title": "A pause before the scheduled start: the timer then does nothing (older anchor); its hold seek waits out the 500 ms paused-seek throttle",
+  "spec": ["§14.5"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":0},
+  "player": {"position":0,"duration":null,"paused":true,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":30,"rate":1,"at":1000300,"seq":1},"expect":{"zone":"starting","drift":0,"rate":1,"seekLatency":0.3,"commands":[{"seek":30},{"schedule":300}]}},
+    {"t":100,"theatre":1000100,"do":"tick","dt":0.1,"expect":{"zone":"starting","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":100,"theatre":1000100,"do":"anchor","anchor":{"itemId":"a","state":"paused","position":50,"rate":1,"at":1000100,"seq":2},"expect":{"zone":"paused","drift":-20,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":300,"theatre":1000300,"do":"fire","expect":{"commands":[]}},
+    {"t":550,"theatre":1000550,"do":"tick","dt":0.25,"expect":{"zone":"paused","drift":-20,"rate":1,"seekLatency":0.3,"commands":[{"seek":50}]}},
+    {"t":800,"theatre":1000800,"do":"tick","dt":0.25,"expect":{"zone":"paused","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}}
+  ]
+}

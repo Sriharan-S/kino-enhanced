@@ -1,0 +1,23 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/late-start-correction",
+  "title": "A scheduled start, then a 0.4 s lag eased back by rate after settling",
+  "spec": ["§14.5","§14.6","§14.7","§14.8"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":true,"loadedItemId":"a","personalOffsetMs":0},
+  "player": {"position":0,"duration":600,"paused":true,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000200,"seq":5},"expect":{"zone":"starting","drift":0,"rate":1,"seekLatency":0.3,"commands":[{"seek":10},{"schedule":200}]}},
+    {"t":200,"theatre":1000200,"do":"fire","expect":{"commands":[{"setPaused":false}]}},
+    {"t":450,"theatre":1000450,"player":{"position":9.85},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":700,"theatre":1000700,"player":{"position":10.1},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":950,"theatre":1000950,"player":{"position":10.35},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1200,"theatre":1001200,"player":{"position":10.6},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1450,"theatre":1001450,"player":{"position":10.85},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.4,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1700,"theatre":1001700,"player":{"position":11.1},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-0.4,"rate":1.00125,"seekLatency":0.3,"commands":[{"setSpeed":1.00125}]}},
+    {"t":1950,"theatre":1001950,"player":{"position":11.35},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-0.4,"rate":1.0025,"seekLatency":0.3,"commands":[{"setSpeed":1.0025}]}}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "clock/blend-or-replace",
+  "title": "The first commit replaces; a change of 100 ms or less blends 0.8·old + 0.2·new; more than 100 ms replaces",
+  "spec": ["§14.3"],
+  "kind": "clock",
+  "tolerance": 0.000001,
+  "steps": [
+    {"do":"commit","expect":{"ok":false,"offset":0,"rttMs":null,"isSynced":false}},
+    {"do":"sample","t0":0,"ts":1000,"t1":0},
+    {"do":"commit","expect":{"ok":true,"offset":1000,"rttMs":0,"isSynced":true}},
+    {"do":"sample","t0":0,"ts":1050,"t1":0},
+    {"do":"commit","expect":{"ok":true,"offset":1010,"rttMs":0,"isSynced":true}},
+    {"do":"sample","t0":0,"ts":1105,"t1":0},
+    {"do":"commit","expect":{"ok":true,"offset":1029,"rttMs":0,"isSynced":true}},
+    {"do":"sample","t0":0,"ts":1300,"t1":0},
+    {"do":"commit","expect":{"ok":true,"offset":1300,"rttMs":0,"isSynced":true}}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "anchor/theatre",
+  "title": "The theatre's anchor changes: the start lead's clamps, play, pause, seek and load",
+  "spec": ["§14.4","§14.5"],
+  "kind": "anchor",
+  "tolerance": 0.000001,
+  "notes": "Only the theatre runs the steps other than expectedAt (protocol/sync-vectors/theatre.mjs).",
+  "steps": [
+    {"do":"startLead","maxRttMs":0,"expect":200},
+    {"do":"startLead","maxRttMs":100,"expect":200},
+    {"do":"startLead","maxRttMs":200,"expect":250},
+    {"do":"startLead","maxRttMs":500,"expect":400},
+    {"do":"startLead","maxRttMs":1300,"expect":800},
+    {"do":"startLead","maxRttMs":1400,"expect":800},
+    {"do":"startLead","maxRttMs":5000,"expect":800},
+    {"do":"play","anchor":{"itemId":"a","state":"paused","position":42,"rate":1,"at":900,"seq":1},"now":1000,"lead":250,"expect":{"itemId":"a","state":"playing","position":42,"rate":1,"at":1250,"seq":2}},
+    {"do":"play","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1},"now":2000,"lead":250,"expect":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1}},
+    {"do":"pause","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1},"now":3500,"expect":{"itemId":"a","state":"paused","position":12.5,"rate":1,"at":3500,"seq":2}},
+    {"do":"pause","anchor":{"itemId":"a","state":"paused","position":10,"rate":1,"at":1000,"seq":1},"now":3500,"expect":{"itemId":"a","state":"paused","position":10,"rate":1,"at":1000,"seq":1}},
+    {"do":"seek","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1},"to":120,"now":4000,"lead":300,"expect":{"itemId":"a","state":"playing","position":120,"rate":1,"at":4300,"seq":2}},
+    {"do":"seek","anchor":{"itemId":"a","state":"paused","position":10,"rate":1,"at":1000,"seq":1},"to":120,"now":4000,"lead":300,"expect":{"itemId":"a","state":"paused","position":120,"rate":1,"at":4000,"seq":2}},
+    {"do":"load","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1},"itemId":"b","now":5000,"expect":{"itemId":"b","state":"paused","position":0,"rate":1,"at":5000,"seq":2}}
+  ]
+}

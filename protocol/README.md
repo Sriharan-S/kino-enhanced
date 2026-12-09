@@ -26,6 +26,8 @@ Product behaviour is described in the [wiki](https://github.com/Sriharan-S/kino-
   validator and checks that it understands every field, checks every server example against the theatre's message types
   (exactly those fields, no others), checks every message the theatre really sends in a test session the same way, and
   fails if an example is missing or the folder can't be found. Clients parse the server examples with their own parsers.
+- **Sync test vectors:** [`sync-vectors/`](sync-vectors) holds language-neutral scenarios for the sync engine,
+  clock, status reporter and anchor maths (C-11.22) that every client and the theatre replay in CI (its README).
 
 ## 1. Conventions
 

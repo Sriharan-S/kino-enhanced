@@ -1,0 +1,24 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/nan-position",
+  "title": "A player reporting NaN as its position counts as no position: idle, no command, even with the item gate",
+  "spec": ["§14"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "notes": "Decided 2026-12-09 (C-11.22): a non-finite position is the same as none. Before, the engines differed.",
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":true,"loadedItemId":"a","personalOffsetMs":0},
+  "player": {"position":"NaN","duration":null,"paused":false,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000000,"seq":1},"expect":{"zone":"idle","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":250,"theatre":1000250,"do":"tick","dt":0.25,"expect":{"zone":"idle","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":500,"theatre":1000500,"do":"tick","dt":0.25,"expect":{"zone":"idle","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":500,"theatre":1000500,"do":"set","set":{"loadedItemId":"b"},"expect":{"zone":"idle","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":750,"theatre":1000750,"do":"tick","dt":0.25,"expect":{"zone":"noFile","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":750,"theatre":1000750,"do":"set","set":{"loadedItemId":"a"},"expect":{"zone":"noFile","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1000,"theatre":1001000,"player":{"position":10.75},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.25,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1250,"theatre":1001250,"player":{"position":11},"do":"tick","dt":0.25,"expect":{"zone":"settling","drift":-0.25,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1500,"theatre":1001500,"player":{"position":11.25},"do":"tick","dt":0.25,"expect":{"zone":"correcting","drift":-0.25,"rate":1.00125,"seekLatency":0.3,"commands":[{"setSpeed":1.00125}]}}
+  ]
+}

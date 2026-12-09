@@ -1,0 +1,15 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/seek-clamped-at-zero",
+  "title": "A −2000 ms offset before a start at 1 s would seek to −1 s: seeks never go below 0",
+  "spec": ["§14.15"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":-2000},
+  "player": {"position":5,"duration":null,"paused":true,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"playing","position":1,"rate":1,"at":1000200,"seq":1},"expect":{"zone":"starting","drift":0,"rate":1,"seekLatency":0.3,"commands":[{"seek":0},{"schedule":200}]}}
+  ]
+}

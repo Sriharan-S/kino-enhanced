@@ -1,0 +1,18 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "anchor/expected-at",
+  "title": "Expected position: the anchor's position until its start, then position + rate × elapsed",
+  "spec": ["§14.4"],
+  "kind": "anchor",
+  "tolerance": 0.000001,
+  "steps": [
+    {"do":"expectedAt","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1},"now":500,"expect":10},
+    {"do":"expectedAt","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1},"now":1000,"expect":10},
+    {"do":"expectedAt","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1},"now":1001,"expect":10.001},
+    {"do":"expectedAt","anchor":{"itemId":"a","state":"playing","position":10,"rate":1,"at":1000,"seq":1},"now":3000,"expect":12},
+    {"do":"expectedAt","anchor":{"itemId":"a","state":"playing","position":10,"rate":0.5,"at":1000,"seq":1},"now":3000,"expect":11},
+    {"do":"expectedAt","anchor":{"itemId":"a","state":"paused","position":10,"rate":1,"at":1000,"seq":1},"now":9000,"expect":10},
+    {"do":"expectedAt","anchor":{"itemId":"a","state":"playing","position":754.2,"rate":1,"at":1733000000000,"seq":1},"now":1733000123456,"expect":877.656}
+  ]
+}

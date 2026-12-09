@@ -1,0 +1,16 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "clock/rtt-ties",
+  "title": "Equal RTTs keep their arrival order (a stable sort): the first 3 of 4 are the best",
+  "spec": ["§14.3"],
+  "kind": "clock",
+  "tolerance": 0.000001,
+  "steps": [
+    {"do":"sample","t0":0,"ts":1000,"t1":20},
+    {"do":"sample","t0":0,"ts":1010,"t1":20},
+    {"do":"sample","t0":0,"ts":1020,"t1":20},
+    {"do":"sample","t0":0,"ts":1030,"t1":20},
+    {"do":"commit","expect":{"ok":true,"offset":1000,"rttMs":20,"isSynced":true}}
+  ]
+}

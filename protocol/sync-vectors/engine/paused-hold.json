@@ -1,0 +1,21 @@
+{
+  "format": "kino-sync-vector",
+  "version": 1,
+  "id": "engine/paused-hold",
+  "title": "A paused anchor: pause and seek exactly to it; later exact seeks only past 0.05 s and at most every 500 ms",
+  "spec": ["§14.7"],
+  "kind": "engine",
+  "tolerance": 0.000001,
+  "settings": "default",
+  "engine": {"enabled":true,"requireLoadedItem":false,"loadedItemId":null,"personalOffsetMs":0},
+  "player": {"position":12,"duration":null,"paused":false,"buffering":false},
+  "steps": [
+    {"t":0,"theatre":1000000,"do":"anchor","anchor":{"itemId":"a","state":"paused","position":42.5,"rate":1,"at":1000000,"seq":1},"expect":{"zone":"paused","drift":-30.5,"rate":1,"seekLatency":0.3,"commands":[{"setPaused":true},{"seek":42.5}]}},
+    {"t":250,"theatre":1000250,"do":"tick","dt":0.25,"expect":{"zone":"paused","drift":0,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":500,"theatre":1000500,"player":{"position":42.54},"do":"tick","dt":0.25,"expect":{"zone":"paused","drift":0.04,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":750,"theatre":1000750,"player":{"position":42.6},"do":"tick","dt":0.25,"expect":{"zone":"paused","drift":0.1,"rate":1,"seekLatency":0.3,"commands":[{"seek":42.5}]}},
+    {"t":1000,"theatre":1001000,"player":{"position":42.7},"do":"tick","dt":0.25,"expect":{"zone":"paused","drift":0.2,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1250,"theatre":1001250,"do":"tick","dt":0.25,"expect":{"zone":"paused","drift":0.2,"rate":1,"seekLatency":0.3,"commands":[]}},
+    {"t":1500,"theatre":1001500,"do":"tick","dt":0.25,"expect":{"zone":"paused","drift":0.2,"rate":1,"seekLatency":0.3,"commands":[{"seek":42.5}]}}
+  ]
+}
