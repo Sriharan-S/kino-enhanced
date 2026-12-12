@@ -253,12 +253,20 @@ function num(v: unknown, field: string, min = -Infinity, max = Infinity): number
 }
 
 export function cleanName(v: unknown, field: string, max: number): string {
-  // Collapse whitespace and strip control characters.
-  const s = str(v, field, max * 4)
+  // Collapse whitespace and strip control characters. The raw text may be up to four times the limit
+  // before cleaning (runs of spaces and control characters shrink), but every refusal names the real
+  // limit, so a person never sees the internal allowance.
+  const refuse = (): never => {
+    throw new ProtocolError("bad_request", `${field} must be 1-${max} characters`);
+  };
+  if (typeof v !== "string") return refuse();
+  const raw = v.trim();
+  if (raw.length < 1 || raw.length > max * 4) return refuse();
+  const s = raw
     .replace(/[\u0000-\u001f\u007f]/g, "")
     .replace(/\s+/g, " ")
     .trim();
-  if (s.length < 1 || s.length > max) throw new ProtocolError("bad_request", `${field} must be 1-${max} characters`);
+  if (s.length < 1 || s.length > max) return refuse();
   return s;
 }
 

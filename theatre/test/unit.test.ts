@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as A from "../src/anchor";
 import { hashPassword, normaliseCode, screenCode, verifyPassword } from "../src/crypto";
-import { parseClientMessage, ProtocolError } from "../src/protocol";
+import { cleanName, parseClientMessage, ProtocolError } from "../src/protocol";
 
 describe("anchor", () => {
   const base = A.initialAnchor(1_000);
@@ -87,6 +87,33 @@ describe("protocol", () => {
       JSON.stringify({ type: "hello", data: { protocol: 1, token: "x".repeat(32), name: "  Al\u0007ice   B ", device: "web" } }),
     );
     expect(m.type === "hello" && m.data.name).toBe("Alice B");
+  });
+
+  it("every name refusal states the real limit, and accepts what it accepted before", () => {
+    const load = (name: unknown) => JSON.stringify({ type: "load", data: { kind: "url", name, url: "https://example.com/a.mp4" } });
+    const refusal = (raw: string): string => {
+      try {
+        parseClientMessage(raw);
+      } catch (e) {
+        return (e as Error).message;
+      }
+      return "accepted";
+    };
+    for (const bad of ["", "   ", 5, null, "\u0007\u0007", "x".repeat(261), "x".repeat(1041)]) {
+      expect(refusal(load(bad))).toBe("name must be 1-260 characters");
+    }
+    expect(refusal(load("x".repeat(260)))).toBe("accepted");
+    // Runs of spaces shrink before the limit is applied, as before (raw text up to four times the limit).
+    expect(refusal(load("a" + " ".repeat(900) + "b"))).toBe("accepted");
+    const hello = (name: unknown) => JSON.stringify({ type: "hello", data: { protocol: 1, token: "x".repeat(32), name, device: "web" } });
+    expect(refusal(hello(""))).toBe("name must be 1-32 characters");
+    expect(refusal(hello("y".repeat(33)))).toBe("name must be 1-32 characters");
+    expect(refusal(JSON.stringify({ type: "name.set", data: { name: 7 } }))).toBe("name must be 1-32 characters");
+    expect(refusal(JSON.stringify({ type: "roles.create", data: { name: "" } }))).toBe("name must be 1-32 characters");
+    // Screen names (HTTP create) use the same cleaner.
+    expect(() => cleanName("", "name", 64)).toThrow("name must be 1-64 characters");
+    expect(() => cleanName(undefined, "name", 64)).toThrow("name must be 1-64 characters");
+    expect(cleanName("  Movie   night ", "name", 64)).toBe("Movie night");
   });
 });
 
