@@ -385,6 +385,13 @@ assert.equal((await eve.next("error")).code, "bad_request");
 eve.send("react", { emoji: "🎉" });
 assert.equal((await host2.next("react")).emoji, "🎉");
 step("GIFs only from GIF services; reactions are broadcast");
+if ((info.body.features ?? []).includes("react.emoji")) {
+  eve.send("react", { emoji: "👨‍👩‍👧" });
+  assert.equal((await host2.next("react")).emoji, "👨‍👩‍👧");
+  eve.send("react", { emoji: "lol" });
+  assert.equal((await eve.next("error")).code, "bad_request");
+  step("react.emoji: any single emoji is broadcast; text is refused");
+}
 
 const [frank, frankWelcome] = await join(recoded.code, screenId, randomBytes(32), "Frank");
 const history = frankWelcome.chat.map((m) => m.text);

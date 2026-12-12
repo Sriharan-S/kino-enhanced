@@ -11,7 +11,7 @@ export const MIN_CLIENT_PROTOCOL = 1;
  * Additive features this theatre supports, in `/info` and `welcome`. A client uses a feature only when it is listed, so
  * new clients still work with older theatres and the protocol version (and old clients) stay as they are.
  */
-export const FEATURES = ["name.set", "lobby.nowPlaying", "invite.permission"] as const;
+export const FEATURES = ["name.set", "lobby.nowPlaying", "invite.permission", "react.emoji"] as const;
 
 export const LIMITS = {
   displayName: 32,
@@ -415,7 +415,7 @@ export function parseClientMessage(raw: string | ArrayBuffer): ClientMessage {
       if (typeof d.id !== "string" || !/^s[0-9]{1,9}$/.test(d.id)) throw new ProtocolError("bad_request", "id must be a subtitle id");
       return { type: "subs.unshare", data: { id: d.id } };
     case "react":
-      if (!isReaction(d.emoji)) throw new ProtocolError("bad_request", "unsupported reaction");
+      if (!isReaction(d.emoji)) throw new ProtocolError("bad_request", "a reaction must be one emoji");
       return { type: "react", data: { emoji: d.emoji } };
     case "skip":
       if (d.direction !== "next" && d.direction !== "previous")

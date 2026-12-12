@@ -8,8 +8,22 @@ export const CHAT_RATE = { count: 5, windowMs: 5_000 } as const;
 /** Reactions are cheap and never stored, but still limited. */
 export const REACT_RATE = { count: 10, windowMs: 5_000 } as const;
 
+/** The legacy reaction set: always valid, and the quick bar's fallback (§18.3). */
 export const REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🔥", "👏", "🎉"] as const;
-export type Reaction = (typeof REACTIONS)[number];
+/** A reaction is one emoji (feature `react.emoji`) of at most this many UTF-16 code units. */
+export const REACTION_MAX_UNITS = 32;
+/** Any single emoji since `react.emoji` (2026-12-12); see isReaction. */
+export type Reaction = string;
+
+/**
+ * One emoji, never text. A "piece" is an Extended_Pictographic code point with an optional emoji presentation selector
+ * (U+FE0F), skin tone (U+1F3FB-1F3FF) or tag sequence (subdivision flags such as England's, ending in U+E007F); pieces
+ * may be joined by ZWJ (U+200D) into one sequence (a family, the rainbow flag). Also a flag (two regional indicators) or
+ * a keycap (# * 0-9, optional U+FE0F, then U+20E3). Letters, digits alone, whitespace, control characters and two emoji
+ * side by side are refused. Emoji added to Unicode later mostly sit in reserved pictographic code points, so they pass.
+ */
+const PIECE = String.raw`\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier}|[\u{E0020}-\u{E007E}]+\u{E007F})?`;
+const EMOJI = new RegExp(String.raw`^(?:${PIECE}(?:‍${PIECE})*|\p{Regional_Indicator}{2}|[#*0-9]️?⃣)$`, "u");
 
 /** GIF URLs are only accepted from these hosts (the client searches the provider; only the URL is sent). */
 export const GIF_HOSTS = [/^media[0-9]?\.giphy\.com$/, /^i\.giphy\.com$/, /^media\.tenor\.com$/, /^c\.tenor\.com$/, /^static\.klipy\.com$/];
@@ -54,8 +68,10 @@ export function isAllowedGifUrl(url: string): boolean {
   return u.protocol === "https:" && !u.username && !u.password && !u.port && GIF_HOSTS.some((h) => h.test(u.hostname));
 }
 
+/** One of the legacy eight, or any single emoji of at most REACTION_MAX_UNITS UTF-16 code units. */
 export function isReaction(v: unknown): v is Reaction {
-  return REACTIONS.includes(v as Reaction);
+  if (typeof v !== "string" || v.length < 1 || v.length > REACTION_MAX_UNITS) return false;
+  return (REACTIONS as readonly string[]).includes(v) || EMOJI.test(v);
 }
 
 /** Sliding-window rate limit. Returns the updated timestamps, or null if this one is over the limit. */

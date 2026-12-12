@@ -15,6 +15,7 @@ Product behaviour is described in the [wiki](https://github.com/Sriharan-S/kino-
   | `name.set` | 2026-12-09 | The `name.set` message: change your display name while in a screen. |
   | `lobby.nowPlaying` | 2026-12-09 | The `showNowPlaying` screen setting, and `nowPlaying` in `/lobby`. |
   | `invite.permission` | 2026-12-09 | Screen info is per viewer: only `screen.invite` holders get the current code (§4.5). |
+| `react.emoji` | 2026-12-12 | `react` takes any single emoji, not just the legacy eight (§4.1). Clients offer an emoji picker only when this is listed. |
 
   A theatre that doesn't send `features` (before 2026-12-09) has none of them.
 - **Compatibility:**
@@ -133,7 +134,7 @@ Envelope: `{ "type": "<type>", "data": { ... } }`. Messages are limited to 16 Ki
 | `chat.send` | `{ text }` | `chat.send`, not muted | 1–500 characters (newlines kept, control characters dropped). 5 messages per 5 s, shared with GIFs. |
 | `chat.gif` | `{ url, width?, height?, title? }` | `chat.gif`, not muted | `https` URL from an allow-listed GIF service (GIPHY, Tenor, KLIPY media hosts). The client searches the provider itself. |
 | `subs.unshare` | `{ id }` | the sharer, or `subtitles.share` and ranked above them | Removes a shared subtitle file. |
-| `react` | `{ emoji }` | `chat.react`, not muted | One of 👍 ❤️ 😂 😮 😢 🔥 👏 🎉. Broadcast, never stored. 10 per 5 s. |
+| `react` | `{ emoji }` | `chat.react`, not muted | One emoji (feature `react.emoji`; before it, only the legacy 👍 ❤️ 😂 😮 😢 🔥 👏 🎉, which stay valid). At most 32 UTF-16 code units, and exactly one of: Extended_Pictographic pieces, each with an optional U+FE0F, skin tone (U+1F3FB–1F3FF) or tag sequence ending U+E007F, joined by U+200D; a flag (two regional indicators); a keycap (`#`, `*` or 0–9, optional U+FE0F, U+20E3). Text, digits alone, whitespace and two emoji side by side are refused (`bad_request`, "a reaction must be one emoji"). Broadcast to everyone, never stored. 10 per 5 s. |
 
 **Permissions** are checked by the theatre on every message (wiki docs §8). You can't grant permissions you don't have yourself,
 and you can only act on roles and viewers ranked strictly **below** you: host 1000, co-host and acting host 900, custom roles
@@ -149,7 +150,7 @@ and you can only act on roles and viewers ranked strictly **below** you: host 10
 | `item` | `Item \| null` | Current item changed |
 | `playlist` | `Item[]` | Items added, removed or reordered |
 | `chat` | `ChatMessage` | A text, GIF or system message. The last 100 are kept and sent to late joiners in `welcome.chat`. |
-| `react` | `{ from, name, emoji }` | Someone reacted |
+| `react` | `{ from, name, emoji }` | Someone reacted. `emoji` may be any emoji (`react.emoji`): show it as text, never look it up in a fixed list. |
 | `subs` | `SubMeta[]` | Subtitles were shared or removed |
 | `hold` | `string[] \| null` | Names the screen is waiting for under `bufferingPolicy: "wait"`, or `null` when it isn't waiting |
 | `ready` | `ReadyCheck \| null` | A ready check started, got an answer, or finished (`done`) |

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as C from "../src/chat";
-import { ProtocolError } from "../src/protocol";
+import { parseClientMessage, ProtocolError } from "../src/protocol";
 
 describe("chat text", () => {
   it("trims, keeps newlines, strips control characters, collapses blank lines", () => {
@@ -46,8 +46,64 @@ describe("rate limit and history", () => {
     expect(h.at(-1)!.id).toBe(105);
   });
 
-  it("only knows the fixed reaction set", () => {
-    expect(C.isReaction("👍")).toBe(true);
-    expect(C.isReaction("💩")).toBe(false);
+  it("accepts the legacy eight and any single emoji (react.emoji)", () => {
+    for (const e of C.REACTIONS) expect(C.isReaction(e), e).toBe(true);
+    const valid = [
+      "👍",
+      "❤️",
+      "❤", // text-default heart without U+FE0F
+      "🦄",
+      "💩",
+      "👍🏽", // skin tone
+      "👨‍👩‍👧", // ZWJ family
+      "🏳️‍🌈", // ZWJ with a presentation selector
+      "🧑🏽‍🤝‍🧑🏿", // ZWJ with skin tones
+      "❤️‍🔥",
+      "🇮🇳", // flag
+      "🏴󠁧󠁢󠁥󠁮󠁧󠁿", // tag sequence (England)
+      "1️⃣", // keycap
+      "#⃣", // keycap without U+FE0F
+      "©️",
+    ];
+    for (const e of valid) expect(C.isReaction(e), e).toBe(true);
+  });
+
+  it("refuses text, digits, whitespace, several emoji and long strings", () => {
+    const invalid: unknown[] = [
+      "",
+      "a",
+      "1",
+      "#",
+      " ",
+      "\n",
+      " 👍",
+      "👍 ",
+      "👍👍",
+      "🇮🇳🇮🇳",
+      "🇮", // one regional indicator
+      "hi 👍",
+      "👍a",
+      "\u0007",
+      "👍\u0000",
+      "\u200D",
+      "👍\u200D", // dangling joiner
+      "\u200D👍",
+      "\uFE0F",
+      "🏽", // skin tone alone
+      "\uD83D", // lone surrogate
+      "👍".repeat(17),
+      Array(12).fill("👨").join("\u200D"), // a joined chain of 35 code units
+      null,
+      undefined,
+      1,
+      ["👍"],
+    ];
+    for (const e of invalid) expect(C.isReaction(e), JSON.stringify(e)).toBe(false);
+    expect(C.REACTION_MAX_UNITS).toBe(32);
+  });
+
+  it("the react message takes any single emoji and refuses the rest with a plain message", () => {
+    expect(parseClientMessage(JSON.stringify({ type: "react", data: { emoji: "🦄" } }))).toEqual({ type: "react", data: { emoji: "🦄" } });
+    expect(() => parseClientMessage(JSON.stringify({ type: "react", data: { emoji: "lol" } }))).toThrow("a reaction must be one emoji");
   });
 });
