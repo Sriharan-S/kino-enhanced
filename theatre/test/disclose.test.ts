@@ -17,6 +17,7 @@ const screen: Disclosable = {
   autoAdvance: true,
   bufferingPolicy: "keep",
   showNowPlaying: false,
+  youtubeQuality: 1080,
 };
 const item = { id: "i1", kind: "local" as const, name: "EP 01.mkv", duration: 1420 };
 
@@ -45,6 +46,7 @@ describe("invite code per viewer (C-6.11)", () => {
       autoAdvance: true,
       bufferingPolicy: "keep",
       showNowPlaying: false,
+      youtubeQuality: 1080,
     });
   });
 
@@ -124,7 +126,14 @@ describe("display name changes (C-3.2)", () => {
 
 describe("feature signal", () => {
   it("lists the additive features; the protocol version stays 1", () => {
-    expect([...FEATURES]).toEqual(["name.set", "lobby.nowPlaying", "invite.permission", "react.emoji"]);
+    expect([...FEATURES]).toEqual([
+      "name.set",
+      "lobby.nowPlaying",
+      "invite.permission",
+      "react.emoji",
+      "tracks.control",
+      "youtube.quality",
+    ]);
     const welcome = JSON.parse(readFileSync(join(__dirname, "..", "..", "protocol", "examples", "server", "welcome.json"), "utf8"));
     expect(welcome.data.features).toEqual([...FEATURES]);
   });

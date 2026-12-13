@@ -49,6 +49,7 @@ const CLIENT_TYPES: Record<ClientMessage["type"], true> = {
   status: true,
   "item.ended": true,
   "item.duration": true,
+  "item.tracks": true,
   "hold.release": true,
   "ready.start": true,
   "ready.answer": true,
@@ -124,6 +125,12 @@ describe("what the theatre really sends", () => {
         { kind: "youtube", name: "Clip", duration: 212, url: "https://youtu.be/aqz-KE-bpKQ" },
       ],
     });
+    await host.send("item.tracks", {
+      id: "i1",
+      audio: { default: { index: 2, lang: "jpn", title: "Japanese", codec: "aac", channels: 2 }, allowed: null },
+      subtitle: { default: { index: 1, lang: "eng", title: "Full", codec: "subrip", forced: false }, allowed: [{ index: 1 }, "off"] },
+    });
+    await host.send("settings.update", { youtubeQuality: 720 });
     await host.send("play");
     await ann.send("status", { value: "buffering" }); // "wait for everyone": the screen holds for Ann
     await host.send("hold.release");

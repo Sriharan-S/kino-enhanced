@@ -166,7 +166,7 @@ let tokens = 0;
 export class TestScreen {
   readonly ctx = new FakeCtx();
   readonly lobby = new FakeLobby();
-  readonly obj: ScreenDO;
+  obj: ScreenDO;
   /** Every message type sent by the client sockets, for the budget. */
   readonly received: Record<string, number> = {};
   connections = 0;
@@ -174,8 +174,18 @@ export class TestScreen {
   alarms = 0;
 
   private constructor(readonly init: ScreenInit) {
+    this.obj = this.newObject();
+  }
+
+  private newObject(): ScreenDO {
     const env = { LOBBY: { idFromName: () => "lobby", get: () => this.lobby } };
-    this.obj = new ScreenDO(this.ctx as unknown as DurableObjectState, env as unknown as Env);
+    return new ScreenDO(this.ctx as unknown as DurableObjectState, env as unknown as Env);
+  }
+
+  /** The runtime evicts the object (a deploy, or idle) and makes a new one from storage; sockets stay connected. */
+  async reload(): Promise<void> {
+    this.obj = this.newObject();
+    await this.ctx.ready;
   }
 
   get code(): string {

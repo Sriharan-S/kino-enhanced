@@ -619,6 +619,60 @@ if (!(info.body.features ?? []).includes("invite.permission")) {
   for (const c of [ih, iv2, late]) c.close();
 }
 
+// ================================ Tracks for everyone, YouTube quality =================================
+
+const features = info.body.features ?? [];
+if (!features.includes("tracks.control")) {
+  console.log("\n(theatre without tracks.control: skipping those checks)");
+} else {
+  // --- docs §13.8: a default and a lock per item, set by tracks.control holders, sent to everyone with a new rev
+  const tr = await http("POST", "/screens", { name: "Tracks test", visibility: "public" });
+  const [th] = await join(tr.body.code, tr.body.screenId, randomBytes(32), "Host", { claim: tr.body.claim });
+  const [tv, tvw] = await join(tr.body.code, tr.body.screenId, randomBytes(32), "Tess");
+  th.send("playlist.add", { items: [{ kind: "local", name: "EP 01.mkv", duration: 1420 }] });
+  const ep = (await tv.next("playlist", (l) => l.length === 1))[0];
+  await tv.next("item", (it) => it?.id === ep.id);
+  const jpn = { index: 2, lang: "jpn", title: "Japanese", codec: "aac", channels: 2 };
+  tv.send("item.tracks", { id: ep.id, audio: { default: jpn } });
+  assert.equal((await tv.next("error")).message, "you don't have permission: tracks.control");
+  th.send("item.tracks", { id: ep.id, audio: { default: jpn }, subtitle: { default: "off", allowed: ["off", { index: 1, lang: "en" }] } });
+  const set = (await tv.next("playlist", (l) => l[0].tracks)).at(0).tracks;
+  assert.deepEqual(set.audio.default, jpn);
+  assert.deepEqual(set.subtitle.allowed, ["off", { index: 1, lang: "en" }]);
+  assert.equal(set.audio.by, "Host");
+  assert.equal((await tv.next("item", (it) => it?.tracks)).tracks.audio.rev, set.audio.rev, "the current item carries them too");
+  await tv.next("chat", (m) => m.kind === "system" && m.text === "Host changed the audio track and subtitles for EP 01.mkv");
+  th.send("item.tracks", { id: ep.id, audio: { default: jpn } }); // a re-send: everyone back on the default
+  const again = (await tv.next("playlist", (l) => l[0].tracks?.audio?.rev > set.audio.rev))[0].tracks;
+  assert.ok(again.subtitle.rev < again.audio.rev, "only the part sent gets a new rev");
+  th.send("item.tracks", { id: ep.id, audio: { default: { index: 3 }, allowed: [{ index: 1 }] } });
+  assert.equal((await th.next("error")).message, "audio.default must be one of the allowed tracks");
+  th.send("item.tracks", { id: ep.id, audio: null, subtitle: null });
+  await tv.next("playlist", (l) => !("tracks" in l[0]));
+  const [late] = await join(tr.body.code, tr.body.screenId, randomBytes(32), "Late");
+  th.send("item.tracks", { id: ep.id, subtitle: { default: { index: 1, lang: "en" } } });
+  await late.next("playlist", (l) => l[0].tracks?.subtitle);
+  step("tracks for everyone: only tracks.control holders set them; sent with the playlist and item, a new rev each time");
+
+  // --- docs §15.6: the screen's YouTube quality
+  if (features.includes("youtube.quality")) {
+    const [, lw] = await join(tr.body.code, tr.body.screenId, randomBytes(32), "Lee");
+    assert.equal(lw.screen.youtubeQuality, 1080, "1080 by default");
+    tv.send("settings.update", { youtubeQuality: 480 });
+    assert.equal((await tv.next("error")).code, "forbidden");
+    th.send("settings.update", { youtubeQuality: 1000 });
+    assert.match((await th.next("error")).message, /^youtubeQuality must be auto or one of/);
+    th.send("settings.update", { youtubeQuality: 720 });
+    assert.equal((await tv.next("screen", (sc) => sc.youtubeQuality === 720)).youtubeQuality, 720);
+    th.send("settings.update", { youtubeQuality: "auto" });
+    await tv.next("screen", (sc) => sc.youtubeQuality === "auto");
+    step("YouTube quality: 1080 by default; set with screen.settings (144-4320 or auto) and sent to everyone");
+  }
+  void tvw;
+  th.send("screen.close");
+  for (const c of [th, tv, late]) c.close();
+}
+
 // --- (optional, ~65 s) reconnect grace expires on the alarm
 if (process.argv.includes("--slow")) {
   const g = await http("POST", "/screens", { name: "Grace test", visibility: "public" });

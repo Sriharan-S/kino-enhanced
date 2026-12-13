@@ -4,6 +4,7 @@ import type { ChatMessage, Gif, Reaction } from "./chat";
 import { cleanText, isAllowedGifUrl, isReaction } from "./chat";
 import { isPermission, type Permission, type Role } from "./rbac";
 import type { SubMeta } from "./subs";
+import { type ItemTracks, parseTracksUpdate, type TracksUpdate } from "./tracks";
 
 export const PROTOCOL_VERSION = 1;
 export const MIN_CLIENT_PROTOCOL = 1;
@@ -11,7 +12,7 @@ export const MIN_CLIENT_PROTOCOL = 1;
  * Additive features this theatre supports, in `/info` and `welcome`. A client uses a feature only when it is listed, so
  * new clients still work with older theatres and the protocol version (and old clients) stay as they are.
  */
-export const FEATURES = ["name.set", "lobby.nowPlaying", "invite.permission", "react.emoji"] as const;
+export const FEATURES = ["name.set", "lobby.nowPlaying", "invite.permission", "react.emoji", "tracks.control", "youtube.quality"] as const;
 
 export const LIMITS = {
   displayName: 32,
@@ -48,6 +49,8 @@ export interface Item {
   /** Seconds; null if unknown. Used for the mismatch check. */
   duration: number | null;
   url?: string;
+  /** Tracks chosen for everyone (feature `tracks.control`, docs §13.8); absent while nothing is set. */
+  tracks?: ItemTracks;
 }
 
 export interface ViewerInfo {
@@ -78,6 +81,10 @@ export interface ViewerInfo {
 export type ViewerStatus = "sync" | "catching" | "buffering" | "mismatch" | "waiting" | "nofile";
 export const VIEWER_STATUSES: readonly ViewerStatus[] = ["sync", "catching", "buffering", "mismatch", "waiting", "nofile"];
 export type BufferingPolicy = "keep" | "wait";
+/** Highest picture height for YouTube items on clients that play YouTube natively (feature `youtube.quality`, docs §15.6). */
+export const YOUTUBE_QUALITIES = [144, 240, 360, 480, 720, 1080, 1440, 2160, 4320, "auto"] as const;
+export type YouTubeQuality = (typeof YOUTUBE_QUALITIES)[number];
+export const DEFAULT_YOUTUBE_QUALITY: YouTubeQuality = 1080;
 
 /** A ready check (§14.14). Answers are by viewer id. */
 export interface ReadyCheck {
@@ -101,6 +108,8 @@ export interface ScreenInfo {
   bufferingPolicy: BufferingPolicy;
   /** Show the current item's title in the lobby listing (public screens only). Off by default. */
   showNowPlaying: boolean;
+  /** Highest picture height for natively played YouTube items; default 1080 (feature `youtube.quality`). */
+  youtubeQuality: YouTubeQuality;
 }
 
 /** A playlist item before the theatre assigns its id. Local files share only name and duration (§13.2). */
@@ -159,6 +168,7 @@ export type ClientMessage =
         autoAdvance?: boolean;
         bufferingPolicy?: BufferingPolicy;
         showNowPlaying?: boolean;
+        youtubeQuality?: YouTubeQuality;
       };
     }
   | { type: "code.regenerate"; data: Record<string, never> }
@@ -169,6 +179,7 @@ export type ClientMessage =
   | { type: "status"; data: { value: ViewerStatus } }
   | { type: "item.ended"; data: { id: string } }
   | { type: "item.duration"; data: { id: string; duration: number } }
+  | { type: "item.tracks"; data: TracksUpdate }
   | { type: "hold.release"; data: Record<string, never> }
   | { type: "ready.start"; data: Record<string, never> }
   | { type: "ready.answer"; data: { id: number; ready: boolean } };
@@ -403,6 +414,8 @@ export function parseClientMessage(raw: string | ArrayBuffer): ClientMessage {
       return { type: "item.ended", data: { id: itemId(d.id) } };
     case "item.duration":
       return { type: "item.duration", data: { id: itemId(d.id), duration: num(d.duration, "duration", 0.1, 1e7) } };
+    case "item.tracks":
+      return { type: "item.tracks", data: parseTracksUpdate(d, itemId(d.id)) };
     case "status":
       if (!VIEWER_STATUSES.includes(d.value as ViewerStatus)) throw new ProtocolError("bad_request", "unknown status");
       return { type: "status", data: { value: d.value as ViewerStatus } };
@@ -490,6 +503,14 @@ export function parseClientMessage(raw: string | ArrayBuffer): ClientMessage {
         if (d.bufferingPolicy !== "keep" && d.bufferingPolicy !== "wait")
           throw new ProtocolError("bad_request", "bufferingPolicy must be keep or wait");
         out.bufferingPolicy = d.bufferingPolicy;
+      }
+      if (d.youtubeQuality !== undefined) {
+        if (!YOUTUBE_QUALITIES.includes(d.youtubeQuality as YouTubeQuality))
+          throw new ProtocolError(
+            "bad_request",
+            `youtubeQuality must be auto or one of ${YOUTUBE_QUALITIES.filter((q) => q !== "auto").join(", ")}`,
+          );
+        out.youtubeQuality = d.youtubeQuality as YouTubeQuality;
       }
       return { type: "settings.update", data: out };
     }

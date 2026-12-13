@@ -1,6 +1,6 @@
 // What a screen tells whom: the invite code per recipient (C-6.11) and the lobby's "now playing" (C-4.8).
 // Pure functions, unit tested; the Screen DO applies them.
-import type { Item, ScreenInfo, Visibility } from "./protocol";
+import type { Item, ScreenInfo, Visibility, YouTubeQuality } from "./protocol";
 
 export interface Disclosable {
   code: string;
@@ -12,6 +12,7 @@ export interface Disclosable {
   autoAdvance: boolean;
   bufferingPolicy: "keep" | "wait";
   showNowPlaying: boolean;
+  youtubeQuality: YouTubeQuality;
 }
 
 /**
@@ -32,6 +33,7 @@ export function screenInfoFor(s: Disclosable, canInvite: boolean, knownCode: str
     autoAdvance: s.autoAdvance,
     bufferingPolicy: s.bufferingPolicy,
     showNowPlaying: s.showNowPlaying,
+    youtubeQuality: s.youtubeQuality,
   };
 }
 

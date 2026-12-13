@@ -13,9 +13,12 @@ import {
   type ServerMessage,
   type ViewerInfo,
   VIEWER_STATUSES,
+  YOUTUBE_QUALITIES,
+  type YouTubeQuality,
 } from "../src/protocol";
 import { PERMISSIONS, type Permission, type Role } from "../src/rbac";
 import { SUB_FORMATS, type SubMeta } from "../src/subs";
+import type { ItemTracks, TrackChoice, TrackPolicy, TrackRef } from "../src/tracks";
 
 /** Returns the problems found (empty = matches). The phantom `_t` ties a check to the type it checks. */
 export interface Check<T> {
@@ -49,6 +52,11 @@ export function record<T>(c: Check<T>): Check<Record<string, T>> {
     typeof v === "object" && v !== null && !Array.isArray(v)
       ? Object.entries(v).flatMap(([k, x]) => c(x, `${path}.${k}`))
       : [`${path}: expected an object`]) as Check<Record<string, T>>;
+}
+
+/** Matches when either check does (the second's problems are reported otherwise). */
+export function either<A, B>(a: Check<A>, b: Check<B>): Check<A | B> {
+  return ((v: unknown, path: string) => (a(v, path).length === 0 ? [] : b(v, path))) as Check<A | B>;
 }
 
 /** Marks a field that may be left out. */
@@ -88,13 +96,31 @@ export const anchor = obj<Anchor>({
   seq: int,
 });
 
+const trackRef = obj<TrackRef>({
+  index: int,
+  lang: optional(str),
+  title: optional(str),
+  codec: optional(str),
+  channels: optional(int),
+  forced: optional(bool),
+});
+const trackChoice: Check<TrackChoice> = either(oneOf(["off"]), trackRef);
+const trackPolicy = obj<TrackPolicy>({ default: nullable(trackChoice), allowed: nullable(arr(trackChoice)), rev: int, by: str });
+export const itemTracks = obj<ItemTracks>({ audio: nullable(trackPolicy), subtitle: nullable(trackPolicy) });
+
 export const item = obj<Item>({
   id: str,
   kind: oneOf(["local", "url", "youtube"]),
   name: str,
   duration: nullable(num),
   url: optional(str),
+  tracks: optional(itemTracks),
 });
+
+const youtubeQuality = check<YouTubeQuality>(
+  (v) => YOUTUBE_QUALITIES.includes(v as YouTubeQuality),
+  `one of ${YOUTUBE_QUALITIES.join(", ")}`,
+);
 
 export const viewer = obj<ViewerInfo>({
   id: str,
@@ -124,6 +150,7 @@ export const screen = obj<ScreenInfo>({
   autoAdvance: bool,
   bufferingPolicy: oneOf(["keep", "wait"]),
   showNowPlaying: bool,
+  youtubeQuality,
 });
 
 export const role = obj<Role>({

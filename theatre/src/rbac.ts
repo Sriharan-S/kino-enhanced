@@ -10,6 +10,7 @@ export const PERMISSIONS = [
   "playlist.remove",
   "playlist.reorder",
   "subtitles.share",
+  "tracks.control",
   "screen.ready_check",
   "screen.settings",
   "screen.invite",

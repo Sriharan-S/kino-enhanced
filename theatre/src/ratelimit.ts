@@ -31,3 +31,5 @@ export function take(b: Bucket, now: number, rate: { capacity: number; perSecond
 }
 /** Display-name changes (name.set) per viewer: each one is shown in chat, so they are limited like chat. */
 export const NAME_RATE = { count: 5, windowMs: 60_000 } as const;
+/** Tracks for everyone (item.tracks) per viewer: each change switches everyone's player and is shown in chat. */
+export const TRACKS_RATE = { count: 10, windowMs: 60_000 } as const;

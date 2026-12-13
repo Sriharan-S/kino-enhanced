@@ -7,6 +7,7 @@ import * as D from "./disclose";
 import { errorFields, logEvent } from "./log";
 import type { Listing } from "./lobby";
 import {
+  DEFAULT_YOUTUBE_QUALITY,
   encode,
   FEATURES,
   MIN_CLIENT_PROTOCOL,
@@ -24,12 +25,14 @@ import {
   type ViewerStatus,
   type ViewerInfo,
   type Visibility,
+  type YouTubeQuality,
 } from "./protocol";
 import * as C from "./chat";
 import * as P from "./playlist";
 import * as R from "./rbac";
 import * as RL from "./ratelimit";
 import * as S from "./subs";
+import * as T from "./tracks";
 
 /** How long an empty screen survives before it is closed (reconnect window). */
 const EMPTY_SCREEN_TTL_MS = 5 * 60_000;
@@ -111,6 +114,10 @@ interface ScreenState {
   ended: string[];
   /** Show the current item's title in the lobby (public screens only, C-4.8). Off by default. */
   showNowPlaying: boolean;
+  /** Highest picture height for natively played YouTube items (feature `youtube.quality`, docs §15.6). */
+  youtubeQuality: YouTubeQuality;
+  /** Revisions of tracks chosen for everyone (feature `tracks.control`): one counter per screen, so a rev never repeats. */
+  trackSeq: number;
 }
 
 /** Per-connection data, kept on the socket so it survives hibernation. */
@@ -126,6 +133,7 @@ interface Attachment {
   chatTimes?: number[];
   reactTimes?: number[];
   nameTimes?: number[];
+  trackTimes?: number[];
   /** The code this viewer has: the one they connected with, or the current one while they have screen.invite (C-6.11). */
   code?: string;
   /** Whether the last screen info they got was for screen.invite (so a change of permission sends a new one). */
@@ -196,6 +204,8 @@ export class ScreenDO extends DurableObject<Env> {
       readySeq: 0,
       ended: [],
       showNowPlaying: false,
+      youtubeQuality: DEFAULT_YOUTUBE_QUALITY,
+      trackSeq: 0,
     };
     await this.save();
     await this.scheduleAlarm();
@@ -502,6 +512,31 @@ export class ScreenDO extends DurableObject<Env> {
         this.broadcast({ type: "playlist", data: s.playlist });
         if (s.item?.id === item.id) this.broadcast({ type: "item", data: s.item });
         return this.scheduleAlarm(); // the end can be scheduled now
+      }
+
+      case "item.tracks": {
+        // Tracks for everyone (docs §13.8): a default everyone switches to now, and an optional lock, per item.
+        this.require(me, "tracks.control");
+        this.rateLimit(ws, me, "trackTimes", RL.TRACKS_RATE, now);
+        const item = s.playlist.find((i) => i.id === msg.data.id);
+        if (!item) throw new ProtocolError("not_found", "no such item");
+        let rev = s.trackSeq;
+        const { tracks, changed } = T.applyTracks(item.tracks, msg.data, () => ++rev, me.name);
+        if (changed.length === 0) return;
+        const others = s.playlist.reduce((sum, i) => sum + (i.id === item.id ? 0 : T.tracksSize(i.tracks)), 0);
+        if (others + T.tracksSize(tracks) > T.TRACK_LIMITS.screenBudget)
+          throw new ProtocolError("bad_request", "this screen holds too many track choices; clear some on other items first");
+        s.trackSeq = rev;
+        if (tracks) item.tracks = tracks;
+        else delete item.tracks;
+        const current = s.item?.id === item.id;
+        if (current) s.item = { ...item };
+        await this.save();
+        logEvent("info", "item.tracks", T.tracksLogFields(msg.data));
+        this.broadcast({ type: "playlist", data: s.playlist });
+        if (current) this.broadcast({ type: "item", data: s.item });
+        await this.system(T.tracksNotice(me.name, item.name, changed));
+        return;
       }
 
       case "hold.release":
@@ -840,6 +875,7 @@ export class ScreenDO extends DurableObject<Env> {
         if (d.autoAdvance !== undefined) s.autoAdvance = d.autoAdvance;
         if (d.bufferingPolicy !== undefined) s.bufferingPolicy = d.bufferingPolicy;
         if (d.showNowPlaying !== undefined) s.showNowPlaying = d.showNowPlaying;
+        if (d.youtubeQuality !== undefined) s.youtubeQuality = d.youtubeQuality;
         if (d.visibility !== undefined || d.password !== undefined || d.hidden !== undefined) {
           const visibility = d.visibility ?? s.visibility;
           if (visibility === "private") {
@@ -1089,7 +1125,7 @@ export class ScreenDO extends DurableObject<Env> {
   private rateLimit(
     ws: WebSocket,
     me: Attachment,
-    field: "chatTimes" | "reactTimes" | "nameTimes",
+    field: "chatTimes" | "reactTimes" | "nameTimes" | "trackTimes",
     rate: { count: number; windowMs: number },
     now: number,
   ): void {
@@ -1436,5 +1472,10 @@ function normalise(s: ScreenState & { known?: Record<string, { name: string; dev
   s.ended ??= [];
   s.failedPasswords ??= {};
   s.showNowPlaying ??= false;
+  s.youtubeQuality ??= DEFAULT_YOUTUBE_QUALITY;
+  s.trackSeq ??= 0;
+  // The Co-host role has every permission (it can't be edited), so a permission added later is the co-hosts' too.
+  const coHost = s.roles.find((r) => r.id === R.COHOST_ROLE);
+  if (coHost) coHost.permissions = [...R.PERMISSIONS];
   return s;
 }
