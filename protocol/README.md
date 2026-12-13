@@ -15,7 +15,9 @@ Product behaviour is described in the [wiki](https://github.com/Sriharan-S/kino-
   | `name.set` | 2026-12-09 | The `name.set` message: change your display name while in a screen. |
   | `lobby.nowPlaying` | 2026-12-09 | The `showNowPlaying` screen setting, and `nowPlaying` in `/lobby`. |
   | `invite.permission` | 2026-12-09 | Screen info is per viewer: only `screen.invite` holders get the current code (§4.5). |
-| `react.emoji` | 2026-12-12 | `react` takes any single emoji, not just the legacy eight (§4.1). Clients offer an emoji picker only when this is listed. |
+  | `react.emoji` | 2026-12-12 | `react` takes any single emoji, not just the legacy eight (§4.1). Clients offer an emoji picker only when this is listed. |
+  | `tracks.control` | 2026-12-13 | Tracks for everyone (§4.6): the `item.tracks` message, `Item.tracks`, and the permission `tracks.control` (co-hosts by default). |
+  | `youtube.quality` | 2026-12-13 | The `youtubeQuality` screen setting: the highest picture height for YouTube items played natively (wiki docs §15.6). |
 
   A theatre that doesn't send `features` (before 2026-12-09) has none of them.
 - **Compatibility:**
@@ -115,6 +117,7 @@ Envelope: `{ "type": "<type>", "data": { ... } }`. Messages are limited to 16 Ki
 | `playlist.play` | `{ id }` | `playback.skip` | Jumps to that item and plays it from 0 (scheduled start). |
 | `skip` | `{ direction: "next"\|"previous" }` | `playback.skip` | Errors at either end; there is no wrap-around. |
 | `item.ended` | `{ id }` | joined | Your player reached the end of the current **YouTube** item. The screen moves on once everyone present has sent it (or the host skips). Ignored for other kinds. |
+| `item.tracks` | `{ id, audio?, subtitle? }` | `tracks.control` | Feature `tracks.control`: the tracks chosen for everyone for one item (§4.6). Each part omitted = unchanged, `null` = cleared, else `{ default?, allowed? }`. Everyone gets `playlist` (and `item` if it is current) and a chat line. 10 a minute (`rate_limited`). |
 | `item.duration` | `{ id, duration }` | host or acting host | A link's length in seconds, once the host's player knows it, for an item whose `duration` is `null`; then the screen can end it and move on. Ignored when the length is already known. |
 | `reanchor` | `{ position, at }` | — | **Ignored** (since 2026-12-01; older clients still send it). The timeline moves only on play, pause, seek and item changes; every player, the host's too, follows it. |
 | `roles.create` | `{ name, colour, permissions, position? }` | `roles.manage` | New role ranked below your own (default: just above the highest role you can manage). |
@@ -128,7 +131,7 @@ Envelope: `{ "type": "<type>", "data": { ... } }`. Messages are limited to 16 Ki
 | `cohosts.set` | `{ viewers }` | host only | Co-hosts in priority order (first = takes over first). |
 | `host.transfer` | `{ viewer }` | host only | New host must be present. The old host becomes co-host #1. |
 | `screen.close` | `{}` | host only | Everyone gets `closed`; the screen is deleted. |
-| `settings.update` | `{ name?, visibility?, password?, hidden?, maxViewers?, showDevices?, autoAdvance?, bufferingPolicy?, showNowPlaying? }` | `screen.settings` | Going private needs a password (new, or the existing one). Going public clears password and hidden. Viewers already in keep their place. `showNowPlaying` (feature `lobby.nowPlaying`, default `false`) shows the current item's title in the lobby while the screen is public. |
+| `settings.update` | `{ name?, visibility?, password?, hidden?, maxViewers?, showDevices?, autoAdvance?, bufferingPolicy?, showNowPlaying?, youtubeQuality? }` | `screen.settings` | Going private needs a password (new, or the existing one). Going public clears password and hidden. Viewers already in keep their place. `showNowPlaying` (feature `lobby.nowPlaying`, default `false`) shows the current item's title in the lobby while the screen is public. `youtubeQuality` (feature `youtube.quality`, default `1080`): one of 144, 240, 360, 480, 720, 1080, 1440, 2160, 4320 or `"auto"`. |
 | `code.regenerate` | `{}` | `screen.invite` | New code. The old code and links stop working at once for anyone new. Connected viewers aren't affected, and members can still reconnect with the old one. Only `screen.invite` holders get the new code (§4.5). |
 | `leave` | `{}` | joined | Explicit leave: no reconnect grace. |
 | `chat.send` | `{ text }` | `chat.send`, not muted | 1–500 characters (newlines kept, control characters dropped). 5 messages per 5 s, shared with GIFs. |
@@ -147,8 +150,8 @@ and you can only act on roles and viewers ranked strictly **below** you: host 10
 | `welcome` | `{ self, screen, viewers, roles, coHosts, playlist, chat, subs, ready, hold, item, anchor, serverTime, features }` | Reply to a successful `hello`. `features` is the same list as in `/info`. |
 | `pong` | `{ t0, ts }` | Reply to `ping`. `ts` is theatre time when it was handled. |
 | `anchor` | `Anchor` | Any timeline change |
-| `item` | `Item \| null` | Current item changed |
-| `playlist` | `Item[]` | Items added, removed or reordered |
+| `item` | `Item \| null` | Current item changed, or its length or tracks for everyone |
+| `playlist` | `Item[]` | Items added, removed or reordered, or an item's length or tracks for everyone changed |
 | `chat` | `ChatMessage` | A text, GIF or system message. The last 100 are kept and sent to late joiners in `welcome.chat`. |
 | `react` | `{ from, name, emoji }` | Someone reacted. `emoji` may be any emoji (`react.emoji`): show it as text, never look it up in a fixed list. |
 | `subs` | `SubMeta[]` | Subtitles were shared or removed |
@@ -164,7 +167,8 @@ and you can only act on roles and viewers ranked strictly **below** you: host 10
 
 ```ts
 Anchor     = { itemId: string|null, state: "playing"|"paused", position: number, rate: number, at: number, seq: number }
-Item       = { id: string, kind: "local"|"url"|"youtube", name: string, duration: number|null, url?: string }
+Item       = { id: string, kind: "local"|"url"|"youtube", name: string, duration: number|null, url?: string,
+               tracks?: ItemTracks }  // feature tracks.control (§4.6); absent while nothing is set
 ViewerInfo = { id: string, name: string, device: Device|null, isHost: boolean, rtt: number|null, buffering: boolean,
                roles: string[],          // custom role ids
                coHost: number|null,      // 1-based co-host priority
@@ -180,7 +184,8 @@ ReadyCheck = { id: number, by: string, deadline: number, answers: { [viewerId]: 
 ScreenInfo = { code: string,             // per viewer, never empty: see §4.5
                name: string, visibility: "public"|"private", hidden: boolean, maxViewers: number, showDevices: boolean,
                autoAdvance: boolean, bufferingPolicy: "keep"|"wait",
-               showNowPlaying: boolean }  // the lobby shows the current item's title (public screens). Absent on older theatres: false
+               showNowPlaying: boolean,   // the lobby shows the current item's title (public screens). Absent on older theatres: false
+               youtubeQuality: 144|240|360|480|720|1080|1440|2160|4320|"auto" }  // feature youtube.quality; default 1080. Absent on older theatres
 NewItem    = { kind: "local"|"url"|"youtube", name: string, duration: number|null, url?: string }   // local: file name only, never a path
 // youtube: any YouTube video link or id; stored as https://www.youtube.com/watch?v=<id>. Needs playlist.add_external.
 SubMeta    = { id: string, itemId: string, name: string, format: "srt"|"vtt"|"ass"|"ssa", size: number, from: string, fromName: string }
@@ -191,7 +196,7 @@ ChatMessage = { id: number, at: number, kind: "text"|"gif"|"system", from: strin
 // System messages: joins, leaves, kicks, bans, co-host and role changes, host transfer, acting host, now playing.
 Role       = { id: string, name: string, colour: string|null, position: number, permissions: Permission[], builtin: boolean }
 Permission = "playback.toggle" | "playback.seek" | "playback.skip" | "playlist.add" | "playlist.add_external"
-           | "playlist.remove" | "playlist.reorder" | "subtitles.share" | "screen.ready_check" | "screen.settings"
+           | "playlist.remove" | "playlist.reorder" | "subtitles.share" | "tracks.control" | "screen.ready_check" | "screen.settings"
            | "screen.invite" | "chat.send" | "chat.gif" | "chat.react" | "viewers.mute" | "viewers.kick"
            | "viewers.ban" | "roles.assign" | "roles.manage"
 ```
@@ -243,6 +248,43 @@ code keeps routing for members (§2), so keep using `screen.code` for those requ
 **Clients:** show the code, the invite link, its copy buttons and **New code** only when `self.permissions` includes
 `screen.invite`, and don't show the code anywhere else for anyone without it. The check is the same with older
 theatres, which sent everyone the current code.
+
+### 4.6 Tracks for everyone (feature `tracks.control`)
+
+Per playlist item, a holder of `tracks.control` sets for audio and for subtitles a **default** (everyone switches to it
+now, over their own pick) and/or a **lock** (`allowed`: viewers may only pick from it). Product rules, the matching
+rule and what each client shows are in wiki docs §13.8 and the Reference-Subtitles-View-and-Storage page (§3.4).
+
+```ts
+// item.tracks data (client → theatre)
+{ id: string,
+  audio?:    { default?: Track|null, allowed?: Track[]|null } | null,
+  subtitle?: { default?: Track|"off"|null, allowed?: (Track|"off")[]|null } | null }
+Track      = { index: number,      // 1-999: 1-based among that kind's tracks that come with the video, in the setter's copy
+               lang?: string,      // language tag: letters, then -subtags; at most 16 (en, jpn, pt-BR)
+               title?: string,     // 1-100 after cleaning
+               codec?: string,     // at most 32 of A-Z a-z 0-9 . _ + - (aac, eac3, subrip)
+               channels?: number,  // audio only, 1-64
+               forced?: boolean }  // subtitles only
+// "external": true is refused; unknown fields are dropped. Empty strings and null count as absent.
+// allowed: 1-32 entries, no index (or "off") twice; a default must be among them. A part with neither is a clear.
+
+// Item.tracks (theatre → client), in playlist, item and welcome
+ItemTracks  = { audio: TrackPolicy|null, subtitle: TrackPolicy|null }
+TrackPolicy = { default: Track|"off"|null, allowed: (Track|"off")[]|null,
+                rev: number,   // one counter per screen: a part with a higher rev than you applied is a new setting
+                by: string }   // the setter's name at the time
+```
+
+- Each part sent as an object gets a new `rev`, even when it is the same choice (that is how a host puts everyone back
+  on the default); the other part keeps its `rev`. Apply a part's default when its `rev` is higher than the one you
+  applied for that item; a re-sent playlist with the same `rev` changes nothing.
+- Errors are `bad_request` in plain words naming the field, e.g. `subtitle.allowed[2].lang must be a language tag such
+  as en, jpn or pt-BR (at most 16 characters)`, `audio.default must be one of the allowed tracks`; `forbidden`
+  without the permission; `not_found` "no such item"; `rate_limited` after 10 in a minute. All items' `tracks`
+  together may hold at most 200,000 characters of JSON ("this screen holds too many track choices; clear some on
+  other items first").
+- Chat: "*name* changed the audio track for *item*" (or "the subtitles", or "the audio track and subtitles").
 
 ## 5. Typical flows
 
