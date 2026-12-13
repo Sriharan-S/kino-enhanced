@@ -131,19 +131,19 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 9 | ✅ 4 | ✅ 5 | ✅ 5 | 🟨 5 | ⏸ 5 |
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | 🟨 11 | ⏸ 11 |
 | 11 | ✅ 15 | ✅ 28 | ✅ 28 | ✅ 1 · 🟨 27 | ⏸ 28 |
-| 12 | — | ✅ 5 · 🟨 8 | ✅ 13 · ⬜ 1 | 🟨 14 | ⏸ 13 |
+| 12 | — | ✅ 6 · 🟨 9 | ✅ 13 · ⬜ 3 | 🟨 14 · ⬜ 2 | ⏸ 15 |
 | 13 | ✅ 7 | ✅ 21 · 🟨 1 | ✅ 22 | 🟨 22 | ⏸ 22 |
-| 14 | ✅ 5 | ✅ 9 · 🟨 1 | ✅ 10 | 🟨 10 | ⏸ 10 |
+| 14 | ✅ 5 | ✅ 10 · 🟨 2 | ✅ 10 · ⬜ 2 | 🟨 10 · ⬜ 2 | ⏸ 12 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 3 · ⬜ 1 | 🟨 2 | ⏸ 2 |
-| 16 | ✅ 1 | ✅ 7 | ✅ 6 | 🟨 7 | ⏸ 7 |
+| 16 | ✅ 1 | ✅ 8 · 🟨 1 | ✅ 6 · ⬜ 1 | 🟨 7 · ⬜ 2 | ⏸ 9 |
 | 17 | ✅ 6 | ✅ 10 · 🟨 2 | ✅ 8 · 🟨 3 | 🟨 12 | ⏸ 12 |
-| 18 | ✅ 7 | ✅ 9 · 🟨 3 | ✅ 12 | 🟨 12 | ⏸ 12 |
-| 19 | ✅ 1 | ✅ 4 · 🟨 4 | ✅ 8 | 🟨 8 | ⏸ 8 |
+| 18 | ✅ 8 | ✅ 11 · 🟨 3 | ✅ 14 | 🟨 12 · ⬜ 2 | ⏸ 14 |
+| 19 | ✅ 1 | ✅ 4 · 🟨 5 | ✅ 8 | 🟨 8 | ⏸ 9 |
 | 20 | ✅ 3 | ✅ 5 · 🟨 2 | ✅ 6 | ✅ 2 · 🟨 5 | ⏸ 7 |
 | 21 | ✅ 3 · 🟨 2 · ⬜ 10 | ✅ 4 · 🟨 2 · ⬜ 11 | ✅ 5 · 🟨 3 · ⬜ 10 | ✅ 3 · 🟨 2 · ⬜ 10 | ⏸ 15 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
-| 23 | ⬜ 23 | 🟨 6 · ⬜ 20 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 150 · 🟨 4 · ⬜ 33 · ⏸ 4** | **✅ 193 · 🟨 38 · ⬜ 31 · ⏸ 3** | **✅ 216 · 🟨 20 · ⬜ 29 · ⏸ 3** | **✅ 12 · 🟨 213 · ⬜ 40** | **⬜ 26 · ⏸ 237** |
+| 23 | ⬜ 23 | 🟨 7 · ⬜ 19 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
+| **All** | **✅ 151 · 🟨 4 · ⬜ 33 · ⏸ 4** | **✅ 198 · 🟨 43 · ⬜ 30 · ⏸ 3** | **✅ 218 · 🟨 20 · ⬜ 34 · ⏸ 3** | **✅ 12 · 🟨 213 · ⬜ 48** | **⬜ 26 · ⏸ 246** |
 
 ---
 
@@ -432,7 +432,7 @@ Acceptance criteria:
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
 | C-3.1 | Display name, 1–32 characters, saved locally | §5, R3.1 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: saved per profile, trimmed to 32 (unit); by-hand check pending. |
-| C-3.2 | Change the display name at any time | §5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): "Change name…" on your own Viewers row on theatres with `name.set` (the web's texts, a flyout); cleaned as the theatre does, kept for the profile and reconnects; `rate_limited` → "Slow down a little." (unit, live test), not by hand. Th (2026-12-09): `name.set` (feature `name.set` in `/info` and `welcome`), cleaned as `hello`'s name, at most 5 a minute, unchanged names ignored; everyone gets `viewers` (and `cohosts` / `hold` / the lobby's host name when they change); chat says "<old> is now called <new>"; past messages keep the name they were sent with (unit, smoke). Web: "Change name…" on your own Viewers row, kept across reconnects (live tests, e2e), not by hand. And (0.4.1): "Change name…" on your own Viewers row on theatres with `name.set` (the lobby's name dialog); cleaned as the theatre does, kept for the profile and reconnects; `rate_limited` → "Slow down a little." (unit, screenshot, live test), not on a phone |
+| C-3.2 | Change the display name at any time | §5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): "Change name…" on your own Viewers row on theatres with `name.set` (the web's texts, a flyout); cleaned as the theatre does, kept for the profile and reconnects; `rate_limited` → "Slow down a little." (unit, live test), not by hand. Th (2026-12-09): `name.set` (feature `name.set` in `/info` and `welcome`), cleaned as `hello`'s name, at most 5 a minute, unchanged names ignored; everyone gets `viewers` (and `cohosts` / `hold` / the lobby's host name when they change); chat says "<old> is now called <new>"; past messages keep the name they were sent with (unit, smoke). Web: "Change name…" on your own Viewers row, kept across reconnects (live tests, e2e), not by hand. And (0.4.1): "Change name…" on your own Viewers row on theatres with `name.set` (the lobby's name dialog); cleaned as the theatre does, kept for the profile and reconnects; `rate_limited` → "Slow down a little." (unit, screenshot, live test), not on a phone. Win (0.5.0): "Change name" on your own viewer card; (0.6.0) your own card's menu has "Change your name…" (where the theatre has `name.set`) instead of "That's you", and the card's link is gone; not by hand |
 | C-3.3 | Device secret | §5, R3.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win: `device.key` per profile; Web: `localStorage` |
 | C-3.4 | Per-screen token | §5, R3.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit (matches the theatre's HMAC); Web live (joins) |
 | C-3.5 | Reconnect restores everything | §5, R3.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web live (member rejoins without password) |
@@ -510,7 +510,7 @@ can join the same screen as different viewers (for testing).
 | C-4.3 | Incompatible theatres are unusable, and say why | §19.2 | — | ✅ | 🟨 | 🟨 | ⏸ | Win (0.4.0): Create's theatre list and the lobby strip say "needs a newer version of Kino (check for updates)" (`TheatreProbe.Problem`, unit), not by hand. Web: lobby strip and Create say "needs a newer version of Kino (reload the page)" (unit-tested `probeProblem`); UI not yet checked by hand |
 | C-4.4 | Unavailable theatres greyed out and not usable for create | §4.4, R1.10 | — | ✅ | 🟨 | 🟨 | ⏸ | Win (0.4.0): the lobby strip follows `/info` health (down, not ok, protocol) as well as `/lobby` (`LobbyView.Statuses`, unit); unavailable theatres greyed out with the reason in Create; not by hand. Web: unusable theatres are disabled in Create with the reason, and Create is blocked with "No theatre is available right now" when none is usable; UI not yet checked by hand |
 | C-4.5 | Create suggests the fastest usable theatre | §4.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web: UI manual |
-| C-4.6 | Unified lobby across theatres | §10.1, R7.1, R7.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit (`mergeLobbies`) |
+| C-4.6 | Unified lobby across theatres | §10.1, R7.1, R7.2 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit (`mergeLobbies`). Win (0.5.0): outside a screen a home page laid out like the web's lobby (your name, the Create, Join and Watch alone cards, the screens with search, filters and each theatre's state, About), with no player bars on it; not by hand |
 | C-4.7 | Listing fields | §10.2, R7.3, R7.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
 | C-4.8 | "Now playing" in the listing (host setting) | §10.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): the setting's checkbox where `showNowPlaying` is present, sent only when changed; "Now playing: <title>" on lobby rows (one line, ellipsis, tooltip), search matches it (unit, live test), not by hand. Owner 2026-12-09: off by default. Th: `showNowPlaying` in `settings.update` and `ScreenInfo` (feature `lobby.nowPlaying`); `/lobby` rows carry `nowPlaying`, the current title while it's on and the screen is public (always null for private), updated on item, setting and visibility changes (unit, smoke). Web: the setting's checkbox, "Now playing: <title>" on the lobby card, and search matches it (live tests, e2e), not by hand. And (0.4.1): the settings switch where `showNowPlaying` is present, sent only when changed; "Now playing: <title>" on lobby rows (one line, ellipsis), search matches it (unit, screenshot, live test), not on a phone |
 | C-4.9 | Visibility matrix | §10.3, R7.5–R7.7 | ✅ | — | — | — | — | Th smoke (hidden screens not listed) |
@@ -610,7 +610,7 @@ enforces capacity (`full`) for joins by code; the owner is never refused for cap
 |---|---|---|---|---|---|---|---|---|
 | C-5.1 | Terminology in the UI | §2, R2.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Theatre, Screen, Host, Co-host, Viewer |
 | C-5.2 | Create a screen | §6.1, R2.2, R2.9 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web e2e |
-| C-5.2.1 | Name required, 1–64 | §6.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
+| C-5.2.1 | Name required, 1–64 | §6.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th (2026-12-12): every name refusal states the real limit ("name must be 1-64 characters" for a screen; 32 for a display or role name, 260 for an item), not the internal pre-cleaning allowance (unit) |
 | C-5.2.2 | Public or private, password required for private | §6.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web live |
 | C-5.2.3 | "Hide from lobby" shown only when private | §6.1, R7.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
 | C-5.2.4 | Max viewers 2–25, default 10 | §6.1, R2.9 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
@@ -619,10 +619,10 @@ enforces capacity (`full`) for joins by code; the owner is never refused for cap
 | C-5.5 | Join from the lobby | §6.4, R2.5 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
 | C-5.6 | Join checks and their order | §6.4 | ✅ | — | — | — | — | Th unit `join.test.ts`: protocol → ban → retired code → password → capacity; §6.4 follows the theatre (Appendix B 4) |
 | C-5.7 | Snapshot on join | §6.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit (welcome round-trip); Web live |
-| C-5.8 | Leave frees the seat at once | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web e2e |
+| C-5.8 | Leave frees the seat at once | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web e2e. Win (0.5.0): in a screen Leave is the only way back to the home page (no Lobby button); an invite to another screen asks first, then leaves and joins; not by hand |
 | C-5.9 | 60 s reconnect grace, shown to others | §6.4, R2.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke (optional 65 s step); clients UI: manual |
 | C-5.10 | Capacity, with seats held for reconnecting viewers | §6.4, R2.9 | ✅ | — | — | — | — | Th unit `join.test.ts` (full, held seat for 60 s, host when full, replaced connection), Th smoke |
-| C-5.11 | Screen settings | §6.3, R2.10 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th smoke. Web: Settings dialog sends only changed fields, follows `screen`, read-only without permission (unit + browser test) |
+| C-5.11 | Screen settings | §6.3, R2.10 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th smoke. Web: Settings dialog sends only changed fields, follows `screen`, read-only without permission (unit + browser test). Win (0.5.0): Screen settings, roles and confirmations open as dialogs over the video (dimmed, still playing; Esc or ✕ closes, Tab stays inside, errors in the dialog); not by hand |
 | C-5.11.1 | Rename the screen | §6.3 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: the "needs a name" error shows on the settings page; by-hand check pending. Web: browser test (rename reaches the viewer) |
 | C-5.11.2 | Visibility and password | §6.3 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Win: the "Set a password" error shows on the settings page; by-hand check pending. Web: unit (password rules) |
 | C-5.11.3 | Hide from lobby | §6.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: only offered when private (unit) |
@@ -737,7 +737,7 @@ Acceptance criteria: after closing, the code no longer resolves and the screen i
 | C-6.6 | Private join: password prompt in place | §11, R8.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live; Web live |
 | C-6.7 | Password security and attempt limits | §11, R8.5 | ✅ | — | — | — | — | Th smoke (6th wrong password limited) |
 | C-6.8 | Members rejoin without the password | §6.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win: members join without the password from a lobby row, a code or an invite, and on reconnects (live test), not by hand. Web live. |
-| C-6.9 | Invite panel: code and links with copy | §11 | — | ✅ | ✅ | 🟨 | ⏸ | Web: code, Copy code, invite and browser links, sharing sentence (adds "ask me for the password" when private) (browser test); checked by code review and tests on 2026-12-01, not by hand |
+| C-6.9 | Invite panel: code and links with copy | §11 | — | ✅ | ✅ | 🟨 | ⏸ | Web: code, Copy code, invite and browser links, sharing sentence (adds "ask me for the password" when private) (browser test); checked by code review and tests on 2026-12-01, not by hand. Win (0.5.0): the invite opens as a dialog over the video, which keeps playing; not by hand |
 | C-6.10 | Regenerate the code | §11, R8.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: asks first; the new code reaches every client and the old one stops resolving (browser test); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the address bar follows the new code |
 | C-6.11 | `screen.invite` controls who sees the code | §8.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): the Invite part, the code tooltip, copy and New code only with `screen.invite`; "Screen settings…" otherwise; hidden at once on losing it; `screen.code` still used to reconnect; the screen you're in is matched by id (live test), not by hand. Owner 2026-12-09: follow the spec. Th: `screen` is per viewer (feature `invite.permission`): holders of `screen.invite` get the current code; others keep the code they connected with (released clients need it to reconnect and for subtitles) and never get a regenerated one; re-sent when the permission changes; a retired code still routes members but no longer resolves (unit `disclose.test.ts`, smoke). The `/lobby` listing still carries listed screens' codes (needed to join from it). Web: Invite, the code and the links only with `screen.invite` (e2e), not by hand. And (0.4.1): Invite…, the code and New code only with `screen.invite`; the invite closes at once on losing it; diagnostics say "screen"; `screen.code` still used to reconnect; the screen you're in is matched by id (unit, screenshot, live test), not on a phone |
 | C-6.12 | Opening invite links on each platform | §11 | — | ✅ | ✅ | 🟨 | ⏸ | Win: `kino://` handler + single instance; Web: `#theatre/code` in the address |
@@ -996,14 +996,14 @@ Acceptance criteria: the client stops reconnecting and returns to the lobby with
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-10.1 | Viewer rows: name, you, host, acting host, co-host #n | §12, R2.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit (parse); UI: manual |
+| C-10.1 | Viewer rows: name, you, host, acting host, co-host #n | §12, R2.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit (parse); UI: manual. Win (0.5.0, owner redesign 2026-12-12): each viewer is a card: the name (" (you)"), a host or co-host badge, the ping under it, the device icon on the right; acting host, co-host #n and roles are in the card's tooltip and accessible name (unit `ChromeTests`), not by hand |
 | C-10.2 | Device reported in `hello` | §12, R9.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | `windows`, `web` (`linux`, `android` later) |
 | C-10.3 | Device icon per viewer | §12, R9.2 | — | 🟨 | ✅ | 🟨 | ⏸ | Win (0.4.0): the web's icons before the name, named as tooltip and accessible name; an unknown device as text; code review, no UI test; not by hand. Web: Windows, Linux, Android and web icons with the name as tooltip and accessible name; checked by code review and tests on 2026-12-01, not by hand; the icons' look not seen by a person. And (0.4.0): the web's icons before the name (`ui/DeviceIcons.kt`), named Windows / Linux / Android / Web browser for TalkBack and in a long-press tooltip; an unknown device is named as text; screenshot and semantics test (`PeopleScreenshotTest.deviceIcons`), not by hand |
 | C-10.4 | Show devices off: no devices sent or shown | §12, R9.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
 | C-10.5 | Own latency, updated live | §12, R9.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win: in the sync overlay. Web: "Your ping" in the Viewers tab and in the player bar, with bands, after every clock sync; checked by code review and tests on 2026-12-01, not by hand |
 | C-10.6 | Others' latency with colour bands | §12, R9.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: "45 ms" with a green, yellow or red dot (unit), "–" when unknown; checked by code review and tests on 2026-12-01, not by hand; the colours not seen by a person |
 | C-10.7 | RTT reported after every clock sync | §12, §14.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
-| C-10.8 | Sync status per viewer (six states) | §12, R9.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win emoji, Web coloured words |
+| C-10.8 | Sync status per viewer (six states) | §12, R9.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win emoji, Web coloured words. Win (0.5.0): on the viewer cards the sync status is in words in the card's tooltip and accessible name, not on the card (owner redesign; C-10.1) |
 | C-10.9 | Status reporter: on change only, buffering after 2 s | §12, §14.10 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-10.10 | Reconnecting viewers dimmed | §6.4 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
 | C-10.11 | Chat-mute icon | R2.7 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual |
@@ -1228,16 +1228,18 @@ Acceptance criteria:
 | C-12.2 | Core playback controls | §15.4, R10.2 | — | ✅ | ✅ | 🟨 | ⏸ | UI: manual; Web e2e (play, seek, pause) |
 | C-12.3 | Fine playback rate with pitch correction | §15.2, R10.3 | — | ✅ | ✅ | 🟨 | ⏸ | |
 | C-12.4 | Seek bar with hover preview time | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: label above the bar with the time and chapter; unit-tested mapping; by-hand check pending. Web: unit and e2e; checked by code review and tests on 2026-12-01, not by hand |
-| C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | 🟨 | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4) |
-| C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual |
+| C-12.5 | Audio track selection | §15.2, R10.4 | — | 🟨 | ⬜ | 🟨 | ⏸ | Win: the audio track button on the bottom bar (a menu; was in Picture and sound); by-hand check pending. Web: browsers expose audio tracks only in Safari (WEB-12.P4). Win (0.6.0): the button is **Audio** (a sound-wave icon; was "Audio track"): the audio tracks, the personal sync offset and what volume boost means, apart from Picture; not by hand |
+| C-12.6 | Fullscreen | §15.4, R10.5 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: the bars lie over the video and fade (C-12.13); a double-click on the video also toggles it (C-12.14); by-hand check pending. UI: manual. Win (0.5.0): a click no longer plays or pauses (C-12.14); (0.6.0) the fullscreen bars come back only from the hot zones at the top and bottom edges (C-12.13); not by hand |
 | C-12.7 | Keyboard shortcuts | §15.4, R10.6 | — | 🟨 | ✅ | 🟨 | ⏸ | Both: every key, whatever has focus except text entry; buttons, sliders and lists keep only their own keys; held toggles don't repeat; the same mapping, unit-tested on both (`Shortcuts`, `shortcuts.ts`). Win: the YouTube view never takes focus. Web: e2e (Space, ↓/↑, Home); checked by code review and tests on 2026-12-01, not by hand. Win: by-hand check pending. And: Windows' `Shortcuts` ported (unit) on a hardware keyboard; the focused control keeps its keys by itself; relative seeks build for 2 s, held arrows every 250 ms (`RelativeSeek` unit); Compose input tests; not by hand |
-| C-12.8 | Touch gestures | §15.4 | — | — | ✅ | 🟨 | — | And: a tap plays or pauses for everyone (with `playback.toggle`), a double tap toggles fullscreen, and in fullscreen a tap while the bars are hidden only brings them back (`ScreenUi.kt` `videoTaps`, `PlayerInputTest`); a double tap on the left or right third seeks 10 s back or forward with `playback.seek`, the middle third toggles fullscreen (YouTube's thirds, documented in the wiki; `VideoTaps` unit, `PlayerInputTest`); not by hand. Web: Android's rules for touch and pen only (`core/taps.ts`): a tap plays or pauses for everyone once no second tap follows (300 ms), a double tap toggles fullscreen, in fullscreen a tap while the bars are hidden only brings them back; drags, long presses and pinches aren't taps (unit, e2e with Chrome touch input), not by hand; iPhone Safari has no element fullscreen |
+| C-12.8 | Touch gestures | §15.4 | — | — | ✅ | 🟨 | — | And: a tap plays or pauses for everyone (with `playback.toggle`), a double tap toggles fullscreen, and in fullscreen a tap while the bars are hidden only brings them back (`ScreenUi.kt` `videoTaps`, `PlayerInputTest`); a double tap on the left or right third seeks 10 s back or forward with `playback.seek`, the middle third toggles fullscreen (YouTube's thirds, documented in the wiki; `VideoTaps` unit, `PlayerInputTest`); not by hand. Web: Android's rules for touch and pen only (`core/taps.ts`): a tap played or paused for everyone once no second tap followed (300 ms) until 2026-12-12, when a single tap stopped doing anything (C-12.14); a double tap toggles fullscreen, in fullscreen a tap while the bars are hidden only brings them back; drags, long presses and pinches aren't taps (unit, e2e with Chrome touch input), not by hand; iPhone Safari has no element fullscreen |
 | C-12.9 | Buffering and end-of-file detection | §15.2, §15.3 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): `paused-for-cache`, `seeking`, or `core-idle` while not paused and not at the end (`PlayerState`; unit and engine sims), not by hand |
 | C-12.10 | System media controls go through the screen | — | — | ✅ | ✅ | 🟨 | ⏸ | Web: Media Session routes play, pause, next, previous and seeks through the screen with permissions; browser test checks the metadata; media keys checked by hand. Win: System Media Transport Controls; checked through Windows' media session API, hardware keys not by hand |
 | C-12.11 | Keep the display awake while playing | — | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): `SetThreadExecutionState` while playing (YouTube too), released on pause, end and close; libmpv's `stop-screensaver` off (`KeepAwake` unit), not by hand. Web: Screen Wake Lock, by code review |
-| C-12.12 | Player layout | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; chapter marks and names for MKV and MP4 (`chpl`) on the seek bar and in the hover preview (unit, e2e); not checked by hand |
-| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move; a click or tap on hidden bars only brings them back; a pause from elsewhere brings them back and they stay); not by hand |
-| C-12.14 | Click to play or pause, double-click for fullscreen | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: on the video window and the YouTube view; by-hand check pending. Web: e2e (a double-click sends nothing, a click sends play); checked by code review and tests on 2026-12-01, not by hand. And: a tap plays or pauses, a double tap toggles fullscreen (in fullscreen a tap first brings the bars back); Compose input tests, not by hand |
+| C-12.12 | Player layout | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: top and bottom bars as in §15.4 (decided 2026-12-01), Fluent System Icons; by-hand check pending. Web: the same layout and icons; chapter marks and names for MKV and MP4 (`chpl`) on the seek bar and in the hover preview (unit, e2e); not checked by hand. Win (0.5.0): the room pill at the top right reads "Screen · Theatre · 42 ms" (no dot or count; the Viewers tab names the count); the window is named after what plays ("<item> – Kino", taskbar and Alt+Tab too); the side panel slides open and shut (200 ms, off with Windows' animation effects off); no player bars on the home page (unit `ChromeTests`). Win (0.6.0): Picture and Audio are separate buttons; a Chapters button by the volume opens the chapters drop-up (C-12.16); the time toggles to the time remaining (C-12.15); not by hand |
+| C-12.13 | Fullscreen controls fade, and the pointer hides with them | §15.4, C-23.3.6 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: 3 s without input while playing; checked with a scripted run (shown, hidden after idle, back on a key). Web: e2e (hidden after 3 s, back on a mouse move; a click or tap on hidden bars only brings them back; a pause from elsewhere brings them back and they stay); not by hand. Win (0.6.0, owner 2026-12-13): moving over the picture no longer brings the bars back: only the pointer in a hot zone at the top or bottom edge (the bars' heights) shows both, and they fade 3 s after it leaves them; keys, a click, pausing and open flyouts as before; the pointer hides by itself after 3 s still over the picture (unit `PlayerRulesTests`), not by hand. Web unchanged (any movement) |
+| C-12.14 | Click and double-click on the video | §15.4 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner 2026-12-12: a single click (or tap on the web) no longer plays or pauses; a double-click still toggles fullscreen. Win (0.5.0): a click does nothing (it still waits 300 ms, so a double-click is never also a click), and in fullscreen with the bars hidden only brings them back; on the video window and the YouTube view (unit `ChromeTests`), not by hand. Web (2026-12-12): a click or tap does nothing; a double-click or double tap toggles fullscreen (unit `taps.test.ts`, e2e: a click sends nothing), not by hand. And (0.4.2): still the old rule (a tap plays or pauses, a double tap toggles fullscreen); Compose input tests, not on a phone |
+| C-12.15 | Time elapsed or remaining | §15.4 | — | ✅ | ⬜ | ⬜ | ⏸ | Win (0.6.0, owner 2026-12-13): a click on the time left of the seek bar shows the time remaining ("−1:23:45"), again the time elapsed; remembered (unit `PlayerRulesTests`), not by hand |
+| C-12.16 | Chapters list with pictures (a drop-up) | §15.4 | — | 🟨 | ⬜ | ⬜ | ⏸ | Win (0.6.0, owner 2026-12-13): a Chapters button by the volume for a file with chapters; every chapter with a small picture, its time and name; a click seeks there (for everyone, with `playback.seek`); the pictures are made in the background by a second, hidden libmpv (160 × 90, cached, cancelled by another item; for links only once the list opens). Listing, order, cache and cancelling unit-tested (`OwnLinksAndChaptersTests`); no test drives the hidden libmpv; not by hand. Web: chapter marks and names on the seek bar only (C-12.12) |
 
 #### C-12.1 Playback engine integration
 Acceptance criteria (§15.2): position readable every 250 ms or faster; playback rate settable in 0.001 steps with pitch
@@ -1306,15 +1308,27 @@ Acceptance criteria (§15.4, the owner's layout of 2026-12-01):
 
 #### C-12.13 Fullscreen controls fade
 Acceptance criteria: in fullscreen the bars lie over the video and fade out after 3 s without mouse or keyboard input
-while playing, and the pointer hides with them; moving the mouse or pressing any key brings both back; they stay while
+while playing, and the pointer hides with them; moving the mouse or pressing any key brings both back (Windows 0.6.0,
+owner 2026-12-13: only a move into a hot zone at the top or bottom edge, the bars' heights, brings them back); they stay while
 the pointer is on them, while one of their menus is open, and while paused; overlays (sync status, notices, reactions)
 move clear of the bars while they show. In a window the bars stay visible (C-23.6.1). With reduced motion the fade is
 at most 100 ms.
 
 #### C-12.14 Click and double-click on the video
-Acceptance criteria: a click on the video plays or pauses for everyone (`playback.toggle`) after a short wait, so that
-a double-click toggles fullscreen without playing or pausing; the pointer over the video is the normal arrow (never a
+Acceptance criteria (owner, 2026-12-12): a single click (or tap) on the video does nothing (before, it played or paused
+for everyone after a short wait); a double-click toggles fullscreen, and a click is never half of one; in fullscreen a
+click while the bars are hidden only brings them back; the pointer over the video is the normal arrow (never a
 resize cursor from the window frame); a click on the video takes focus out of a text field, so shortcuts work again.
+
+#### C-12.15 Time elapsed or remaining
+Acceptance criteria: a click on the time left of the seek bar switches it to the time remaining (`−hh:mm:ss` with a
+real minus, the length minus the position rounded up, so it ends at `−00:00:00`; the elapsed time while the length is
+unknown), and a click switches back; the choice is kept on the device.
+
+#### C-12.16 Chapters list
+Acceptance criteria: a file with chapters (not YouTube) has a Chapters button by the volume; it lists every chapter with
+a small picture, its time and its name; choosing one seeks there (for everyone, with `playback.seek`); the pictures
+are made in the background without touching playback and are cached, for links only once the list is first opened.
 
 ---
 
@@ -1330,10 +1344,10 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | C-13.4 | Natural A–Z order, ignoring case | §13.3, R12.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.5 | The same media file types on every platform | §13.3 | — | ✅ | ✅ | 🟨 | ⏸ | Identical 26-extension lists. And: the same list (`MediaMatch.mediaExtensions`), plus video/ and audio/ MIME types in folders, as the web |
 | C-13.6 | Drag files in from the system | §21.1 | — | 🟨 | ✅ | 🟨 | ⏸ | Win: drop on the video (hint) or anywhere else (caption); rules unit-tested, not dropped by hand. And (0.4.0): Open with Kino and Share to Kino (one or several files, or text) follow Windows' drop rules and texts: play alone, use as your copy, add, or match; a shared link is added or played; shared text with an invite in it joins; no drop highlight (a share has none, the result shows in a notice); unit tests (`IncomingTest`, `ReceivedTest`), not by hand |
-| C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: Move up, Move down and drag (e2e) |
+| C-13.7 | Host-defined order: drag and drop, Move up and Move down | §13.3, R12.5 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: Move up, Move down and drag (e2e). Win (0.6.0): Play, Move up, Move down and Remove show on a row under the pointer (as permitted), drag to reorder kept; Add (files, folder, link) and Match my files are a toolbar; not by hand |
 | C-13.8 | Remove an item | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
 | C-13.9 | Play an item now | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke |
-| C-13.10 | "Open now" for a file or a link | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): Open now for a link (load), Enter adds (live test), not by hand. And: Open now in the link dialog. Web: "Open now…" for one file and in the link dialog (e2e) |
+| C-13.10 | "Open now" for a file or a link | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): Open now for a link (load), Enter adds (live test), not by hand. And: Open now in the link dialog. Web: "Open now…" for one file and in the link dialog (e2e). A link opened now is named by its server as an added one (C-14.1): Win 0.4.1, Web 2026-12-12, And 0.4.2 |
 | C-13.11 | Playlist limits and chunked adds | §13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit. And: adds in chunks of 100 |
 | C-13.12 | Automatic matching: duration first, then name | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.13 | "Choose my file…" per item | §13.4, R12.6 | — | ✅ | ✅ | 🟨 | ⏸ | Web e2e |
@@ -1341,7 +1355,7 @@ resize cursor from the window frame); a click on the video takes focus out of a 
 | C-13.15 | "Pick your file" when an unmapped item comes up | §13.4 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit + e2e |
 | C-13.16 | Duration tolerance max(2 s, 0.5%) | §13.5, R12.7 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
 | C-13.17 | Name comparison | §13.5, R12.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit |
-| C-13.18 | Mismatch indicator and "different name" note | §13.5, R12.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit; UI: manual |
+| C-13.18 | Mismatch indicator and "different name" note | §13.5, R12.9 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit; UI: manual. Win (0.6.0): each playlist row has the name on one line and the kind, length and your copy's state ("Your copy", "Pick your copy", "Length differs…", "Shared link", "Your link: …") on the second; the current item has an accent bar (unit `PlayerRulesTests`), not by hand |
 | C-13.19 | Only name and duration leave the device | §13.2, R12.10 | ✅ | ✅ | ✅ | 🟨 | ⏸ | |
 | C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. And: YouTube items play since 2026-12-08. Web: mixed playlists play, YouTube included, and Next moves on (e2e) |
 | C-13.21 | Resume position | §13.7, R12.16 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): in a screen, "Resume from m:ss" for someone with `playback.seek` while under 10 s, never applied by itself (`LocalPrefs.ResumeOffer` unit), not by hand. Web: saved, and offered in a screen to someone who may seek (unit, e2e); also applied when watching alone, with "Resumed at m:ss · Home restarts" (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). And: the web's rules (`ResumePositions` unit): saved every 5 s alone and in a screen, applied alone ("Resumed at m:ss" with Start over, Android has no Home key) and offered in a screen (Resume from); screenshots, not by hand |
@@ -1444,8 +1458,8 @@ a file opened before creating a screen becomes its first item.
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-14.1 | Add a link: direct URL or YouTube, detected | §13.6, R12.13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit; Web unit. And: the web's Add a link dialog (Playlist tab and the empty video), `LinkItems` unit, screenshots; checked by tests, not by hand. Device test (CI emulator): an https MP4 loads and plays (libmpv with Mozilla's CA bundle, verified), a YouTube item gets ready; playing it, YouTube answers error 150 on CI's emulator, so that part waits for a phone |
-| C-14.2 | Direct URL items play on every viewer | §13.6, R12.13 | — | ✅ | ✅ | 🟨 | ⏸ | Web: subject to the browser's codecs (C-15.3) |
+| C-14.1 | Add a link: direct URL or YouTube, detected | §13.6, R12.13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit; Web unit. And: the web's Add a link dialog (Playlist tab and the empty video), `LinkItems` unit, screenshots; checked by tests, not by hand. Device test (CI emulator): an https MP4 loads and plays (libmpv with Mozilla's CA bundle, verified), a YouTube item gets ready; playing it, YouTube answers error 150 on CI's emulator, so that part waits for a phone. Links named by their server (2026-12-12, every client): the file name from `Content-Disposition` (`filename*` first), else the end of the path, else the host; cleaned, at most 200 characters; a link over the theatre's 2048 characters says so. Win (0.4.1): `LinkName` (unit `LinkNameTests`), not by hand. Web: through the Worker's `/api/link` (unit `link.test.ts`); played alone, the top bar shows the name; not by hand. And (0.4.2): asks the server first ("Checking the link…", at most 4 s), also for shared links and alone (unit `LinkNameTest`), not on a phone |
+| C-14.2 | Direct URL items play on every viewer | §13.6, R12.13 | — | ✅ | ✅ | 🟨 | ⏸ | Web: subject to the browser's codecs (C-15.3). Web (2026-12-12): a direct link whose server allows CORS (Google Drive's download links) plays through ranged reads, an MKV link rewrapped as a local MKV is (unit `link.test.ts`, e2e), not by hand |
 | C-14.3 | URL items get a duration, so they end and auto-advance | §14.12 | ✅ | 🟨 | ✅ | 🟨 | ⏸ | Th: `item.duration` from the host or acting host while the length is unknown; smoke: a link gets its length and the screen ends it. Web: links probed before they're sent, and the host reports the length once loaded; checked by code review and tests on 2026-12-01, not by hand. Win: the host reports the length once libmpv knows it; links aren't probed before adding |
 | C-14.4 | External items reach everyone automatically | §13.6, R12.15 | ✅ | — | — | — | — | Th smoke |
 | C-14.5 | YouTube player | §13.6, R12.11 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th: `/yt` page. Win: WebView2. Web: the IFrame API directly (e2e plays a YouTube item); not checked by hand. And: the same /yt page in a WebView, `window.chrome.webview` over a WebMessageListener for Kino's origin (2026-12-08); checked by unit and screenshot tests, not by hand |
@@ -1454,7 +1468,9 @@ a file opened before creating a screen becomes its first item.
 | C-14.8 | End of a YouTube item: wait for everyone, host can skip | §14.13 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: sends `item.ended` at its end, or at once when it can't play it (with the reason), so it never holds the screen up; e2e: Next moves on. And: `item.ended` once per item at its end, on an error or an invalid link |
 | C-14.9 | YouTube titles | §13.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win and Web: oEmbed title (e2e on the web). And: oEmbed title (10 s, then `YouTube video {id}`) |
 | C-14.10 | YouTube errors explained | §15.5 | — | ✅ | ✅ | 🟨 | ⏸ | Embedding disabled, private, removed; Web: the screen isn't held up. And: Windows' texts in the video area (screenshot); also an old WebView, no WebView, the page not loading |
-| C-14.11 | A link that won't play says why | §15.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): the web's texts for a refusal with its status, a web page, or a network error (`LinkProbe`, HEAD or first byte; unit), not by hand. Web: names a refusal ("The link answered 403…"), a web page, or a network error (unit, e2e); checked by code review and tests on 2026-12-01, not by hand. And: a link that won't play says so as a link (the web's general text, `PlaybackProblems.LINK_FAILED`), and names the codec when libmpv says which one failed; it can't yet tell a refusal with its status, a web page, or a network failure apart (no HEAD check); unit tests (`PlaybackProblemsTest`), not by hand |
+| C-14.11 | A link that won't play says why | §15.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): the web's texts for a refusal with its status, a web page, or a network error (`LinkProbe`, HEAD or first byte; unit), not by hand. Web: names a refusal ("The link answered 403…"), a web page, or a network error (unit, e2e); checked by code review and tests on 2026-12-01, not by hand. And: a link that won't play says so as a link, and names the codec when libmpv says which one failed (`PlaybackProblemsTest`). And (0.4.2): asks the server again and names a refusal with its status ("The link answered 403 Forbidden…", 404), a web page or an unreachable server; HEAD, then the first kilobyte, with the player's user agent; the player's own error goes into diagnostics (unit `LinkProbeTest`), not on a phone. Win (0.4.1): a link is called a web page only when its first bytes are one too, not on HEAD alone (Drive answers HEAD with an empty page) (unit `LinkProbeTests`); (0.6.0) a page's text is read past the first KB to tell why Drive refused, a file never is (C-14.12); not by hand. Web (2026-12-12): the same rule, a ranged GET decides (unit `link.test.ts`), not by hand |
+| C-14.12 | Google Drive share links play | §13.6 | — | ✅ | ⬜ | ⬜ | ⏸ | Win (0.6.0, owner 2026-12-13): a pasted Drive view link (`/file/d/…/view`, `/preview`, `open?id=`, `uc?id=`, resource key kept) becomes Drive's direct download link, which is checked, named after the file and shared, so every Kino plays it; a private file, a download limit, a missing file or a folder says why in plain words instead of adding an item; a virus-scan page is confirmed once (unit `GoogleDriveTests`), not by hand. Web and And: Drive's direct download links play and are named (C-14.1, C-14.2), share links aren't converted |
+| C-14.13 | Your own link for a link item | §13.6 | — | 🟨 | ⬜ | ⬜ | ⏸ | Win (0.6.0, owner 2026-12-13): "Use my own link…" in a link row's menu (and in the notice of a link that didn't play) plays another link for that item for you only, while everyone stays on the same item in step; the row says "Your link: …"; "Use the shared link" goes back; kept per screen and item, forgotten with the item, nothing sent. Storage unit-tested (`OwnLinksAndChaptersTests`); playing it in step has no live test; not by hand |
 
 #### C-14.11 A link that won't play
 Acceptance criteria: when a link doesn't play, the message says which of these it is when the client can tell: the
@@ -1465,7 +1481,9 @@ link is a common sight on networks with a filtering proxy.
 #### C-14.1 Add a link
 Acceptance criteria: one field accepts an http(s) link or a YouTube link or id (watch, shorts, embed, live, youtu.be,
 m. and music. hosts, or a bare 11-character id); YouTube is stored as `https://www.youtube.com/watch?v=<id>`; a direct
-link is named after the last part of its path (else its host); needs `playlist.add_external`, and the field says so
+link is named after the file name its server gives (`Content-Disposition`, `filename*` first), else the last part of its path (decoded),
+else its host, cleaned and at most 200 characters (2026-12-12); a link longer than the theatre allows (2048 characters)
+says so; needs `playlist.add_external`, and the field says so
 without it.
 
 #### C-14.2 Direct URL items
@@ -1516,6 +1534,18 @@ Acceptance criteria: player errors are explained: 101 or 150 "The owner doesn't 
 YouTube"; 100 "This video is private or was removed"; others "YouTube couldn't play this video (error n)"; the viewer
 reports `nofile` and the screen isn't blocked (C-14.8).
 
+#### C-14.12 Google Drive share links
+Acceptance criteria: a pasted Drive view link (`/file/d/<id>/view`, `/preview`, `open?id=`, `uc?id=`, its resource key
+kept) becomes Drive's direct download link, which is checked, named after the file and shared, so every client plays
+it; a file that isn't public, is over its download limit or is missing, and a Drive folder, give a plain-words reason
+instead of an item; a virus-scan page is confirmed once.
+
+#### C-14.13 Your own link for a link item
+Acceptance criteria: a link item's menu offers "Use my own link…": that viewer plays another link (a mirror, their own
+copy) for the item while the screen stays on the same item, in step; the row says "Your link: …"; "Use the shared link"
+goes back; the choice is kept on the device per screen and item, forgotten when the item is removed, and never sent;
+the notice of a link that didn't play offers it too.
+
 ---
 
 ## Phase 15. Codecs and formats
@@ -1564,10 +1594,12 @@ the decoder, else with a WebAssembly decoder, and played in step with the video;
 | C-16.1 | Zoom 50–400% with pan | §16, R14.1 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit; Web unit, e2e |
 | C-16.2 | Aspect ratio override | §16, R14.2 | — | ✅ | ✅ | 🟨 | ⏸ | Web unit |
 | C-16.3 | Fit modes | §16, R14.3 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit (all five); Web unit (all five), e2e |
-| C-16.4 | Volume 0–100% and mute | §16, R14.4 | — | ✅ | ✅ | 🟨 | ⏸ | Web: the volume is remembered, mute is not |
-| C-16.5 | Volume boost to 200% with a one-time disclaimer | §16, R14.5 | — | ✅ | — | 🟨 | ⏸ | Web: none, by owner decision (2026-12-04) |
-| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit (`prefs.json`). Web: picture defaults, the per-file override, Reset and volume (unit, e2e); no boost on the web (C-16.5); not by hand |
+| C-16.4 | Volume 0–100% and mute | §16, R14.4 | — | ✅ | ✅ | 🟨 | ⏸ | Web: the volume is remembered, mute is not. Win (0.6.0): the mouse wheel over the video changes the volume in 5% steps as ↑/↓ do (both stop at 100% unless boost was allowed this session), with the indicator (C-16.9) (unit `PlayerRulesTests`), not by hand |
+| C-16.5 | Volume boost to 200% with a disclaimer once per session | §16, R14.5 | — | ✅ | — | 🟨 | ⏸ | Web: none, by owner decision (2026-12-04). Win (0.6.0): the warning asks on crossing 100% once each time Kino starts ("Boost anyway" or "Keep at 100%"; up to 0.5.0 it asked once for ever); Kino always starts at 100% or less; the slider marks 100–200% as the boost zone (a tick at 100%, the caution colour) and the percentage turns that colour while boosted (unit `PlayerRulesTests`), not by hand |
+| C-16.6 | Remember preferences: defaults and per file | §16, R14.6 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit (`prefs.json`). Web: picture defaults, the per-file override, Reset and volume (unit, e2e); no boost on the web (C-16.5); not by hand. Win (0.6.0): boost acceptance is no longer saved (C-16.5) |
 | C-16.7 | Local-only guarantee | §16, R14.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | No protocol message carries them |
+| C-16.8 | HDR video shown as HDR, with a switch | §16 | — | 🟨 | — | ⬜ | ⏸ | Win (0.6.0, owner 2026-12-13): HDR10, HLG and Dolby Vision play as HDR when Windows' HDR is on for Kino's display (`target-colorspace-hint` auto; off: no, tone-mapped to SDR); Picture names the format and shows an HDR switch for an HDR video on an HDR display, kept; a display change is noticed within 5 s. Detection and the switch rule unit-tested (`PlayerRulesTests`); not checked on an HDR display (none at hand), not by hand. Web: the browser decides |
+| C-16.9 | Volume by mouse wheel, with an indicator over the video | §16 | — | ✅ | ⬜ | ⬜ | ⏸ | Win (0.6.0, owner 2026-12-13): the wheel over the video steps the volume 5% (C-16.4); any change shows "Volume 85%", "Volume 150% (boost)" or "Muted" at the top left of the video for a moment (below the sync overlay), closed with the other overlays when a dialog or the home page shows (unit `PlayerRulesTests`), not by hand |
 
 #### C-16.1 Zoom and pan
 Acceptance criteria: zoom from 50% to 400% in 5% steps; pan of ±100% appears when zoomed above 100%.
@@ -1583,17 +1615,29 @@ letterbox or crop depending on the window's shape.
 Acceptance criteria: 0–100% with a slider, ↑/↓ and M; muting is local and never affects others.
 
 #### C-16.5 Volume boost
-Acceptance criteria: the first time the volume goes above 100%, a one-time notice about distortion and hearing safety
-asks for confirmation; after that the slider goes to 200%; YouTube stays capped at 100%. The web has no boost (owner decision, 2026-12-04): its volume stops at 100%.
+Acceptance criteria: the first time in a session (each time the app starts) the volume goes above 100%, a notice about
+distortion and hearing safety asks for confirmation; after that the slider goes to 200%; the app never starts above
+100%; the slider marks 100–200% as the boost zone (owner, 2026-12-13; before, the confirmation was asked once for ever); YouTube stays capped at 100%. The web has no boost (owner decision, 2026-12-04): its volume stops at 100%.
 
 #### C-16.6 Remember preferences
-Acceptance criteria: zoom, pan, aspect, fit, volume, boost acceptance, personal sync offset and subtitle settings are
+Acceptance criteria: zoom, pan, aspect, fit, volume, personal sync offset and subtitle settings are
 saved locally as defaults; "Remember for this file only" saves an override for the current file; "Reset to defaults"
 clears it; nothing is stored on the theatre.
 
 #### C-16.7 Local-only guarantee
 Acceptance criteria: no protocol message carries any C-16 setting, the personal offset or subtitle style; a review of
 the protocol types confirms it.
+
+#### C-16.8 HDR
+Acceptance criteria: an HDR video (HDR10, HLG or Dolby Vision) is shown as HDR when the display is in HDR mode; the
+picture settings name the video's format and, for an HDR video on an HDR display, offer an HDR switch (off: tone-mapped
+to SDR), kept on the device; a move to another display, or the display's HDR mode changing, is noticed within a few
+seconds.
+
+#### C-16.9 Volume by mouse wheel, and the indicator
+Acceptance criteria: the mouse wheel over the video changes the volume in 5% steps as ↑/↓ do, stopping at 100% unless
+boost was allowed this session; any volume change shows "Volume 85%", "Volume 150% (boost)" or "Muted" over the video
+for a moment.
 
 ---
 
@@ -1606,14 +1650,14 @@ the protocol types confirms it.
 | C-17.1 | Load an external subtitle file | §17.1, R15.1 | — | ✅ | ✅ | 🟨 | ⏸ | |
 | C-17.2 | A same-named file next to the video | §17.1, R15.1 | — | ✅ | 🟨 | 🟨 | ⏸ | Win (0.4.0): "Next to the video: {name}" from the video's folder (the web's rule, exact name first), never on by itself (`sub-auto=no`) (`SubtitleFiles` unit), not by hand. Web: needs folder access. And (0.4.0): "Next to the video: {name}" (the web's rule), only for subtitle files that come with the video: picked together, in the added or matched folder, or shared with it; never turned on by itself; unit and screenshot tests (`SubtitleTests`), not by hand |
 | C-17.3 | Formats: SRT, WebVTT, ASS/SSA | §17.1, R15.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web unit: one test per format (SRT, WebVTT, ASS, SSA), plus encodings (UTF-16 with BOM, Windows-1252); ASS drawings are dropped |
-| C-17.4 | Embedded tracks ("In the file") | §17.1, R15.2 | — | ✅ | 🟨 | 🟨 | ⏸ | Web: "In the file: <language>" lists an MKV's text subtitle tracks, read in the background with progress (unit, e2e); picture subtitles and MP4 text tracks aren't read |
+| C-17.4 | Embedded tracks ("In the file") | §17.1, R15.2 | — | ✅ | 🟨 | 🟨 | ⏸ | Web: "In the file: <language>" lists an MKV's text subtitle tracks, read in the background with progress (unit, e2e); picture subtitles and MP4 text tracks aren't read. Win (0.5.0): the Subtitles flyout says when a track is pictures (PGS, VobSub); (0.6.0) such a track takes size and position (C-17.11) |
 | C-17.5 | Subtitles belong to one playlist item | §17.1, R15.3 | ✅ | — | — | — | — | Th smoke (deleted with the item) |
 | C-17.6 | "Also share with viewers" (upload) | §17.2, R15.4, R15.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win live. Web: `uploadSubtitle` exists, no UI |
 | C-17.7 | Stop sharing (unshare) | §17.2 | ✅ | 🟨 | 🟨 | 🟨 | ⏸ | Th smoke. Win: "Stop sharing this file" in Subtitles; by-hand check pending. |
 | C-17.8 | Download shared subtitles | §17.2, R15.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Win live. Web: `downloadSubtitle` exists, no UI |
 | C-17.9 | Viewer's choice per item | §17.3, R15.5 | — | ✅ | ✅ | 🟨 | ⏸ | Web: per item; a file's forced or default track shows until the viewer picks another, as Windows (`subChoice.test.ts`, e2e) |
 | C-17.10 | Timing offset per file, ±10 s | §17.4, R15.7 | — | ✅ | ✅ | 🟨 | ⏸ | Win unit. Web: per subtitle file, ±10 s in 0.1 s steps, − and + buttons, off without subtitles (unit) |
-| C-17.11 | Style | §17.4, R15.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): Outline colour (Black, Dark grey, Navy, White), off with the background box (unit), not by hand. Web: Windows' settings (font, five colours, outline width and colour, box opacity, position), older settings carried over (unit), not by hand |
+| C-17.11 | Style | §17.4, R15.8 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): Outline colour (Black, Dark grey, Navy, White), off with the background box (unit), not by hand. Web: Windows' settings (font, five colours, outline width and colour, box opacity, position), older settings carried over (unit), not by hand. Win (0.5.0): the style applies to every text subtitle again, ASS/SSA (.ass files, most MKV tracks) included: libmpv starts with `sub-ass-override=force`, set once (changing it while playing left SRT in its old look; checked offscreen with libmpv 0.42; unit `SubtitleTests`). Win (0.6.0): with no subtitles shown the timing and look are greyed out; for a picture track font, colour, outline and box are greyed out with a line why, and size (`sub-scale`) and position apply (unit `PlayerRulesTests`); not by hand |
 | C-17.12 | "{name} shared subtitles" announcement | §17.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: no chat to show it in |
 | C-17.13 | No subtitles for YouTube items | §17.1 | — | 🟨 | — | 🟨 | ⏸ | Win (0.4.0): the Subtitles button is disabled during YouTube items; code review, no UI test; not by hand. And: the Subtitles button is off for YouTube items; the Audio track sheet has only the YouTube controls switch |
 
@@ -1677,16 +1721,18 @@ videos" (§17.1).
 
 | ID | Task | § | Th | Win | Web | And | Lin | Tests / notes |
 |---|---|---|---|---|---|---|---|---|
-| C-18.1 | Text chat with an unread count | §18, R16.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit (parse). Web: browser test; checked by hand. And (owner report 2026-12-08, fixed): the input stays above the navigation bar and the keyboard; typing keeps the video and the input (the rest makes way); fullscreen has a chat panel. Screenshots and tests, not on a phone |
+| C-18.1 | Text chat with an unread count | §18, R16.1 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke; Win unit (parse). Web: browser test; checked by hand. And (owner report 2026-12-08, fixed): the input stays above the navigation bar and the keyboard; typing keeps the video and the input (the rest makes way); fullscreen has a chat panel. Screenshots and tests, not on a phone. Win (0.6.0): messages from the same person in a row share one header (their initial in their colour, name, time); notices are one small line; not by hand |
 | C-18.2 | Chat history for late joiners | §18, R16.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
-| C-18.3 | Emoji reactions | §18, R16.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
-| C-18.3.1 | Send a reaction | §18 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: browser test; checked by hand |
+| C-18.3 | Emoji reactions | §18, R16.3 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand. Any single emoji since 2026-12-12: C-18.3.3; the quick bar of the most used: C-18.3.4 |
+| C-18.3.1 | Send a reaction | §18 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Web: browser test; checked by hand. Since 2026-12-12 the bar holds the eight most used (C-18.3.4) |
 | C-18.3.2 | Reactions float over the video for 3 s | §18 | — | ✅ | ✅ | 🟨 | ⏸ | Web: browser test; checked by hand |
-| C-18.4 | GIF search (GIPHY, Kino's own key) | §18, R16.4, R16.5 | — | ✅ | ✅ | 🟨 | ⏸ | Owner decision 2026-12-08: no key setting anywhere. Win: built in from the secret `GIPHY_API_KEY` (0.2.1; checked in the published zip), unit (`SettingsTests`). Web: the Worker secret behind `/api/gifs` (unit `gifs.test.ts`; the browser test searches when CI has the secret; live search checked 2026-12-08). And: `BuildConfig.GIPHY_API_KEY` from the secret (0.2.0 on), unit and screenshots, not on a phone |
+| C-18.3.3 | Any single emoji as a reaction (`react.emoji`), from a picker | §18 | ✅ | ✅ | ✅ | ⬜ | ⏸ | Th (2026-12-12): feature `react.emoji`: one emoji of at most 32 UTF-16 code units (ZWJ sequences with U+FE0F, skin tones, tag sequences, flags, keycaps); text, digits, whitespace, two emoji and control characters refused with "a reaction must be one emoji"; the legacy eight stay valid; same rate limit (unit: every fully-qualified Unicode 16.0 emoji; smoke when listed); protocol README and welcome example. Win (0.5.0): More… opens a searchable picker by category (built-in list up to Emoji 14.0, no skin tones; or Win + .), received emoji shown as sent (unit `ChromeTests`), not by hand. Web (2026-12-12): More reactions opens a picker (search by name, categories, skin tone) (unit `reactions.test.ts`, e2e), not by hand. Both offer only the eight without the feature. And: draws others' emoji (as text since 0.4.1), sends only the eight; no picker |
+| C-18.3.4 | Quick bar: the eight most used reactions | §18 | — | ✅ | ✅ | ⬜ | ⏸ | Win (0.5.0) and Web (2026-12-12): the eight you use most on this device, per profile (count, then most recent), filled up with the legacy eight; worked out again only after a pick from the picker, never after a quick-bar click, so a button never moves under the pointer (unit `ChromeTests`, `reactions.test.ts`), not by hand |
+| C-18.4 | GIF search (GIPHY, Kino's own key) | §18, R16.4, R16.5 | — | ✅ | ✅ | 🟨 | ⏸ | Owner decision 2026-12-08: no key setting anywhere. Win: built in from the secret `GIPHY_API_KEY` (0.2.1; checked in the published zip), unit (`SettingsTests`). Web: the Worker secret behind `/api/gifs` (unit `gifs.test.ts`; the browser test searches when CI has the secret; live search checked 2026-12-08). And: `BuildConfig.GIPHY_API_KEY` from the secret (0.2.0 on), unit and screenshots, not on a phone. Win (0.6.0): the GIF button opens a larger picker over the chat (search on top, two or, on a wide window, three columns of about 160 px); not by hand |
 | C-18.5 | Pasted GIF links | §18, R16.4 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th unit (allow list); Win unit. Web: unit and browser test; checked by hand |
 | C-18.6 | System messages | §18, R16.6 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: browser test; checked by hand |
 | C-18.7 | Chat permissions and muted state | §18, R16.7 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. Web: permissions, mute ("You are muted in this screen.") and "Slow down a little" (browser test); mute checked by hand |
-| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03; redesigned 2026-12-08 (the owner's design, every client): bottom left, the initial and the name in the person's colour (shared palette, FNV-1a of the viewer id), a flat bubble, the mute icon only while the pointer is near, a click opens the chat. Web e2e (look, near, click) and a screenshot. Win: built, unit (`ChatColorsTests`), not seen on screen. And: the same bubble (long-press to mute: no hover), a tap opens the Chat tab or, in fullscreen, the chat panel; unit (`ChatColorsTest`), screenshots and tests, not on a phone |
+| C-18.8 | Chat pop-ups over the video | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03; redesigned 2026-12-08 (the owner's design, every client): the initial and the name in the person's colour (shared palette, FNV-1a of the viewer id), a flat bubble, the mute icon only while the pointer is near, a click opens the chat. Owner 2026-12-12 (every client): at the bottom right, newest at the bottom, notices kept clear of them, and in fullscreen an attention mark in the sender's colour. Web (2026-12-12): under the toasts in that corner; in fullscreen the screen's edge glows (pulses twice, gone within 2 s, a new message restarts it; brief without motion) (e2e: corner, glow, restart) and a screenshot. Win (0.4.1): bottom right, toasts left of them; (0.5.0) in fullscreen the whole video's edge glows (3 px, pulses twice over 1.6 s, fades in 0.4 s; muted people never glow) instead of 0.4.1's outline and ring on the bubble (unit `ChatColorsTests`, `ChatPopsTests`), not seen by hand. And (0.4.2): bottom right; in fullscreen each new pop-up has an outline in the sender's colour and a ring that pulses twice (Windows 0.4.1's look, not yet the screen-edge glow); notices above, or left of a tall GIF; reactions float up left of them; long-press to mute (no hover) (unit `ChatPopsTest`, screenshots), not on a phone |
 | C-18.9 | Mute someone's pop-ups, only for you | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Local only, nothing sent. Web unit and e2e. Win unit (prefs) |
 | C-18.10 | Hide someone's chat, only for you | §18 | — | 🟨 | ✅ | 🟨 | ⏸ | Owner request 2026-12-03. Local only. Web unit and e2e. Win unit (prefs) |
 
@@ -1701,9 +1747,17 @@ Acceptance criteria: the theatre keeps the last 100 messages (text, GIF, system)
 client shows them on join and de-duplicates by id.
 
 #### C-18.3 Reactions
-- **C-18.3.1** A reaction bar with exactly 👍 ❤️ 😂 😮 😢 🔥 👏 🎉; needs `chat.react` and not being muted; 10 per 5 s.
+- **C-18.3.1** A reaction bar of eight, starting with 👍 ❤️ 😂 😮 😢 🔥 👏 🎉 (the legacy eight; since 2026-12-12 the
+  most used, C-18.3.4); needs `chat.react` and not being muted; 10 per 5 s.
 - **C-18.3.2** Each reaction floats over the video for 3 s with the sender's name; several can show at once (at most
   6); reactions are never stored or shown to late joiners.
+- **C-18.3.3** With the theatre's `react.emoji` feature a reaction is any single emoji (at most 32 UTF-16 code units:
+  ZWJ sequences, skin tones, tag sequences, flags, keycaps); text, two emoji, whitespace and control characters are
+  refused with "a reaction must be one emoji"; a picker (search, categories) sends one; others' reactions show the
+  emoji they sent; without the feature only the legacy eight are offered.
+- **C-18.3.4** The quick bar shows the eight reactions used most on this device, per profile (count, then most
+  recent), filled up with the legacy eight; it is worked out again only after a pick from the picker, so a button
+  never moves under the pointer.
 
 #### C-18.4 GIF search
 Acceptance criteria: the GIF picker searches GIPHY (trending when empty; 24 results; rating pg-13) with Kino's own key:
@@ -1725,7 +1779,9 @@ playing, subtitle shares, hold and ready-check results appear in chat, styled ap
 Acceptance criteria (owner, 2026-12-03): while the chat isn't in view (another side panel tab, a closed panel, or
 fullscreen), every message and GIF from someone else pops up over the bottom right of the video, fullscreen included,
 with the sender's name and the text (up to 3 lines) or the GIF itself; at most 3 at once, 6 s each (a GIF 8 s); system
-messages and your own don't pop up; clicking one opens the chat; pop-ups sit clear of the fullscreen bars.
+messages and your own don't pop up; clicking one opens the chat; pop-ups sit clear of the fullscreen bars. In
+fullscreen a new pop-up draws the eye with the sender's colour: the screen's edge glows, pulsing twice and fading within
+2 s, restarted by the next one, shown briefly without motion (owner, 2026-12-12).
 
 #### C-18.9 Mute someone's pop-ups
 Acceptance criteria: anyone can mute another viewer's pop-ups for themselves, from the viewers list, from a pop-up and
@@ -1758,6 +1814,7 @@ Acceptance criteria: without `chat.send`, or when muted, the input is disabled w
 | C-19.6 | Form errors shown where the form is | — | — | 🟨 | ✅ | 🟨 | ⏸ | Win: settings-page errors show on the page; by-hand check pending. |
 | C-19.7 | Progress for slow actions | — | — | ✅ | ✅ | 🟨 | ⏸ | Connecting, joining, creating, reading files |
 | C-19.8 | Diagnostics log anyone can save | — | — | ✅ | ✅ | 🟨 | ⏸ | Win: Screen settings → Save diagnostics… (unit; by code review, not by hand). Web: "Download diagnostics" in Screen settings (unit, e2e); checked by code review and tests on 2026-12-01, not by hand; fixed in the review: the host's log held the names of files it added. And: Screen settings → Save diagnostics… (Windows' file name and header lines; `DiagReport` unit, screenshot); checked by tests, not by hand |
+| C-19.9 | Closing the app exits cleanly | — | — | 🟨 | — | — | ⏸ | Win: closing could leave the PC stuck (other apps' windows disabled, error sounds on every click). 0.4.1: the window hides, then the player, pop-ups, timers and the screen connection end in order, none waited on for more than a moment, and a watchdog makes sure Kino has exited a few seconds later (unit `ShutdownTests`); later also the dialog and glow pop-ups and the side panel's per-frame handler. 0.4.2 (the real cause): the 200 ms input check enumerated every top-level window once the video host was gone; it now touches only live-host children of Kino's own process (code review, no test); not by hand |
 
 #### C-19.1 Error wording
 Acceptance criteria: each code in protocol §4.4 has client wording: `wrong_password` "Wrong password."; `full` "This
@@ -1796,6 +1853,11 @@ keeps at least the last few thousand entries. Used to trace sync reports that ca
 Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}…"), connecting and reading files
 ("Reading 3 of 12: {name}") show progress, and the action can't be started twice.
 
+#### C-19.9 Closing exits cleanly
+Acceptance criteria: closing the app ends the player, pop-ups, timers and the screen connection without waiting on any
+of them for more than a moment, the process has exited a few seconds later whatever happens, and no other app's window
+is left disabled or frozen.
+
 ---
 
 ## Phase 20. Builds, distribution and updates
@@ -1807,10 +1869,10 @@ Acceptance criteria: creating, joining ("Looking for 7K3QXM…", "Joining {name}
 | C-20.1 | Release packages | §21, R17.1, R17.3, R17.4, R17.5 | — | ✅ | ✅ | 🟨 | ⏸ | Win: installer and portable, x64/x86/ARM64. Web: static build. And: 0.1.0 published 2026-12-08, one signed APK per processor type (arm64-v8a, armeabi-v7a, x86_64, x86) with `SHA256SUMS.txt`; built in CI and tested on its emulator, not yet installed on a phone. Linux AppImage/deb on hold |
 | C-20.2 | Release pipeline in each repo's CI | §21 | ✅ | ✅ | ✅ | ✅ | ⏸ | Th: GitHub Actions deploys each theatre to its own Cloudflare account (environment `theatre-<id>`), canary first. Web: Cloudflare Workers Builds deploys every push to `main` (since 2026-12-07). And: tag `v<version>` tests, builds, signs, checks the signing key's fingerprint, checksums and publishes (`release.yml`; 0.1.0 on 2026-12-08) |
 | C-20.3 | Signed releases | — | — | 🟨 | — | ✅ | ⏸ | Win: SignPath pipeline ready, waiting for approval. And: signed with the release key (stored as repository secrets); the workflow refuses an APK whose certificate isn't the one in `assetlinks.json` |
-| C-20.4 | Update notice | — | — | ✅ | ✅ | 🟨 | ⏸ | Win: in-app updater (pop-up, download, SHA-256 check, silent install or portable swap, restart), unit (`UpdatesTests`, `UpdaterTests`) and a scripted portable update. Web: `/version.json`, Reload bar, unit and e2e |
+| C-20.4 | Update notice | — | — | ✅ | ✅ | 🟨 | ⏸ | Win: in-app updater (pop-up, download, SHA-256 check, silent install or portable swap, restart), unit (`UpdatesTests`, `UpdaterTests`) and a scripted portable update. Web: `/version.json`, Reload bar, unit and e2e. Win (0.5.0): Check for updates on the home page's About ("Checking…", "You're up to date (0.5.0)", the offer, or why it failed in plain words); (0.6.0) an update found in a screen or while watching never pops up: it waits for the home page with nothing playing, and is withdrawn if the home page goes; Check for updates still asks at once (unit `PlayerRulesTests`), not by hand |
 | C-20.5 | Download page picks the right file | §21 | ✅ | — | — | — | — | UI: manual. Since 2026-12-08 a Windows / Android switch (this device's first, or `#windows`, `#android`); Android picks the APK by processor type (arm64-v8a unless the browser says otherwise) with links and sizes from the latest release. Headless screenshots, not checked by hand. Downloads (and the release info) come from this site since 2026-12-08: `/get/<app>/latest/<file>` streams the file from GitHub Releases (`directory/worker.js`, `node --test` in CI); the copy lint refuses a GitHub download link |
 | C-20.6 | Bundled theatre list matches `servers.json` | §4.2 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Aurora and Nova in all three |
-| C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | 🟨 | ⏸ | Win (0.4.0): About in the lobby (version, licence, source, privacy, credits); code review, no UI test; not by hand. Web: About dialog, e2e. And: About in the lobby (version, licence, source, what stays and what is shared, credits; screenshot), not by hand |
+| C-20.7 | About: version, licence, credits, privacy | — | — | 🟨 | ✅ | 🟨 | ⏸ | Win (0.4.0): About in the lobby (version, licence, source, privacy, credits); code review, no UI test; not by hand. Web: About dialog, e2e. And: About in the lobby (version, licence, source, what stays and what is shared, credits; screenshot), not by hand. Win (0.5.0): an About card on the home page (version, Check for updates, licence, GitHub links, kino.sriharan.me for downloads, credits); its link opens the About dialog with the privacy text; not by hand |
 | C-20.8 | Production defaults: only media, controls and interactions on by default | — | — | ✅ | ✅ | 🟨 | ⏸ | Owner decisions 2026-12-03 and 2026-12-07: on in both clients (Win `ReleaseDefaults.Production` from 0.2.0, Web `PRODUCTION_DEFAULTS` from 2026-12-07); the sync details are off until turned on; checked by tests, not by hand |
 
 #### C-20.1 Release packages
@@ -2037,7 +2099,7 @@ The gate passes when **all** of these are true, and the check is recorded in C-2
 | C-23.3.3 | Spacing and sizing | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.3.4 | Corner radius | — | ⬜ | ⬜ | 🟨 | ⬜ | ⬜ | Web: the M3 corner scale as tokens, used by buttons, cards, dialogs, rail, lists |
 | C-23.3.5 | Elevation | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
-| C-23.3.6 | Motion | — | ⬜ | ⬜ | 🟨 | ⬜ | ⬜ | Web: M3 Expressive spring curves as tokens (buttons, dialogs, rows, toasts); reduced motion respected |
+| C-23.3.6 | Motion | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | Web: M3 Expressive spring curves as tokens (buttons, dialogs, rows, toasts); reduced motion respected. Win (0.5.0): short Fluent decelerate and accelerate curves (`Anim`) for the sliding side panel, the fullscreen bars, pop-ups, dialogs and the home page, all off with Windows' animation effects off (unit `ChromeTests`) |
 | C-23.3.7 | Token pipeline (one source, generated per platform) | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | `design/build.mjs` (`npm run check` finds stale files); not yet in CI |
 | C-23.4 | Iconography and app icon | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | App icon: the original Kino's logo on both (`design/build.mjs`). Win: Fluent System Icons on the bars and rail. Web: Material Symbols Rounded (owner, 2026-12-04), not yet on every screen (emoji and text symbols remain in places) |
 | C-23.5 | Component library specification | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Sub-tasks C-23.5.1 to C-23.5.18 below |
@@ -2046,7 +2108,7 @@ The gate passes when **all** of these are true, and the check is recorded in C-2
 | C-23.6.2 | Responsive browser | — | ⬜ | — | 🟨 | — | — | Web: M3 compact below 840 px (rail as a navigation bar, panel under), phone volume slider hidden; container queries and the other breakpoints not yet |
 | C-23.6.3 | Phone | — | — | — | ⬜ | ⬜ | — | Web = phone browsers |
 | C-23.6.4 | Tablet | — | — | — | ⬜ | ⬜ | — | Web = tablet browsers |
-| C-23.7 | Screen-by-screen redesign | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | First pass 2026-12-04: Web lobby (C-23.7.1), screen view and controls (C-23.7.4, .5), rail and side panel (C-23.7.6); Windows top bar room pill and rail (C-23.7.4, .6). Blind UI review 1 (2026-12-04, `design/audit/review-1/`): both 5/10; popovers, phone layout, contrast, duplicates fixed on both (wiki Reference-Player-Layout). Inner panels and dialogs not yet relaid out; checked by tests and screenshots on 2026-12-04 (Windows after the review: build and tests only), not by hand. The rail is gone (owner, 2026-12-08/09): Viewers, Playlist and Chat are tabs in the bottom bar, left of the right-hand group behind a divider, with a ✕ on the panel (web; Windows 0.3.0; Android fullscreen 0.3.3); checked by the web e2e, Windows build and Android screenshot tests, not by hand |
+| C-23.7 | Screen-by-screen redesign | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | First pass 2026-12-04: Web lobby (C-23.7.1), screen view and controls (C-23.7.4, .5), rail and side panel (C-23.7.6); Windows top bar room pill and rail (C-23.7.4, .6). Blind UI review 1 (2026-12-04, `design/audit/review-1/`): both 5/10; popovers, phone layout, contrast, duplicates fixed on both (wiki Reference-Player-Layout). Inner panels and dialogs not yet relaid out; checked by tests and screenshots on 2026-12-04 (Windows after the review: build and tests only), not by hand. The rail is gone (owner, 2026-12-08/09): Viewers, Playlist and Chat are tabs in the bottom bar, left of the right-hand group behind a divider, with a ✕ on the panel (web; Windows 0.3.0; Android fullscreen 0.3.3); checked by the web e2e, Windows build and Android screenshot tests, not by hand. Windows 0.5.0 and 0.6.0 (owner requests 2026-12-12 and 13): a home page laid out like the web's lobby, dialogs over the video, a sliding side panel, the room pill, viewer cards, the playlist rows and toolbar, chat grouped by sender, a larger GIF picker; built and unit-tested, not by hand. The rework itself waits for the gate |
 | C-23.8 | Accessibility, WCAG 2.2 AA | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | |
 | C-23.9 | Localisation readiness | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Th: C-23.9.6 needs a protocol addition |
 | C-23.10 | Per-platform implementation | — | ⬜ | 🟨 | 🟨 | ⬜ | ⬜ | Detail in each platform roadmap (WIN-23, WEB-23) |
