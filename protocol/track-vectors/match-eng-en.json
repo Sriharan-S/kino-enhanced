@@ -1,0 +1,17 @@
+{
+  "format": "kino-track-vector", "version": 1, "id": "match-eng-en",
+  "title": "The setter's copy says eng, this copy says en (and pt-BR against por): matched by the primary subtag after ISO 639-2 to 639-1",
+  "spec": ["docs §13.8 Matching 2-4"],
+  "kind": "match",
+  "tracks": [
+    { "index": 1, "lang": "ja", "title": "Japanese", "codec": "aac", "channels": 2 },
+    { "index": 2, "lang": "en", "title": "English", "codec": "aac", "channels": 2 },
+    { "index": 3, "lang": "por", "codec": "aac", "channels": 2 }
+  ],
+  "cases": [
+    { "want": { "index": 1, "lang": "eng", "title": "English", "codec": "eac3", "channels": 6 }, "expect": 2 },
+    { "want": { "index": 2, "lang": "jpn", "codec": "aac", "channels": 2 }, "expect": 1 },
+    { "want": { "index": 5, "lang": "pt-BR" }, "expect": 3 },
+    { "want": { "index": 1, "lang": "fre", "title": "French" }, "expect": null }
+  ]
+}

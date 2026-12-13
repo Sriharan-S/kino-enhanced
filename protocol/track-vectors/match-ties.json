@@ -1,0 +1,21 @@
+{
+  "format": "kino-track-vector", "version": 1, "id": "match-ties",
+  "title": "Equal scores go to the lowest index; a field counts only when both sides have it; the full tag (+1) and the index (+1) break near-ties",
+  "spec": ["docs §13.8 Matching 4"],
+  "kind": "match",
+  "tracks": [
+    { "index": 1, "lang": "pt-PT", "codec": "aac", "channels": 2 },
+    { "index": 2, "lang": "pt-BR", "codec": "aac", "channels": 2 },
+    { "index": 3, "lang": "pt", "codec": "aac", "channels": 2 },
+    { "index": 4, "lang": "es", "codec": "aac" },
+    { "index": 5, "lang": "es", "codec": "aac" }
+  ],
+  "cases": [
+    { "want": { "index": 9, "lang": "por", "codec": "aac", "channels": 2 }, "expect": 3 },
+    { "want": { "index": 9, "lang": "pt-br", "codec": "aac", "channels": 2 }, "expect": 2 },
+    { "want": { "index": 3, "lang": "pt-BR", "codec": "aac" }, "expect": 2 },
+    { "want": { "index": 1, "lang": "por" }, "expect": 1 },
+    { "want": { "index": 9, "lang": "spa", "channels": 2 }, "expect": 4 },
+    { "want": { "index": 5, "lang": "spa", "codec": "AAC" }, "expect": 5 }
+  ]
+}

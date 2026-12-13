@@ -1,0 +1,13 @@
+{
+  "format": "kino-track-vector", "version": 1, "id": "label",
+  "title": "A track's label: title · LANG · codec · {n} ch, Forced for forced subtitles, or Track {index}",
+  "spec": ["docs §13.8 label", "Reference-Subtitles-View-and-Storage §3.4 Showing it"],
+  "kind": "label",
+  "cases": [
+    { "track": { "index": 2, "lang": "jpn", "title": "Japanese", "codec": "aac", "channels": 2 }, "expect": "Japanese · JPN · aac · 2 ch" },
+    { "track": { "index": 1, "lang": "eng", "codec": "subrip", "forced": true }, "expect": "ENG · subrip · Forced" },
+    { "track": { "index": 1, "lang": "eng", "codec": "subrip", "forced": false }, "expect": "ENG · subrip" },
+    { "track": { "index": 3 }, "expect": "Track 3" },
+    { "track": "off", "expect": "Off" }
+  ]
+}

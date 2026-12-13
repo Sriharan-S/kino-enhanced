@@ -1,0 +1,18 @@
+{
+  "format": "kino-track-vector", "version": 1, "id": "match-no-language",
+  "title": "Tracks without a language: by title when the setter's has one (also when its language isn't in this copy), else by index",
+  "spec": ["docs §13.8 Matching 3"],
+  "kind": "match",
+  "tracks": [
+    { "index": 1, "lang": "und", "title": "Director", "codec": "aac", "channels": 2 },
+    { "index": 2, "title": "Main", "codec": "aac", "channels": 6 },
+    { "index": 3, "codec": "aac", "channels": 2 }
+  ],
+  "cases": [
+    { "want": { "index": 1, "title": "main" }, "expect": 2 },
+    { "want": { "index": 1, "lang": "eng", "title": "Director" }, "expect": 1 },
+    { "want": { "index": 3 }, "expect": 3 },
+    { "want": { "index": 4 }, "expect": null },
+    { "want": { "index": 2, "title": "Isolated score" }, "expect": null }
+  ]
+}

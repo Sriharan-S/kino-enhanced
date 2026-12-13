@@ -1,0 +1,29 @@
+{
+  "format": "kino-track-vector", "version": 1, "id": "norm",
+  "title": "Language tags: primary subtag, lower case, ISO 639-2 (B and T) to 639-1, und/mul/zxx/empty are no language",
+  "spec": ["docs §13.8 Matching 2", "Reference-Subtitles-View-and-Storage §3.4 norm"],
+  "kind": "norm",
+  "cases": [
+    { "tag": "en", "expect": "en" },
+    { "tag": "eng", "expect": "en" },
+    { "tag": "ENG", "expect": "en" },
+    { "tag": "en-US", "expect": "en" },
+    { "tag": "jpn", "expect": "ja" },
+    { "tag": "ger", "expect": "de" },
+    { "tag": "deu", "expect": "de" },
+    { "tag": "fre", "expect": "fr" },
+    { "tag": "fra", "expect": "fr" },
+    { "tag": "chi", "expect": "zh" },
+    { "tag": "zho", "expect": "zh" },
+    { "tag": "pt-BR", "expect": "pt" },
+    { "tag": "por", "expect": "pt" },
+    { "tag": "tam", "expect": "ta" },
+    { "tag": "may", "expect": "ms" },
+    { "tag": "fil", "expect": "fil" },
+    { "tag": "und", "expect": null },
+    { "tag": "mul", "expect": null },
+    { "tag": "zxx", "expect": null },
+    { "tag": "", "expect": null },
+    { "tag": null, "expect": null }
+  ]
+}

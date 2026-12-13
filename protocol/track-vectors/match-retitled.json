@@ -1,0 +1,17 @@
+{
+  "format": "kino-track-vector", "version": 1, "id": "match-retitled",
+  "title": "Same language, other titles: the title (+4) decides between candidates; a title that matches nothing still matches by language, the best of the rest by codec and channels",
+  "spec": ["docs §13.8 Matching 3-4"],
+  "kind": "match",
+  "tracks": [
+    { "index": 1, "lang": "eng", "title": "Full", "codec": "subrip", "forced": false },
+    { "index": 2, "lang": "eng", "title": "Signs & Songs", "codec": "ass", "forced": true },
+    { "index": 3, "lang": "eng", "title": "SDH", "codec": "subrip", "forced": false }
+  ],
+  "cases": [
+    { "want": { "index": 1, "lang": "eng", "title": "  signs   &  songs ", "codec": "ass", "forced": true }, "expect": 2 },
+    { "want": { "index": 9, "lang": "en", "title": "Dialogue", "codec": "ass", "forced": true }, "expect": 2 },
+    { "want": { "index": 3, "lang": "eng", "title": "Subtitles for the deaf", "codec": "subrip", "forced": false }, "expect": 3 },
+    { "want": "off", "expect": "off" }
+  ]
+}

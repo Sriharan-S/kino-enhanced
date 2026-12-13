@@ -1,0 +1,19 @@
+{
+  "format": "kino-track-vector", "version": 1, "id": "allowed",
+  "title": "A lock's allowed set on this device: the union of every allowed entry's match, plus Off if allowed; nothing matched and no Off: the lock doesn't apply here (null)",
+  "spec": ["docs §13.8 Matching 6", "Reference-Subtitles-View-and-Storage §3.4 allowedSet"],
+  "kind": "allowed",
+  "tracks": [
+    { "index": 1, "lang": "eng", "title": "Full", "codec": "subrip", "forced": false },
+    { "index": 2, "lang": "eng", "title": "Signs & Songs", "codec": "ass", "forced": true },
+    { "index": 3, "lang": "spa", "codec": "subrip" }
+  ],
+  "cases": [
+    { "allowed": [ { "index": 1, "lang": "eng", "title": "Full", "codec": "subrip", "forced": false }, { "index": 2, "lang": "eng", "title": "Signs & Songs", "codec": "ass", "forced": true }, "off" ],
+      "expect": { "indexes": [1, 2], "off": true } },
+    { "allowed": [ { "index": 1, "lang": "es" }, { "index": 4, "lang": "fre" } ], "expect": { "indexes": [3], "off": false } },
+    { "allowed": [ { "index": 1, "lang": "ger" }, { "index": 2, "lang": "fre" } ], "expect": null },
+    { "allowed": [ { "index": 1, "lang": "ger" }, "off" ], "expect": { "indexes": [], "off": true } },
+    { "allowed": [ { "index": 2, "lang": "eng", "title": "Full" }, { "index": 1, "lang": "en", "title": "full" } ], "expect": { "indexes": [1], "off": false } }
+  ]
+}

@@ -31,6 +31,9 @@ Product behaviour is described in the [wiki](https://github.com/Sriharan-S/kino-
   fails if an example is missing or the folder can't be found. Clients parse the server examples with their own parsers.
 - **Sync test vectors:** [`sync-vectors/`](sync-vectors) holds language-neutral scenarios for the sync engine,
   clock, status reporter and anchor maths (C-11.22) that every client and the theatre replay in CI (its README).
+- **Track vectors:** [`track-vectors/`](track-vectors) holds language-neutral cases for matching a track chosen for
+  everyone (§4.6, feature `tracks.control`) against a device's own tracks: language tags, labels, matches and a lock's
+  allowed set (C-12.18). Every client runs them in its tests (its README).
 
 ## 1. Conventions
 
