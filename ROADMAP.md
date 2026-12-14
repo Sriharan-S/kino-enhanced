@@ -132,7 +132,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 10 | ✅ 6 | ✅ 10 · 🟨 1 | ✅ 11 | 🟨 11 | ⏸ 11 |
 | 11 | ✅ 15 | ✅ 28 | ✅ 28 | ✅ 1 · 🟨 27 | ⏸ 28 |
 | 12 | ✅ 2 | ✅ 7 · 🟨 11 | ✅ 13 · ⬜ 6 | 🟨 19 | ⏸ 18 |
-| 13 | ✅ 7 | ✅ 21 · 🟨 1 · ⬜ 2 | ✅ 22 · ⬜ 1 | 🟨 22 · ⬜ 2 | ⏸ 24 |
+| 13 | ✅ 7 | ✅ 21 · 🟨 3 | ✅ 22 · ⬜ 1 | 🟨 22 · ⬜ 2 | ⏸ 24 |
 | 14 | ✅ 6 | ✅ 10 · 🟨 6 | ✅ 10 · ⬜ 3 | 🟨 16 | ⏸ 16 |
 | 15 | — | ✅ 1 · 🟨 1 | ✅ 3 · ⬜ 1 | 🟨 2 | ⏸ 2 |
 | 16 | ✅ 1 | ✅ 8 · 🟨 2 | ✅ 6 · ⬜ 1 | 🟨 9 · ⬜ 1 | ⏸ 10 |
@@ -143,7 +143,7 @@ Counts every row in the phase tables (sub-tasks included); "—" rows are left o
 | 21 | ✅ 3 · 🟨 2 · ⬜ 10 | ✅ 4 · 🟨 2 · ⬜ 11 | ✅ 5 · 🟨 3 · ⬜ 10 | ✅ 3 · 🟨 2 · ⬜ 10 | ⏸ 15 |
 | 22 | ⏸ 4 | ⏸ 3 | ⏸ 3 | ⬜ 3 | ⏸ 3 |
 | 23 | ⬜ 23 | 🟨 7 · ⬜ 19 | 🟨 11 · ⬜ 17 | ⬜ 27 | ⬜ 26 |
-| **All** | **✅ 155 · 🟨 4 · ⬜ 33 · ⏸ 4** | **✅ 200 · 🟨 50 · ⬜ 32 · ⏸ 3** | **✅ 218 · 🟨 20 · ⬜ 40 · ⏸ 3** | **✅ 12 · 🟨 229 · ⬜ 43** | **⬜ 26 · ⏸ 257** |
+| **All** | **✅ 155 · 🟨 4 · ⬜ 33 · ⏸ 4** | **✅ 200 · 🟨 52 · ⬜ 30 · ⏸ 3** | **✅ 218 · 🟨 20 · ⬜ 40 · ⏸ 3** | **✅ 12 · 🟨 229 · ⬜ 43** | **⬜ 26 · ⏸ 257** |
 
 ---
 
@@ -1364,8 +1364,8 @@ are made in the background without touching playback and are cached, for links o
 | C-13.20 | Mixed playlists | §13.1, R12.14 | ✅ | ✅ | ✅ | 🟨 | ⏸ | Th smoke. And: YouTube items play since 2026-12-08. Web: mixed playlists play, YouTube included, and Next moves on (e2e) |
 | C-13.21 | Resume position | §13.7, R12.16 | — | ✅ | ✅ | 🟨 | ⏸ | Win (0.4.0): in a screen, "Resume from m:ss" for someone with `playback.seek` while under 10 s, never applied by itself (`LocalPrefs.ResumeOffer` unit), not by hand. Web: saved, and offered in a screen to someone who may seek (unit, e2e); also applied when watching alone, with "Resumed at m:ss · Home restarts" (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). And: the web's rules (`ResumePositions` unit): saved every 5 s alone and in a screen, applied alone ("Resumed at m:ss" with Start over, Android has no Home key) and offered in a screen (Resume from); screenshots, not by hand |
 | C-13.22 | Watch alone, outside a screen | §13.7 | — | ✅ | ✅ | 🟨 | ⏸ | Web: from the lobby ("Watch alone: Open a file · Play a link", or a drop), with the local options and resume; a file open alone goes into a new screen as its first item, a link stays behind (unit, e2e; checked by code review and tests on 2026-12-04, not by hand). No YouTube alone (Windows neither). And: the lobby's Watch alone row (Open a file, Play a link, YouTube refused), the player alone, Lobby pauses and Back to video plays on; a file open alone goes into a new screen as Open now (unit, screenshots; not by hand). No picture, subtitle or sound sheets alone yet |
-| C-13.23 | Open with Kino: registered as a video and audio player | §13.9 | — | ⬜ | — | ⬜ | ⏸ | Owner 2026-12-14: Windows per-user Open with and Default apps (the portable copy from Settings, with undo); Android ACTION_VIEW and ACTION_SEND for video/*, audio/*, content and file addresses and media links. A file opened with Kino plays alone at once; a running Kino takes it |
-| C-13.24 | Make it a screen from what plays alone | §13.9 | — | ⬜ | ⬜ | ⬜ | ⏸ | Owner 2026-12-14: the Create dialog from the alone player; the screen starts with the file at the current position and play state, the player carries on without reloading |
+| C-13.23 | Open with Kino: registered as a video and audio player | §13.9 | — | 🟨 | — | ⬜ | ⏸ | Owner 2026-12-14: Windows per-user Open with and Default apps (the portable copy from Settings, with undo); Android ACTION_VIEW and ACTION_SEND for video/*, audio/*, content and file addresses and media links. A file opened with Kino plays alone at once; a running Kino takes it. Win (0.7.1): per-user ProgIDs Kino.Video and Kino.Audio, Applications\Kino.exe, Capabilities and RegisteredApplications, OpenWithProgids for 15 video and 9 audio types (never UserChoice); the installer registers and uninstall removes; the portable copy has Register/Remove with Undo in About; a launch lock hands files to the one window (several at once count as one selection); OpenWithTests (unit, in-memory registry); not by hand |
+| C-13.24 | Make it a screen from what plays alone | §13.9 | — | 🟨 | ⬜ | ⬜ | ⏸ | Owner 2026-12-14: the Create dialog from the alone player; the screen starts with the file at the current position and play state, the player carries on without reloading. Win (0.7.1): a top-bar button while playing alone opens Create; the engine is held, load is mapped to the file already playing (no reload), then seek and play at the current position; a refusal keeps it alone with the reason; the home page's Create hands over too; YouTube alone plays natively; SoloHandoverTests (unit); not by hand |
 
 #### C-13.1 Pick a single file
 Acceptance criteria: a file picker accepts the media types of C-13.5; with `playlist.add` the file is added (or opened,
